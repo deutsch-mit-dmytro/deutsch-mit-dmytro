@@ -519,7 +519,7 @@ export const GRAMMAR_LESSONS_B1 = [
           'Wenn ich das wusste, würde ich nicht kommen.',
           'Wenn ich das gewusst wäre, hätte ich nicht gekommen.'
         ],
-        answer: 'Wenn ich das gewusst hätte, wäre ich nicht gekommen.',
+        answer: 'Wenn ich das gewusst hätte, wäre ich не gekommen.',
         explanation: 'Wissen бере haben (gewusst hätte), а kommen бере sein (wäre gekommen).'
       },
       {
@@ -573,4 +573,5 @@ export const GRAMMAR_LESSONS_B1 = [
         explanation: 'Обидві частини описують нереальну ситуацію в минулому через hätte/hättest + Partizip II.'
       }
     ]
-  },
+  }
+];
