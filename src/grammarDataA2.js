@@ -860,3 +860,972 @@ export const GRAMMAR_LESSONS_A2 = [
     ]
   }
 ];
+  {
+    id: 'a2_8_reflexiv_praepositionen_da_wo',
+    level: 'A2',
+    order: 8,
+    isFree: false,
+    title: 'Зворотні дієслова, керування та da-/wo-форми',
+    germanTitle: 'Reflexive Verben, Verben mit Präpositionen & Pronominaladverbien',
+    goal: 'Розрізняти Akkusativ і Dativ у зворотних дієсловах, вчити дієслівне керування з прийменниками та утворювати daran/woran.',
+    ruleSummary:
+      'Зворотні дієслова вживаються з займенником sich. Якщо в реченні немає іншого додатка в Akkusativ, sich стоїть в Akkusativ (ich freue mich). Якщо з’являється ще один об’єкт в Akkusativ (наприклад, «щось уявити» або «щось запам’ятати»), sich переходить у Dativ (ich stelle mir etwas vor, ich merke mir etwas). Багато дієслів мають фіксований прийменник (warten auf + Akk., denken an + Akk., teilnehmen an + Dat.). Якщо далі йде не предмет/особа, а ціле речення чи думка, замість прийменника + займенника використовують da(r)- + прийменник (daran, darauf), а в запитаннях — wo(r)- + прийменник (woran, worauf).',
+    tables: [
+      {
+        title: '1. Зворотні займенники: Akkusativ vs Dativ',
+        subtitle: 'Відмінність лише в 1-й та 2-й особі однини (mich/mir, dich/dir)',
+        headers: ['Особа', 'Akkusativ', 'Dativ', 'Приклад'],
+        rows: [
+          ['ich', 'mich', 'mir', 'Ich freue mich. / Ich merke mir das.'],
+          ['du', 'dich', 'dir', 'Du beeilst dich. / Du stellst dir vor.'],
+          ['er / sie / es / мн. / Sie', 'sich', 'sich', 'Er zieht sich an. / Sie merken sich das.'],
+          ['wir', 'uns', 'uns', 'Wir treffen uns. / Wir helfen uns.'],
+          ['ihr', 'euch', 'euch', 'Ihr setzt euch. / Ihr kauft euch etwas.']
+        ],
+        example: 'Ich stelle mir das Leben in Berlin vor.'
+      },
+      {
+        title: '2. Популярні дієслова з фіксованим прийменником',
+        subtitle: 'Вчимо дієслово одразу разом із його прийменником і відмінком',
+        headers: ['Дієслово + прийменник', 'Відмінок', 'Значення'],
+        rows: [
+          ['warten auf', '+ Akkusativ', 'чекати на когось / щось'],
+          ['sich freuen auf / über', '+ Akkusativ', 'радіти майбутньому / уже сталось'],
+          ['denken an', '+ Akkusativ', 'думати про когось / щось'],
+          ['sprechen über', '+ Akkusativ', 'говорити про щось'],
+          ['sich interessieren für', '+ Akkusativ', 'цікавитися чимось'],
+          ['teilnehmen an', '+ Dativ', 'брати участь у чомусь']
+        ],
+        example: 'Wir warten auf den Zug und sprechen über das Projekt.'
+      },
+      {
+        title: '3. Займенникові прислівники da(r)- та wo(r)-',
+        subtitle: 'Коли прийменник починається на голосну (an, auf, über, um), додаємо -r-',
+        headers: ['Прийменник', 'Відповідь / Вказівка (da(r)-)', 'Питання до неживого (wo(r)-)'],
+        rows: [
+          ['an (+ Akk)', 'daran', 'woran?'],
+          ['auf (+ Akk)', 'darauf', 'worauf?'],
+          ['über (+ Akk)', 'darüber', 'worüber?'],
+          ['für (+ Akk)', 'dafür', 'wofür?'],
+          ['mit (+ Dat)', 'damit', 'womit?']
+        ],
+        example: 'Woran denkst du gerade? — Ich denke oft daran.'
+      }
+    ],
+    ukrainianTrap:
+      'У німецькій прийменник часто не збігається з українським: «чекати на потяг» — «auf den Zug warten» (auf + Akk); «цікавитися музикою» — «sich für Musik interessieren» (für + Akk). І не забувай -r- у daran, darauf, darüber, woran, worauf!',
+    examTip:
+      'Якщо питання стосується предмета, ідеї чи цілого речення (а не людини), замість «прийменник + wen/wem» ставимо «wo(r)- + прийменник» (worauf wartest du?).',
+    exercises: [
+      {
+        type: 'choice',
+        prompt: 'Обери правильний варіант: «Я добре запам’ятовую нові слова» (sich etwas merken).',
+        options: [
+          'Ich merke mir neue Wörter gut.',
+          'Ich merke mich neue Wörter gut.',
+          'Ich erinnere mir neue Wörter gut.'
+        ],
+        answer: 'Ich merke mir neue Wörter gut.',
+        explanation: 'У конструкції «sich etwas merken» є додаток в Akkusativ (neue Wörter), тому зворотний займенник ставиться в Dativ — mir.'
+      },
+      {
+        type: 'fill',
+        prompt: 'Впиши правильний прийменник: «Sie interessiert sich sehr ___ Kunst.»',
+        placeholder: 'für / an / auf...',
+        answer: 'für',
+        explanation: 'Дієслово sich interessieren вимагає прийменника für + Akkusativ: sich interessieren für.'
+      },
+      {
+        type: 'builder',
+        prompt: 'Склади запитання: «На що ти зараз чекаєш?» (warten auf).',
+        tokens: ['Worauf', 'wartest', 'du', 'gerade?'],
+        answer: 'Worauf wartest du gerade?',
+        explanation: 'Дієслово warten керує прийменником auf. У питанні до неживого предмета/події утворюється форма worauf.'
+      },
+      {
+        type: 'choice',
+        prompt: 'Як правильно сказати: «Я з нетерпінням чекаю на відпустку»?',
+        options: [
+          'Ich freue mich auf den Urlaub.',
+          'Ich freue mich über den Urlaub.',
+          'Ich freue mich an den Urlaub.'
+        ],
+        answer: 'Ich freue mich auf den Urlaub.',
+        explanation: 'Радіти чомусь майбутньому/очікуваному — це sich freuen auf + Akkusativ.'
+      },
+      {
+        type: 'fill',
+        prompt: 'Впиши форму з da(r)-: «Das ist ein wichtiges Thema. Wir sprechen morgen ___.» (über)',
+        placeholder: 'darüber...',
+        answer: 'darüber',
+        explanation: 'Sprechen über + Akkusativ. Оскільки über починається на голосну, з da- утворюється darüber.'
+      },
+      {
+        type: 'choice',
+        prompt: 'Обери правильний варіант: «Вона бере участь у курсі німецької» (teilnehmen an + Dat).',
+        options: [
+          'Sie nimmt am Deutschkurs teil.',
+          'Sie nimmt auf den Deutschkurs teil.',
+          'Sie nimmt für den Deutschkurs teil.'
+        ],
+        answer: 'Sie nimmt am Deutschkurs teil.',
+        explanation: 'Teilnehmen керує прийменником an + Dativ: an + dem → am Deutschkurs.'
+      },
+      {
+        type: 'builder',
+        prompt: 'Склади речення: «Я часто про це думаю» (denken an).',
+        tokens: ['Ich', 'denke', 'oft', 'daran.'],
+        answer: 'Ich denke oft daran.',
+        explanation: 'Denken an + Akkusativ; з da- та сполучною -r- утворюється daran.'
+      }
+    ]
+  },
+
+  {
+    id: 'a2_9_passiv_grundlagen',
+    level: 'A2',
+    order: 9,
+    isFree: false,
+    title: 'Пасивний стан (Vorgangspassiv)',
+    germanTitle: 'Vorgangspassiv im Präsens & Präteritum',
+    goal: 'Розпізнавати та будувати прості речення у пасивному стані з werden + Partizip II у теперішньому і минулому часах.',
+    ruleSummary:
+      'Пасив (Vorgangspassiv) вживають тоді, коли на першому плані сама дія або процес, а не виконавець. У Präsens він утворюється з дієслова werden + Partizip II, а в Präteritum — з wurde / wurden + Partizip II. Виконавця дії за потреби можна вказати за допомогою von + Dativ або durch + Akkusativ.',
+    tables: [
+      {
+        title: '1. Пасив у Präsens: werden + Partizip II',
+        subtitle: 'Дієвідмінна форма werden стоїть на 2-му місці, Partizip II — у кінці речення',
+        headers: ['Підмет', 'werden (Präsens)', 'Partizip II (у кінці)'],
+        rows: [
+          ['Das Haus (одн.)', 'wird', 'gebaut.'],
+          ['Die Fenster (мн.)', 'werden', 'geöffnet.'],
+          ['Der Brief (одн.)', 'wird', 'geschrieben.']
+        ],
+        example: 'Hier wird Deutsch gesprochen und die Rechnung wird online bezahlt.'
+      },
+      {
+        title: '2. Пасив у Präteritum: wurde / wurden + Partizip II',
+        subtitle: 'Для опису дій або подій у минулому в пасиві',
+        headers: ['Підмет', 'werden (Präteritum)', 'Partizip II (у кінці)'],
+        rows: [
+          ['Das Paket (одн.)', 'wurde', 'geliefert.'],
+          ['Die Häuser (мн.)', 'wurden', 'renoviert.']
+        ],
+        example: 'Das Gebäude wurde im Jahr 1995 gebaut.'
+      },
+      {
+        title: '3. Виконавець дії: von + Dativ vs durch + Akkusativ',
+        subtitle: 'Коли важливо вказати, ким або чим виконується дія',
+        headers: ['Конструкція', 'Коли вживається', 'Приклад'],
+        rows: [
+          ['von + Dativ', 'особа або установа/організація', 'Der Text wird vom Lehrer korrigiert.'],
+          ['durch + Akkusativ', 'засіб, причина або посередник', 'Das Problem wurde durch den Sturm verursacht.']
+        ],
+        example: 'Die Pakete werden von der Post zugestellt.'
+      }
+    ],
+    ukrainianTrap:
+      'Не плутай пасив (werden + Partizip II: wird repariert) з майбутнім часом Futur I (werden + Infinitiv: wird reparieren). У пасиві в кінці завжди форма Partizip II (gebaut, gekauft, korrigiert).',
+    examTip:
+      'В оголошеннях, правилах або описах процесів на іспиті пасив часто показує регулярну дію чи інструкцію («Die Tür wird um 20 Uhr geschlossen»).',
+    exercises: [
+      {
+        type: 'choice',
+        prompt: 'Обери правильний пасив у Präsens: «Тут приймають картки».',
+        options: [
+          'Hier werden Kreditkarten akzeptiert.',
+          'Hier sind Kreditkarten akzeptiert.',
+          'Hier werden Kreditkarten akzeptieren.'
+        ],
+        answer: 'Hier werden Kreditkarten akzeptiert.',
+        explanation: 'Kreditkarten — множина, тому дієслово werden стоїть у формі werden + Partizip II (akzeptiert).'
+      },
+      {
+        type: 'fill',
+        prompt: 'Впиши форму дієслова werden у Präteritum: «Das Paket ___ gestern geliefert.»',
+        placeholder: 'wurde...',
+        answer: 'wurde',
+        explanation: 'Для однини в минулому часі пасиву вживається форма wurde + Partizip II (geliefert).'
+      },
+      {
+        type: 'builder',
+        prompt: 'Склади речення у пасиві: «Текст перевіряється викладачем».',
+        tokens: ['Der', 'Text', 'wird', 'vom', 'Lehrer', 'korrigiert.'],
+        answer: 'Der Text wird vom Lehrer korrigiert.',
+        explanation: 'Vom = von dem (Dativ). Дієслово wird стоїть на 2-му місці, Partizip II korrigiert — у кінці.'
+      },
+      {
+        type: 'choice',
+        prompt: 'Яке речення передає минулу дію в пасиві: «Будинок побудували взимку»?',
+        options: [
+          'Das Haus wurde im Winter gebaut.',
+          'Das Haus ist im Winter bauen.',
+          'Das Haus wird im Winter baut.'
+        ],
+        answer: 'Das Haus wurde im Winter gebaut.',
+        explanation: 'Пасив у Präteritum утворюється з wurde + Partizip II (gebaut).'
+      },
+      {
+        type: 'fill',
+        prompt: 'Доповни пасивне речення: «Die Fenster ___ jeden Morgen geöffnet.»',
+        placeholder: 'werden...',
+        answer: 'werden',
+        explanation: 'Die Fenster — множина, регулярна дія в теперішньому часі: werden ... geöffnet.'
+      },
+      {
+        type: 'choice',
+        prompt: 'Обери правильне речення: «Посилка доставляється поштою» (von + Dat).',
+        options: [
+          'Das Paket wird von der Post geliefert.',
+          'Das Paket wird von die Post geliefert.',
+          'Das Paket ist von der Post geliefert.'
+        ],
+        answer: 'Das Paket wird von der Post geliefert.',
+        explanation: 'Die Post — жіночий рід, у Dativ після von маємо von der Post.'
+      },
+      {
+        type: 'builder',
+        prompt: 'Склади речення у пасиві: «Тут розмовляють німецькою».',
+        tokens: ['Hier', 'wird', 'Deutsch', 'gesprochen.'],
+        answer: 'Hier wird Deutsch gesprochen.',
+        explanation: 'Пасив у Präsens: wird (2-ге місце) + gesprochen (Partizip II у кінці).'
+      }
+    ]
+  },
+
+  {
+    id: 'a2_10_infinitiv_lassen',
+    level: 'A2',
+    order: 10,
+    isFree: false,
+    title: 'Інфінітивні звороти та дієслово lassen',
+    germanTitle: 'Infinitiv mit zu, um/ohne/statt ... zu & lassen',
+    goal: 'Правильно вживати zu + Infinitiv, звороти um...zu, ohne...zu, statt...zu та конструкції з дієсловом lassen.',
+    ruleSummary:
+      'Після багатьох дієслів і виразів (vergessen, beginnen, vorhaben, es ist wichtig, Zeit haben) вживається zu + Infinitiv (у дієслів із відокремлюваним префіксом zu ставиться між префіксом і коренем: aufzustehen). Звороти um...zu (щоб / з метою), ohne...zu (без того, щоб) і statt...zu (замість того, щоб) вживаються при однаковій особі й ставлять інфінітив із zu у кінець. Дієслово lassen у базовому значенні A2 часто означає «дозволяти» або «давати щось зробити» (інфінітив іде без zu).',
+    tables: [
+      {
+        title: '1. zu + Infinitiv: звичайні дієслова та відокремлювані префікси',
+        subtitle: 'Частка zu ставиться безпосередньо перед інфінітивом або всередині слова після префікса',
+        headers: ['Тип дієслова', 'Форма з zu', 'Приклад'],
+        rows: [
+          ['Звичайне дієслово (lernen, lesen)', 'zu + Infinitiv', 'Es ist wichtig, regelmäßig zu lernen.'],
+          ['Відокремлюваний префікс (aufstehen, anrufen)', 'префікс + zu + дієслово', 'Ich habe vergessen, ihn anzurufen.']
+        ],
+        example: 'Ich habe vor, morgen früh aufzustehen.'
+      },
+      {
+        title: '2. Звороти um ... zu, ohne ... zu, statt ... zu',
+        subtitle: 'Вживаються, коли підмет у реченні один і той самий',
+        headers: ['Зворот', 'Значення', 'Приклад'],
+        rows: [
+          ['um ... zu + Infinitiv', 'щоб / для того щоб (мета)', 'Ich lerne Deutsch, um in Deutschland zu arbeiten.'],
+          ['ohne ... zu + Infinitiv', 'без того, щоб / не зробивши', 'Er geht aus dem Haus, ohne sich zu verabschieden.'],
+          ['statt ... zu + Infinitiv', 'замість того, щоб', 'Statt fernzusehen, liest sie ein Buch.']
+        ],
+        example: 'Sie ist gegangen, ohne ein Wort zu sagen.'
+      },
+      {
+        title: '3. Дієслово lassen: «дозволяти» або «давати зробити»',
+        subtitle: 'Дієвідмінна форма lassen — на 2-му місці, другий інфінітив (без zu) — у кінці',
+        headers: ['Значення lassen', 'Приклад', 'Переклад'],
+        rows: [
+          ['доручити комусь зробити щось', 'Ich lasse mein Auto reparieren.', 'Я віддаю авто в ремонт / мені ремонтують авто.'],
+          ['дозволити комусь / чомусь відбутися', 'Er lässt die Kinder draußen spielen.', 'Він дозволяє дітям гратися надворі.'],
+          ['залишити десь', 'Ich lasse den Schlüssel zu Hause.', 'Я залишаю ключ удома.']
+        ],
+        example: 'Er lässt seine Haare schneiden.'
+      }
+    ],
+    ukrainianTrap:
+      'Звороти um...zu, ohne...zu, statt...zu вживаються лише при однаковій особі в обох частинах! А після lassen другий інфінітив іде БЕЗ частки zu («Ich lasse mein Handy reparieren»).',
+    examTip:
+      'Якщо в українському реченні є «щоб» і діє та сама особа — у німецькій найчастіше підійде «um ... zu + Infinitiv».',
+    exercises: [
+      {
+        type: 'choice',
+        prompt: 'Обери правильний варіант: «Він щодня бігає, щоб бути у формі».',
+        options: [
+          'Er läuft jeden Tag, um fit zu bleiben.',
+          'Er läuft jeden Tag, um fit bleiben.',
+          'Er läuft jeden Tag, ohne fit zu bleiben.'
+        ],
+        answer: 'Er läuft jeden Tag, um fit zu bleiben.',
+        explanation: 'Мета дії передається зворотом um ... zu + Infinitiv: um fit zu bleiben.'
+      },
+      {
+        type: 'fill',
+        prompt: 'Впиши форму з zu для відокремлюваного дієслова aufstehen: «Ich habe vor, morgen früh ___.»',
+        placeholder: 'aufzustehen...',
+        answer: 'aufzustehen',
+        explanation: 'У дієслів з відокремлюваним префіксом частка zu ставиться між префіксом і основою: aufzustehen.'
+      },
+      {
+        type: 'builder',
+        prompt: 'Склади речення: «Вона пішла, не сказавши ні слова».',
+        tokens: ['Sie', 'ist', 'gegangen,', 'ohne', 'ein', 'Wort', 'zu', 'sagen.'],
+        answer: 'Sie ist gegangen, ohne ein Wort zu sagen.',
+        explanation: 'Значення «не зробивши чогось / без того, щоб» передається через ohne ... zu + Infinitiv.'
+      },
+      {
+        type: 'choice',
+        prompt: 'Як правильно сказати: «Я віддаю ремонтувати телефон» (lassen)?',
+        options: [
+          'Ich lasse mein Handy reparieren.',
+          'Ich lasse mein Handy zu reparieren.',
+          'Ich lasse mein Handy repariert.'
+        ],
+        answer: 'Ich lasse mein Handy reparieren.',
+        explanation: 'Конструкція lassen + Infinitiv вживається без частки zu: lasse ... reparieren.'
+      },
+      {
+        type: 'fill',
+        prompt: 'Впиши зворот заміщення: «___ zu Hause zu bleiben, gehen wir ins Kino.»',
+        placeholder: 'Statt...',
+        answer: 'Statt',
+        explanation: '«Замість того, щоб залишатися вдома» — це Statt ... zu Hause zu bleiben.'
+      },
+      {
+        type: 'choice',
+        prompt: 'Обери правильний варіант: «Важливо щодня повторювати слова» (wiederholen).',
+        options: [
+          'Es ist wichtig, Wörter täglich zu wiederholen.',
+          'Es ist wichtig, Wörter täglich wiederholen.',
+          'Es ist wichtig, zu Wörter täglich wiederholen.'
+        ],
+        answer: 'Es ist wichtig, Wörter täglich zu wiederholen.',
+        explanation: 'Після виразу «Es ist wichtig, ...» вживається zu + Infinitiv у кінці звороту.'
+      },
+      {
+        type: 'builder',
+        prompt: 'Склади речення: «Він дозволяє дітям гратися на дворі» (lassen).',
+        tokens: ['Er', 'lässt', 'die', 'Kinder', 'im', 'Hof', 'spielen.'],
+        answer: 'Er lässt die Kinder im Hof spielen.',
+        explanation: 'Lässt стоїть на 2-му місці, інфінітив spielen (без zu) — у кінці речення.'
+      }
+    ]
+  },
+
+  {
+    id: 'a2_11_adjektivdeklination',
+    level: 'A2',
+    order: 11,
+    isFree: false,
+    title: 'Відмінювання прикметників (Adjektivdeklination)',
+    germanTitle: 'Adjektivdeklination (schwach, gemischt, stark)',
+    goal: 'Правильно добирати закінчення прикметника перед іменником у слабкому, змішаному та сильному відмінюванні.',
+    ruleSummary:
+      'Коли прикметник стоїть перед іменником, він отримує закінчення залежно від роду, числа, відмінка та слова перед ним. Слабке відмінювання діє після der/die/das/die та dieser/jeder/welcher. Змішане — після ein/kein та присвійних займенників (mein, dein, sein тощо). Сильне — коли слова-показника перед прикметником немає (або стоїть числівник / etwas / viele).',
+    tables: [
+      {
+        title: '1. Слабке відмінювання (після der/die/das/die, dieser, jeder)',
+        subtitle: 'У Nom. однини та Akk. жін./сер. — закінчення -e; в інших формах — -en',
+        headers: ['Відмінок / Рід', 'Чоловічий (der)', 'Жіночий (die)', 'Середній (das)', 'Множина (die)'],
+        rows: [
+          ['Nominativ', 'der neue Wagen', 'die neue Tasche', 'das neue Buch', 'die neuen Bücher'],
+          ['Akkusativ', 'den neuen Wagen', 'die neue Tasche', 'das neue Buch', 'die neuen Bücher'],
+          ['Dativ', 'dem neuen Wagen', 'der neuen Tasche', 'dem neuen Buch', 'den neuen Büchern']
+        ],
+        example: 'Der neue Kollege kommt heute und bringt die neuen Unterlagen mit.'
+      },
+      {
+        title: '2. Змішане відмінювання (після ein/kein/mein/dein)',
+        subtitle: 'У Nom. чол./сер. та Akk. сер. прикметник показує рід (-er, -es); далі — -en',
+        headers: ['Відмінок / Рід', 'Чоловічий (ein)', 'Жіночий (eine)', 'Середній (ein)', 'Множина (meine)'],
+        rows: [
+          ['Nominativ', 'ein guter Freund', 'eine gute Idee', 'ein gutes Buch', 'meine guten Freunde'],
+          ['Akkusativ', 'einen guten Freund', 'eine gute Idee', 'ein gutes Buch', 'meine guten Freunde'],
+          ['Dativ', 'einem guten Freund', 'einer guten Idee', 'einem guten Buch', 'meinen guten Freunden']
+        ],
+        example: 'Ich habe ein neues Handy gekauft und fahre mit meinem alten Auto.'
+      },
+      {
+        title: '3. Сильне відмінювання (без артикля)',
+        subtitle: 'Прикметник сам бере закінчення, схожі на означений артикль',
+        headers: ['Відмінок / Рід', 'Чоловічий', 'Жіночий', 'Середній', 'Множина'],
+        rows: [
+          ['Nominativ', 'frischer Kaffee', 'kalte Milch', 'warmes Wasser', 'frische Brötchen'],
+          ['Akkusativ', 'frischen Kaffee', 'kalte Milch', 'warmes Wasser', 'frische Brötchen'],
+          ['Dativ', 'frischem Kaffee', 'kalter Milch', 'warmem Wasser', 'frischen Brötchen']
+        ],
+        example: 'Ich trinke morgens gern frischen Kaffee und esse warme Brötchen.'
+      }
+    ],
+    ukrainianTrap:
+      'Звертай увагу на Nominativ та Akkusativ після ein/kein/mein: у чоловічому роді в Akkusativ буде «einen guten Freund» (бо артикль уже має -en, тож прикметник теж отримує -en), а в Nominativ — «ein guter Freund».',
+    examTip:
+      'У Dativ після будь-якого артикля чи присвійного займенника (dem, der, den, einem, einer, meinem) прикметник майже завжди має закінчення -en.',
+    exercises: [
+      {
+        type: 'choice',
+        prompt: 'Обери правильне закінчення: «Він купив нову куртку» (die Jacke, Akkusativ).',
+        options: [
+          'Er hat eine neue Jacke gekauft.',
+          'Er hat eine neues Jacke gekauft.',
+          'Er hat eine neuen Jacke gekauft.'
+        ],
+        answer: 'Er hat eine neue Jacke gekauft.',
+        explanation: 'Die Jacke — жіночий рід, Akkusativ. Після eine прикметник отримує закінчення -e: eine neue Jacke.'
+      },
+      {
+        type: 'fill',
+        prompt: 'Впиши закінчення прикметника: «Das ist ein alt___ Haus.» (das Haus, Nominativ)',
+        placeholder: 'es...',
+        answer: 'es',
+        explanation: 'Das Haus — середній рід, Nominativ. Після неозначеного артикля ein прикметник має закінчення -es: ein altes Haus.'
+      },
+      {
+        type: 'builder',
+        prompt: 'Склади речення: «Я п’ю свіжу каву» (der Kaffee, без артикля).',
+        tokens: ['Ich', 'trinke', 'frischen', 'Kaffee.'],
+        answer: 'Ich trinke frischen Kaffee.',
+        explanation: 'Без артикля перед чоловічим родом в Akkusativ прикметник отримує сильне закінчення -en: frischen Kaffee.'
+      },
+      {
+        type: 'choice',
+        prompt: 'Як правильно сказати: «Ми їдемо з нашим старим другом» (der Freund, Dativ)?',
+        options: [
+          'Wir fahren mit unserem alten Freund.',
+          'Wir fahren mit unserem alter Freund.',
+          'Wir fahren mit unserem altes Freund.'
+        ],
+        answer: 'Wir fahren mit unserem alten Freund.',
+        explanation: 'Після mit + Dativ (unserem) у змішаному відмінюванні прикметник отримує закінчення -en: unserem alten Freund.'
+      },
+      {
+        type: 'fill',
+        prompt: 'Впиши закінчення: «Der klein___ Junge spielt im Garten.» (der Junge, Nominativ)',
+        placeholder: 'e...',
+        answer: 'e',
+        explanation: 'Після означеного артикля der у Nominativ однини прикметник отримує закінчення -e: Der kleine Junge.'
+      },
+      {
+        type: 'choice',
+        prompt: 'Обери правильний варіант: «Вона написала цікавий текст» (der Text, Akkusativ).',
+        options: [
+          'Sie hat einen interessanten Text geschrieben.',
+          'Sie hat ein interessanter Text geschrieben.',
+          'Sie hat einem interessanten Text geschrieben.'
+        ],
+        answer: 'Sie hat einen interessanten Text geschrieben.',
+        explanation: 'Der Text у чоловічому роді в Akkusativ після ein отримує einen interessanten Text.'
+      },
+      {
+        type: 'builder',
+        prompt: 'Склади речення: «Вона п’є холодну воду» (das Wasser, без артикля, Akkusativ).',
+        tokens: ['Sie', 'trinkt', 'kaltes', 'Wasser.'],
+        answer: 'Sie trinkt kaltes Wasser.',
+        explanation: 'Без артикля перед середнім родом в Akkusativ прикметник отримує закінчення -es: kaltes Wasser.'
+      }
+    ]
+  },
+
+  {
+    id: 'a2_12_komparation_partikeln',
+    level: 'A2',
+    order: 12,
+    isFree: false,
+    title: 'Ступені порівняння та модальні частки',
+    germanTitle: 'Komparation, Vergleichssätze & Modalpartikeln',
+    goal: 'Утворювати вищий і найвищий ступені порівняння з винятками та доречно вживати прислівники й частки (deshalb, trotzdem, doch, mal).',
+    ruleSummary:
+      'Вищий ступінь (Komparativ) утворюється за допомогою -er (часто з умлаутом односкладових голосних a/o/u: alt → älter), а «ніж» при порівнянні передається словом als (рівність «такий самий... як» — через so ... wie). Найвищий ступінь (Superlativ) має форму am ... -(e)sten або вживається перед іменником з артиклем. Модальні частки та прислівники (doch, mal, eigentlich, sowieso, deshalb, trotzdem) роблять мовлення живим і зв’язним.',
+    tables: [
+      {
+        title: '1. Нерегулярні ступені порівняння та часті винятки',
+        subtitle: 'Ці форми варто запам’ятати напам’ять',
+        headers: ['Початкова форма', 'Вищий ступінь (Komparativ)', 'Найвищий ступінь (Superlativ)'],
+        rows: [
+          ['gut (добрий / добре)', 'besser', 'am besten'],
+          ['gern (охоче)', 'lieber', 'am liebsten'],
+          ['viel (багато)', 'mehr', 'am meisten'],
+          ['hoch (високий)', 'höher', 'am höchsten'],
+          ['nah (близький)', 'näher', 'am nächsten']
+        ],
+        example: 'Ich trinke lieber Tee als Kaffee, aber Wasser schmeckt mir am besten.'
+      },
+      {
+        title: '2. Порівняння: більший, ніж (als) vs такий самий, як (so ... wie)',
+        subtitle: 'Як будувати порівняльні звороти',
+        headers: ['Тип порівняння', 'Конструкція', 'Приклад'],
+        rows: [
+          ['Нерівність (більше/менше, ніж)', 'Komparativ + als', 'Berlin ist größer als München.'],
+          ['Рівність (такий самий, як)', 'so + прикметник/прислівник + wie', 'Der Zug ist so schnell wie das Auto.']
+        ],
+        example: 'Meine Wohnung ist größer als deine, aber genauso hell.'
+      },
+      {
+        title: '3. Зв’язки та модальні частки: deshalb, trotzdem, doch, mal',
+        subtitle: 'Зверни увагу на порядок слів після deshalb і trotzdem (дієслово — на 2-му місці)',
+        headers: ['Слово', 'Значення / Функція', 'Приклад'],
+        rows: [
+          ['deshalb / darum', 'тому (наслідок)', 'Es regnet. Deshalb bleiben wir zu Hause.'],
+          ['trotzdem', 'попри це (протиставлення)', 'Es regnet. Trotzdem gehen wir spazieren.'],
+          ['doch / mal', 'м’яке спонукання або підбадьорення', 'Komm doch mal kurz her!'],
+          ['eigentlich', 'власне кажучи / насправді', 'Eigentlich wollte ich früher gehen.']
+        ],
+        example: 'Schau doch mal in das Buch! — Trotzdem habe ich wenig Zeit.'
+      }
+    ],
+    ukrainianTrap:
+      'Після вищого ступеня порівняння вживається «als» («більший, ніж» — größer als), а не «wie». А прикметник «hoch» у вищому ступені стає «höher» (без «c» перед «h»).',
+    examTip:
+      'Коли речення починається з Deshalb або Trotzdem, дієвідмінне дієслово йде одразу після цього слова («Deshalb fahre ich...», «Trotzdem komme ich...»).',
+    exercises: [
+      {
+        type: 'choice',
+        prompt: 'Обери правильний ступінь порівняння: «Найкраще я готую ввечері».',
+        options: [
+          'Am besten koche ich am Abend.',
+          'Am gutesten koche ich am Abend.',
+          'Am mehrsten koche ich am Abend.'
+        ],
+        answer: 'Am besten koche ich am Abend.',
+        explanation: 'Gut має нерегулярні форми: gut → besser → am besten.'
+      },
+      {
+        type: 'fill',
+        prompt: 'Впиши порівняльне слово: «Meine Wohnung ist größer ___ deine.»',
+        placeholder: 'als / wie...',
+        answer: 'als',
+        explanation: 'Після вищого ступеня порівняння (größer) вживається сполучник als («ніж»).'
+      },
+      {
+        type: 'builder',
+        prompt: 'Склади речення: «Попри дощ, ми пішли гуляти».',
+        tokens: ['Trotzdem', 'sind', 'wir', 'spazieren', 'gegangen.'],
+        answer: 'Trotzdem sind wir spazieren gegangen.',
+        explanation: 'Trotzdem на 1-му місці вимагає дієслова (sind) одразу на 2-му місці.'
+      },
+      {
+        type: 'choice',
+        prompt: 'Як правильно сказати: «Я охочіше п’ю воду, ніж сік» (gern)?',
+        options: [
+          'Ich trinke lieber Wasser als Saft.',
+          'Ich trinke gerner Wasser als Saft.',
+          'Ich trinke mehr gern Wasser als Saft.'
+        ],
+        answer: 'Ich trinke lieber Wasser als Saft.',
+        explanation: 'Порівняльний ступінь від gern — lieber («охочіше»).'
+      },
+      {
+        type: 'fill',
+        prompt: 'Впиши форму від hoch: «Der Turm ist ___ als das Haus.»',
+        placeholder: 'höher...',
+        answer: 'höher',
+        explanation: 'Вищий ступінь від hoch — höher.'
+      },
+      {
+        type: 'choice',
+        prompt: 'Обери речення зі значенням рівності: «Цей готель такий самий дорогий, як і той».',
+        options: [
+          'Dieses Hotel ist so teuer wie jenes.',
+          'Dieses Hotel ist so teuer als jenes.',
+          'Dieses Hotel ist teurer wie jenes.'
+        ],
+        answer: 'Dieses Hotel ist so teuer wie jenes.',
+        explanation: 'Рівність («такий самий ..., як») передається конструкцією so + прикметник + wie.'
+      },
+      {
+        type: 'builder',
+        prompt: 'Склади речення: «Тому ми сьогодні залишаємося вдома» (deshalb).',
+        tokens: ['Deshalb', 'bleiben', 'wir', 'heute', 'zu', 'Hause.'],
+        answer: 'Deshalb bleiben wir heute zu Hause.',
+        explanation: 'Після deshalb на 1-й позиції дієслово bleiben стоїть одразу на 2-й позиції.'
+      }
+    ]
+  },
+
+  {
+    id: 'a2_13_nebensaetze_konjunktionen',
+    level: 'A2',
+    order: 13,
+    isFree: false,
+    title: 'Складнопідрядні речення та сполучники',
+    germanTitle: 'Nebensätze mit weil, da, wenn, als, obwohl, dass & ob',
+    goal: 'Правильно будувати підрядні речення з дієсловом у кінці та розрізняти сполучники часу, причини, допусту й непрямих питань.',
+    ruleSummary:
+      'У складнопідрядному реченні після сполучників weil, da (причина), wenn, als, bevor, nachdem, solange, sobald (час/умова), obwohl (допусту), dass (зміст) та ob (непряме запитання «чи») дієвідмінне дієслово переходить у самий кінець підрядного речення. Якщо підрядне речення стоїть перед головним, вони розділяються комою, а головне речення починається одразу з дієслова.',
+    tables: [
+      {
+        title: '1. Причина та допусту: weil, da, obwohl',
+        subtitle: 'У всіх підрядних реченнях дієвідмінне дієслово стоїть у самому кінці',
+        headers: ['Сполучник', 'Значення', 'Приклад'],
+        rows: [
+          ['weil', 'тому що (причина)', 'Ich bleibe zu Hause, weil ich krank bin.'],
+          ['da', 'оскільки / оскільки вже відомо (причина)', 'Da wir keine Zeit haben, fahren wir mit dem Taxi.'],
+          ['obwohl', 'хоча (допусту / протиріччя)', 'Obwohl es regnet, gehen wir spazieren.']
+        ],
+        example: 'Obwohl er müde ist, arbeitet er noch eine Stunde.'
+      },
+      {
+        title: '2. Час та умова: wenn vs als, bevor, nachdem, sobald, solange',
+        subtitle: 'Головна відмінність: wenn (теперішнє/майбутнє/умова/повторення) vs als (минуле)',
+        headers: ['Сполучник', 'Коли вживається', 'Приклад'],
+        rows: [
+          ['wenn', 'умова («якщо») або теперішній/майбутній час («коли»)', 'Wenn ich Zeit habe, rufe ich dich an.'],
+          ['als', 'одноразова подія або період у минулому («коли»)', 'Als ich ein Kind war, lebte ich in Lwiw.'],
+          ['bevor', 'перш ніж / до того як', 'Bevor wir gehen, trinken wir einen Kaffee.'],
+          ['nachdem / sobald / solange', 'після того як / як тільки / поки', 'Sobald er ankommt, schreibt er eine Nachricht.']
+        ],
+        example: 'Als ich in Berlin wohnte, besuchte ich viele Museen.'
+      },
+      {
+        title: '3. Зміст та непрямі запитання: dass та ob',
+        subtitle: 'Як передавати твердження та запитання «чи» в складному реченні',
+        headers: ['Сполучник', 'Функція', 'Приклад'],
+        rows: [
+          ['dass', 'приєднує підрядне речення змісту («що»)', 'Ich hoffe, dass du gut angekommen bist.'],
+          ['ob', 'непряме запитання без питального слова («чи»)', 'Ich weiß nicht, ob er heute Zeit hat.']
+        ],
+        example: 'Kannst du mir sagen, ob der Zug pünktlich abfährt?'
+      }
+    ],
+    ukrainianTrap:
+      'Для минулого часу не кажи «Wenn ich gestern kam» — для конкретних подій чи періодів у минулому вживають «als» («Als ich gestern ankam...»). А «wenn» вживається для умов або теперішнього/майбутнього часу.',
+    examTip:
+      'Якщо дієслово в підрядному реченні має відокремлюваний префікс (наприклад, ankommen), воно пишеться разом у кінці: «...weil der Zug pünktlich ankommt».',
+    exercises: [
+      {
+        type: 'choice',
+        prompt: 'Обери правильний сполучник часу: «Коли я був маленьким, я жив у селі».',
+        options: [
+          'Als ich klein war, lebte ich auf dem Dorf.',
+          'Wenn ich klein war, lebte ich auf dem Dorf.',
+          'Dass ich klein war, lebte ich auf dem Dorf.'
+        ],
+        answer: 'Als ich klein war, lebte ich auf dem Dorf.',
+        explanation: 'Для минулого періоду чи події в минулому використовується сполучник als.'
+      },
+      {
+        type: 'fill',
+        prompt: 'Впиши сполучник допусту: «___ es sehr kalt ist, geht er ohne Mütze.»',
+        placeholder: 'Obwohl...',
+        answer: 'Obwohl',
+        explanation: 'Obwohl («хоча») вводить підрядне речення з дієсловом у кінці (ist).'
+      },
+      {
+        type: 'builder',
+        prompt: 'Склади речення: «Я не знаю, чи прийде вона сьогодні».',
+        tokens: ['Ich', 'weiß', 'nicht,', 'ob', 'sie', 'heute', 'kommt.'],
+        answer: 'Ich weiß nicht, ob sie heute kommt.',
+        explanation: 'Непряме запитання без питального слова починається з ob, а дієслово kommt стоїть у кінці.'
+      },
+      {
+        type: 'choice',
+        prompt: 'Як правильно побудувати речення з weil («тому що я маю час»)?',
+        options: [
+          'Ich helfe dir gern, weil ich Zeit habe.',
+          'Ich helfe dir gern, weil ich habe Zeit.',
+          'Ich helfe dir gern, weil habe ich Zeit.'
+        ],
+        answer: 'Ich helfe dir gern, weil ich Zeit habe.',
+        explanation: 'Після weil дієвідмінне дієслово habe стоїть у самому кінці підрядного речення.'
+      },
+      {
+        type: 'fill',
+        prompt: 'Впиши сполучник змісту: «Er sagt, ___ er morgen später kommt.»',
+        placeholder: 'dass...',
+        answer: 'dass',
+        explanation: 'Сполучник dass приєднує підрядне речення змісту, дієслово kommt — у кінці.'
+      },
+      {
+        type: 'choice',
+        prompt: 'Обери правильне речення з bevor: «Перш ніж вийти, зачини вікно».',
+        options: [
+          'Bevor du gehst, mach bitte das Fenster zu.',
+          'Bevor du gehst, du machst bitte das Fenster zu.',
+          'Bevor gehst du, mach bitte das Fenster zu.'
+        ],
+        answer: 'Bevor du gehst, mach bitte das Fenster zu.',
+        explanation: 'У підрядному реченні з bevor дієслово gehst стоїть у кінці, а головне речення починається з дієслова mach.'
+      },
+      {
+        type: 'builder',
+        prompt: 'Склади речення: «Оскільки ми поспішаємо, ми їдемо на таксі» (da).',
+        tokens: ['Da', 'wir', 'es', 'eilig', 'haben,', 'fahren', 'wir', 'Taxi.'],
+        answer: 'Da wir es eilig haben, fahren wir Taxi.',
+        explanation: 'У підрядному реченні з da дієслово haben стоїть у кінці, а головне починається з дієслова fahren.'
+      }
+    ]
+  },
+
+  {
+    id: 'a2_14_relativsaetze_wortbildung',
+    level: 'A2',
+    order: 14,
+    isFree: false,
+    title: 'Відносні речення, парні сполучники та словотвір',
+    germanTitle: 'Relativsätze, zweiteilige Konjunktionen & Wortbildung',
+    goal: 'Будувати відносні речення з der/die/das, вживати парні сполучники та розпізнавати рід іменників за суфіксами й субстантивацією.',
+    ruleSummary:
+      'Відносне речення пояснює іменник перед ним і починається з відносного займенника (der/die/das/die), рід і число якого беруться від цього іменника, а відмінок — від ролі в самому підрядному реченні (дієслово — у кінці). Двоскладні сполучники (nicht nur ... sondern auch, entweder ... oder, weder ... noch, zwar ... aber) поєднують однорідні елементи або речення. У словотворі субстантивовані інфінітиви та зменшувальні на -chen/-lein завжди мають рід das, а суфікси -ung, -heit, -keit — рід die.',
+    tables: [
+      {
+        title: '1. Відносні займенники у Nominativ та Akkusativ',
+        subtitle: 'Рід береться від іменника, відмінок — від дієслова в самому відносному реченні',
+        headers: ['Рід / Число', 'Nominativ', 'Akkusativ', 'Приклад'],
+        rows: [
+          ['Чоловічий (der)', 'der', 'den', 'Das ist der Kollege, den ich gestern traf.'],
+          ['Жіночий (die)', 'die', 'die', 'Das ist die Frau, die Deutsch unterrichtet.'],
+          ['Середній (das)', 'das', 'das', 'Das ist das Buch, das ich gerade lese.'],
+          ['Множина (die)', 'die', 'die', 'Das sind die Freunde, die mich besuchen.']
+        ],
+        example: 'Das ist das Buch, das ich sehr gern lese.'
+      },
+      {
+        title: '2. Двоскладні (парні) сполучники',
+        subtitle: 'Стійкі пари слів для поєднання ідей і протиставлень',
+        headers: ['Пара сполучників', 'Значення', 'Приклад'],
+        rows: [
+          ['nicht nur ..., sondern auch ...', 'не лише ..., а й ...', 'Er spricht nicht nur Deutsch, sondern auch Englisch.'],
+          ['entweder ... oder ...', 'або ..., або ...', 'Wir trinken entweder Kaffee oder Tee.'],
+          ['weder ... noch ...', 'ні ..., ні ...', 'Sie trinkt weder Kaffee noch Alkohol.'],
+          ['zwar ..., aber ...', 'хоча (з одного боку) ..., але ...', 'Das Zimmer ist zwar klein, aber sehr gemütlich.']
+        ],
+        example: 'Ich habe weder Zeit noch Lust auf Streit.'
+      },
+      {
+        title: '3. Словотвір: суфікси та субстантивація інфінітивів',
+        subtitle: 'Надійні підказки для визначення роду іменника',
+        headers: ['Модель / Суфікс', 'Артикль', 'Приклади'],
+        rows: [
+          ['-ung, -heit, -keit', 'завжди die (жін. рід)', 'die Wohnung, die Gesundheit, die Möglichkeit'],
+          ['-chen, -lein', 'завжди das (сер. рід)', 'das Mädchen, das Brötchen, das Büchlein'],
+          ['Субстантивований інфінітив', 'завжди das (сер. рід)', 'das Lesen, das Lernen, das Schwimmen']
+        ],
+        example: 'Das Lernen macht Spaß, und die Anmeldung ist schnell erledigt.'
+      }
+    ],
+    ukrainianTrap:
+      'У відносному реченні відмінок займенника залежить від дієслова всередині підрядного речення, а не від головного: «Das ist der Mann, den (Akk) ich sehe». І всі інфінітиви, що стали іменниками, мають артикль «das» (das Essen, das Reisen).',
+    examTip:
+      'Якщо бачиш суфікси -ung, -heit, -keit — став артикль die; якщо слово з великої літери утворилося від дієслова (das Lernen) або має -chen — сміливо обирай das.',
+    exercises: [
+      {
+        type: 'choice',
+        prompt: 'Обери правильний відносний займенник: «Це книга, яку я зараз читаю» (das Buch, Akkusativ).',
+        options: [
+          'Das ist das Buch, das ich gerade lese.',
+          'Das ist das Buch, der ich gerade lese.',
+          'Das ist das Buch, dem ich gerade lese.'
+        ],
+        answer: 'Das ist das Buch, das ich gerade lese.',
+        explanation: 'Das Buch — середній рід, у відносному реченні в Akkusativ форма також das, дієслово lese — у кінці.'
+      },
+      {
+        type: 'fill',
+        prompt: 'Впиши артикль субстантивованого дієслова: «___ Schwimmen ist gesund.»',
+        placeholder: 'Das...',
+        answer: 'Das',
+        explanation: 'Усі іменники, утворені від інфінітивів дієслів, мають середній рід: das Schwimmen.'
+      },
+      {
+        type: 'builder',
+        prompt: 'Склади речення: «Він не п’є ні кави, ні чаю».',
+        tokens: ['Er', 'trinkt', 'weder', 'Kaffee', 'noch', 'Tee.'],
+        answer: 'Er trinkt weder Kaffee noch Tee.',
+        explanation: 'Двоскладний сполучник «ні ..., ні ...» у німецькій — це weder ... noch ...'
+      },
+      {
+        type: 'choice',
+        prompt: 'Як правильно сказати: «Вона володіє не лише німецькою, а й іспанською»?',
+        options: [
+          'Sie spricht nicht nur Deutsch, sondern auch Spanisch.',
+          'Sie spricht nicht nur Deutsch, aber auch Spanisch.',
+          'Sie spricht weder Deutsch, sondern auch Spanisch.'
+        ],
+        answer: 'Sie spricht nicht nur Deutsch, sondern auch Spanisch.',
+        explanation: '«Не лише ..., а й ...» передається парою nicht nur ..., sondern auch ...'
+      },
+      {
+        type: 'fill',
+        prompt: 'Впиши артикль іменника на -keit: «___ Möglichkeit ist super.»',
+        placeholder: 'Die...',
+        answer: 'Die',
+        explanation: 'Іменники із суфіксом -keit завжди мають жіночий рід: die Möglichkeit.'
+      },
+      {
+        type: 'choice',
+        prompt: 'Обери правильний відносний займенник: «Ось колега, якого я вчора зустрів» (der Kollege, Akkusativ).',
+        options: [
+          'Hier ist der Kollege, den ich gestern getroffen habe.',
+          'Hier ist der Kollege, der ich gestern getroffen habe.',
+          'Hier ist der Kollege, dem ich gestern getroffen habe.'
+        ],
+        answer: 'Hier ist der Kollege, den ich gestern getroffen habe.',
+        explanation: 'Treffen вимагає Akkusativ; чоловічий рід у відносному реченні в Akkusativ — den.'
+      },
+      {
+        type: 'builder',
+        prompt: 'Склади речення: «Ми п’ємо або каву, або чай» (entweder ... oder).',
+        tokens: ['Wir', 'trinken', 'entweder', 'Kaffee', 'oder', 'Tee.'],
+        answer: 'Wir trinken entweder Kaffee oder Tee.',
+        explanation: 'Вибір між двома варіантами передається парою entweder ... oder ...'
+      }
+    ]
+  },
+
+  {
+    id: 'a2_final_exam',
+    level: 'A2',
+    order: 15,
+    isFree: false,
+    isFinalExam: true,
+    title: 'Фінальний іспит рівня A2',
+    germanTitle: 'Abschlusstest A2 (Alle Themen & Fehler-Training)',
+    goal: 'Перевірити засвоєння ключових тем A2 у змішаному тесті та автоматично закріпити теми, у яких виникли помилки.',
+    ruleSummary:
+      'Цей іспит перевіряє ключові граматичні теми рівня A2: прийменники з Genitiv, n-Deklination, Präteritum та Perfekt, Futur I і модальні відтінки, Konjunktiv II, керування з прийменниками, пасив, інфінітивні звороти та складнопідрядні речення. Якщо ти помилишся в завданні з певної теми, система автоматично додасть 2 додаткові вправи на закріплення цієї теми в кінець іспиту.',
+    tables: [
+      {
+        title: 'Правила проходження фінального іспиту A2',
+        subtitle: 'Коротко про формат, бали та автоматичне закріплення помилок',
+        headers: ['Параметр', 'Умова'],
+        rows: [
+          ['Кількість завдань', '10 змішаних завдань із ключових тем A2'],
+          ['Авто-закріплення', '+2 додаткові вправи з теми в кінець тесту при кожній помилці'],
+          ['Прохідний поріг', 'від 70% правильних відповідей → «Засвоєно ✓» + 75 🪙'],
+          ['Нагорода за відповідь', '+10 XP та +10 🪙 за кожну правильну відповідь']
+        ],
+        example: 'Für die erfolgreiche Prüfung sind mindestens 70% nötig.'
+      }
+    ],
+    ukrainianTrap:
+      'Не поспішай: уважно читай, який час або відмінок вимагає дієслово чи прийменник, і перевіряй позицію дієслова в головному та підрядному реченнях.',
+    examTip:
+      'Якщо якась тема з A2 ще здається непевною, перед іспитом відкрий відповідний урок і переглянь таблиці — це допоможе швидко згадати потрібну форму.',
+    exercises: [
+      {
+        type: 'choice',
+        sourceLessonId: 'a2_1_kasus_genitiv',
+        topicTag: 'Прийменники з Genitiv',
+        prompt: 'Обери правильний варіант: «Через погану погоду ми не їдемо в парк».',
+        options: [
+          'Wegen des schlechten Wetters fahren wir nicht in den Park.',
+          'Wegen dem schlechten Wetter fahren wir nicht in den Park.',
+          'Wegen den schlechten Wetter fahren wir nicht in den Park.'
+        ],
+        answer: 'Wegen des schlechten Wetters fahren wir nicht in den Park.',
+        explanation: 'Wegen вимагає Genitiv: des schlechten Wetters.'
+      },
+      {
+        type: 'choice',
+        sourceLessonId: 'a2_3_n_deklination',
+        topicTag: 'Слабке відмінювання (n-Deklination)',
+        prompt: 'Обери правильний варіант: «Я добре знаю цього колегу».',
+        options: [
+          'Ich kenne diesen Kollegen gut.',
+          'Ich kenne dieser Kollege gut.',
+          'Ich kenne diesem Kollege gut.'
+        ],
+        answer: 'Ich kenne diesen Kollegen gut.',
+        explanation: 'Der Kollege належить до n-Deklination, в Akkusativ однини → diesen Kollegen.'
+      },
+      {
+        type: 'choice',
+        sourceLessonId: 'a2_4_praeteritum',
+        topicTag: 'Минулий час Präteritum',
+        prompt: 'Обери правильну форму: «Учора я мусив довго працювати».',
+        options: [
+          'Gestern musste ich lange arbeiten.',
+          'Gestern müsste ich lange arbeiten.',
+          'Gestern muss ich lange arbeiten.'
+        ],
+        answer: 'Gestern musste ich lange arbeiten.',
+        explanation: 'У Präteritum модальні дієслова не мають умлаута: müssen → musste.'
+      },
+      {
+        type: 'choice',
+        sourceLessonId: 'a2_5_perfekt_plusquamperfekt',
+        topicTag: 'Складний Perfekt та Plusquamperfekt',
+        prompt: 'Обери правильний Perfekt: «Він вчасно відправив листа» (abschicken).',
+        options: [
+          'Er hat den Brief pünktlich abgeschickt.',
+          'Er hat den Brief pünktlich geabschickt.',
+          'Er ist den Brief pünktlich abgeschickt.'
+        ],
+        answer: 'Er hat den Brief pünktlich abgeschickt.',
+        explanation: 'Abschicken — відокремлюваний префікс ab-, тому ge- стоїть усередині: abgeschickt.'
+      },
+      {
+        type: 'choice',
+        sourceLessonId: 'a2_6_futur1_modalverben',
+        topicTag: 'Futur I та модальні відтінки',
+        prompt: 'Як сказати: «Тобі не обов’язково приходити рано» (немає потреби)?',
+        options: [
+          'Du musst nicht früh kommen.',
+          'Du darfst nicht früh kommen.',
+          'Du sollst nicht früh kommen.'
+        ],
+        answer: 'Du musst nicht früh kommen.',
+        explanation: 'Відсутність обов’язку — nicht müssen, заборона — nicht dürfen.'
+      },
+      {
+        type: 'choice',
+        sourceLessonId: 'a2_7_konjunktiv_2',
+        topicTag: 'Умовний спосіб Konjunktiv II',
+        prompt: 'Обери ввічливе прохання: «Чи не міг би ти передати мені сіль?»',
+        options: [
+          'Könntest du mir bitte das Salz geben?',
+          'Kannst du mir bitte das Salz geben?',
+          'Konntest du mir bitte das Salz geben?'
+        ],
+        answer: 'Könntest du mir bitte das Salz geben?',
+        explanation: 'Для ввічливого прохання вживається форма Konjunktiv II — könntest.'
+      },
+      {
+        type: 'choice',
+        sourceLessonId: 'a2_8_reflexiv_praepositionen_da_wo',
+        topicTag: 'Зворотні дієслова та керування',
+        prompt: 'Обери правильний варіант: «Я добре запам’ятовую нові слова» (sich etwas merken).',
+        options: [
+          'Ich merke mir neue Wörter gut.',
+          'Ich merke mich neue Wörter gut.',
+          'Ich erinnere mir neue Wörter gut.'
+        ],
+        answer: 'Ich merke mir neue Wörter gut.',
+        explanation: 'При наявності додатка в Akkusativ (neue Wörter) зворотний займенник стоїть у Dativ — mir.'
+      },
+      {
+        type: 'choice',
+        sourceLessonId: 'a2_9_passiv_grundlagen',
+        topicTag: 'Пасивний стан (Vorgangspassiv)',
+        prompt: 'Обери правильний пасив у Präsens: «Тут приймають картки».',
+        options: [
+          'Hier werden Kreditkarten akzeptiert.',
+          'Hier sind Kreditkarten akzeptiert.',
+          'Hier werden Kreditkarten akzeptieren.'
+        ],
+        answer: 'Hier werden Kreditkarten akzeptiert.',
+        explanation: 'Пасив у Präsens утворюється з werden + Partizip II (akzeptiert).'
+      },
+      {
+        type: 'choice',
+        sourceLessonId: 'a2_10_infinitiv_lassen',
+        topicTag: 'Інфінітивні звороти та lassen',
+        prompt: 'Обери правильний варіант: «Він щодня бігає, щоб бути у формі».',
+        options: [
+          'Er läuft jeden Tag, um fit zu bleiben.',
+          'Er läuft jeden Tag, um fit bleiben.',
+          'Er läuft jeden Tag, ohne fit zu bleiben.'
+        ],
+        answer: 'Er läuft jeden Tag, um fit zu bleiben.',
+        explanation: 'Мета дії виражається зворотом um ... zu + Infinitiv.'
+      },
+      {
+        type: 'choice',
+        sourceLessonId: 'a2_13_nebensaetze_konjunktionen',
+        topicTag: 'Складнопідрядні речення',
+        prompt: 'Як правильно побудувати речення з weil («тому що я маю час»)?',
+        options: [
+          'Ich helfe dir gern, weil ich Zeit habe.',
+          'Ich helfe dir gern, weil ich habe Zeit.',
+          'Ich helfe dir gern, weil habe ich Zeit.'
+        ],
+        answer: 'Ich helfe dir gern, weil ich Zeit habe.',
+        explanation: 'У підрядному реченні з weil дієвідмінне дієслово habe стоїть у самому кінці.'
+      }
+    ]
+  }
+];
