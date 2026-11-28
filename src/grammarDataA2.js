@@ -859,7 +859,7 @@ export const GRAMMAR_LESSONS_A2 = [
       }
     ]
   }
-];
+],
 
   {
     id: 'a2_8_reflexiv_praepositionen_da_wo',
