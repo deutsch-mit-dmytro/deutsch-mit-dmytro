@@ -601,4 +601,5 @@ export const GRAMMAR_LESSONS_B1 = [
         explanation: 'Обидві частини описують нереальну ситуацію в минулому через hätte/hättest + Partizip II.'
       }
     ]
-  },
+  }
+  ];
