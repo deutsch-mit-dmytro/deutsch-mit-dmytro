@@ -461,7 +461,7 @@ export const GRAMMAR_LESSONS_B1 = [
       }
     ]
   },
-
+  
   {
     id: 'b1_5_konjunktiv2_vergangenheit_konjunktiv1',
     level: 'B1',
@@ -469,47 +469,75 @@ export const GRAMMAR_LESSONS_B1 = [
     isFree: false,
     title: 'Konjunktiv II (теперішній і минулий час) та Konjunktiv I',
     germanTitle: 'Konjunktiv II (Gegenwart & Vergangenheit), als ob & Konjunktiv I',
-    goal: 'Будувати нереальні умови в минулому (hätte/wäre + Partizip II), нереальні порівняння з als ob та розпізнавати непряму мову в Konjunktiv I.',
+    goal: 'Зрозуміти механіку Konjunktiv II (теперішній/минулий час, нереальні умови й порівняння з als ob) та навчитися впізнавати й базово відмінювати Konjunktiv I для непрямої мови.',
     ruleSummary:
-      'На B1 Konjunktiv II використовується не лише для теперішнього часу (wäre, hätte, könnte, würde + Infinitiv), а й для нереальних умов у МИНУЛОМУ («Якби я тоді знав, я б не прийшов»): hätte або wäre + Partizip II. Також додаються нереальні порівняння з als ob / als wenn (дієслово в кінці у Konjunktiv II). Для непрямої мови в новинах і переказах слів використовують Konjunktiv I (sei, habe, könne, wolle).',
+      'У німецькій мові є два умовні способи: Konjunktiv II (уява, нереальність, ввічливість, поради) та Konjunktiv I (переказ чужих слів / непряма мова в новинах і звітах). Щоб не загубитися на B1, важливо бачити сам принцип: Konjunktiv II зазвичай утворюється від основи Präteritum (часто з умлаутом + закінчення -e) або через «würde + Infinitiv», а Konjunktiv I утворюється від основи інфінітива (без -en) + закінчення -e, -est, -e, -en, -et, -en. Якщо форма Konjunktiv I збігається з теперішнім часом (Präsens), на B1 її просто замінюють на Konjunktiv II або würde + Infinitiv, а глибші тонкощі розбираємо вже на B2.',
     tables: [
       {
-        title: '1. Konjunktiv II минулого часу (нереальні умови в минулому)',
-        subtitle: 'Змінити минуле вже не можна: hätte / wäre + ... + Partizip II',
-        headers: ['Допоміжне дієслово', 'Формула', 'Приклад'],
+        title: '1. Як працює Konjunktiv II у теперішньому часі: таблиця форм і відмінювання',
+        subtitle: 'У більшості дієслів беремо основу Präteritum (з умлаутом для a/o/u) та додаємо закінчення Konjunktiv II',
+        headers: ['Особа / Форма', 'Закінчення K-II', 'sein → wäre', 'haben → hätte', 'können → könnte', 'machen → würde + Inf.'],
         rows: [
-          ['З дієсловами, що беруть haben', 'hätte / hättest / hätten + Partizip II', 'Wenn ich das gewusst hätte, hätte ich dir geholfen.'],
-          ['З дієсловами, що беруть sein', 'wäre / wärst / wären + Partizip II', 'Wenn er früher losgefahren wäre, wäre er pünktlich angekommen.']
+          ['ich', '-e', 'wäre', 'hätte', 'könnte', 'würde machen'],
+          ['du', '-est', 'wär(e)st', 'hättest', 'könntest', 'würdest machen'],
+          ['er / sie / es', '-e', 'wäre', 'hätte', 'könnte', 'würde machen'],
+          ['wir', '-en', 'wären', 'hätten', 'könnten', 'würden machen'],
+          ['ihr', '-et', 'wärt', 'hättet', 'könntet', 'würdet machen'],
+          ['sie / Sie', '-en', 'wären', 'hätten', 'könnten', 'würden machen']
+        ],
+        example: 'Wenn ich mehr Zeit hätte, würde ich öfter reisen, und ich könnte dir gern helfen.'
+      },
+      {
+        title: '2. Konjunktiv II у минулому часі (нереальні умови в минулому)',
+        subtitle: 'Дія вже відбулася в минулому, але ми уявляємо інший сценарій: hätte / wäre + Partizip II',
+        headers: ['Тип дієслова в реченні', 'Формула минулого K-II', 'Приклад'],
+        rows: [
+          ['Дієслова з haben (machen, wissen, anrufen)', 'hätte / hättest / hätten + ... + Partizip II', 'Wenn ich das gewusst hätte, hätte ich anders reagiert.'],
+          ['Дієслова з sein (fahren, kommen, gehen)', 'wäre / wärst / wären + ... + Partizip II', 'Wenn er früher losgefahren wäre, wäre er nicht zu spät gekommen.']
         ],
         example: 'Wenn ich mehr gelernt hätte, hätte ich die Prüfung bestanden.'
       },
       {
-        title: '2. Нереальні порівняння з als ob / als wenn',
-        subtitle: '«Виглядає так, ніби...» — дієслово йде в кінець у Konjunktiv II',
-        headers: ['Сполучник', 'Схема', 'Приклад'],
+        title: '3. Нереальні порівняння з als ob / als wenn',
+        subtitle: '«Виглядає так, ніби...» — у підрядному реченні дієслово йде в кінець у Konjunktiv II',
+        headers: ['Варіант побудови', 'Порядок слів', 'Приклад'],
         rows: [
-          ['als ob / als wenn', 'Головне речення, als ob + підмет + ... + Konjunktiv II', 'Er tut so, als ob er alles wüsste / wissen würde.'],
-          ['als (без ob — інверсія)', 'Головне речення, als + Konjunktiv II + підмет + ...', 'Es sieht aus, als hätte er keine Zeit.']
+          ['... als ob ...', 'als ob + підмет + ... + форма Konjunktiv II (у кінці)', 'Er tut so, als ob er alles wüsste.'],
+          ['... als ob ... (з würde)', 'als ob + підмет + ... + würde + Infinitiv (у кінці)', 'Es sieht aus, als ob es gleich regnen würde.'],
+          ['... als ... (без ob)', 'als + дієслово Konjunktiv II + підмет + ...', 'Es sieht aus, als hätte er keine Zeit.']
         ],
-        example: 'Es sieht so aus, als ob es gleich regnen würde.'
+        example: 'Sie spricht so, als ob sie schon jahrelang in München leben würde.'
       },
       {
-        title: '3. Konjunktiv I (непряма мова в новинах та переказах)',
-        subtitle: 'Найважливіші форми 3-ї особи однини (er/sie/es); якщо збігається з Präsens — беремо Konjunktiv II',
-        headers: ['Дієслово', 'Präsens (er/sie)', 'Konjunktiv I (er/sie)', 'Приклад непрямої мови'],
+        title: '4. Як працює Konjunktiv I: утворення, відмінювання та застосування до дієслів',
+        subtitle: 'Основа інфінітива (без -en) + закінчення -e, -est, -e, -en, -et, -en; вживається для непрямої мови',
+        headers: ['Особа / Дієслово', 'Закінчення K-I', 'sein (особлива основа sei-)', 'haben (основа hab-)', 'kommen (основа komm-)'],
         rows: [
-          ['sein', 'ist', 'sei (мн.: seien)', 'Er sagt, er sei heute sehr beschäftigt.'],
-          ['haben', 'hat', 'habe (мн.: hätten — заміна!)', 'Sie erklärt, sie habe keine Zeit.'],
-          ['können', 'kann', 'könne (мн.: könnten — заміна!)', 'Der Arzt meint, ich könne morgen nach Hause gehen.'],
-          ['wollen / müssen', 'will / muss', 'wolle / müsse', 'Er betont, er wolle das Projekt bald abschließen.']
+          ['ich', '-e', 'sei', 'habe', 'komme'],
+          ['du', '-est', 'sei(e)st', 'habest', 'kommest'],
+          ['er / sie / es', '-e', 'sei', 'habe', 'komme'],
+          ['wir', '-en', 'seien', 'haben (→ hätten)', 'kommen (→ würden kommen)'],
+          ['ihr', '-et', 'seiet', 'habet', 'kommet'],
+          ['sie / Sie', '-en', 'seien', 'haben (→ hätten)', 'kommen (→ würden kommen)']
         ],
-        example: 'Die Ministerin sagte, die Lage sei stabil und man habe genug Ressourcen.'
+        example: 'Der Kollege sagt, er habe wenig Zeit, aber er komme morgen bestimmt.'
+      },
+      {
+        title: '5. Як розпізнати Konjunktiv I у тексті та коли спрацьовує заміна',
+        subtitle: 'Практичне правило для B1: впізнаємо за закінченням/-e- та замінюємо збіги з Präsens',
+        headers: ['Ситуація', 'Як розпізнати / Що робити на B1', 'Приклад'],
+        rows: [
+          ['Форми з «sei» (sei, seien)', 'Майже завжди чіткий маркер непрямої мови (на відміну від ist/sind)', 'Er berichtet, das Projekt sei erfolgreich.'],
+          ['Форми однини «habe, könne, wolle, müsse»', 'У 3-й особі однини немає -t і немає умлаута у können/müssen (könne, не kann)', 'Sie erklärt, sie könne heute nicht teilnehmen.'],
+          ['Збіг з Präsens (наприклад, у множині)', 'Якщо форма K-I збігається з Präsens, на B1 беремо Konjunktiv II або würde + Inf.', 'Sie sagen, sie hätten keine Zeit.']
+        ],
+        example: 'In den Nachrichten heißt es, die Preise seien gestiegen.'
       }
     ],
     ukrainianTrap:
-      'У нереальній умові минулого часу обидві частини речення стоять у минулому Konjunktiv II («Wenn ich das gewusst hätte, wäre ich nicht gekommen»). Не плутай із теперішнім часом (würde kommen)!',
+      'Учні часто плутають форми: «er kann» (факт у Präsens: «він уміє/може») і «er könne» (непряма мова в Konjunktiv I: «він каже, що може»), або ставлять у нереальній умові минулого часу лише одну частину в минулий час. Пам’ятай: нереальне минуле («Якби знав — зробив би») вимагає hätte/wäre + Partizip II в обох частинах, а Konjunktiv I для переказу будується від основи інфінітива з -e у 3-й особі однини (sei, habe, könne, wolle).',
     examTip:
-      'У текстах для читання B1 (особливо у статтях і новинах) форми «sei», «habe», «könne», «wolle» показують, що автор переказує чиїсь слова, а не стверджує факт від себе.',
+      'На іспиті B1 звертай увагу на дієслова мовлення й думки (sagen, berichten, erklären, meinen, schreiben): якщо далі стоїть «sei», «habe» чи «könne», перед тобою непряма мова (переказ чиїхось слів).',
     exercises: [
       {
         type: 'choice',
@@ -519,15 +547,15 @@ export const GRAMMAR_LESSONS_B1 = [
           'Wenn ich das wusste, würde ich nicht kommen.',
           'Wenn ich das gewusst wäre, hätte ich nicht gekommen.'
         ],
-        answer: 'Wenn ich das gewusst hätte, wäre ich не gekommen.',
-        explanation: 'Wissen бере haben (gewusst hätte), а kommen бере sein (wäre gekommen).'
+        answer: 'Wenn ich das gewusst hätte, wäre ich nicht gekommen.',
+        explanation: 'Wissen бере haben (gewusst hätte), а kommen бере sein (wäre gekommen) — обидва у минулому Konjunktiv II.'
       },
       {
         type: 'fill',
         prompt: 'Впиши форму Konjunktiv I від sein: «Er sagt, er ___ krank und könne nicht kommen.»',
         placeholder: 'sei...',
         answer: 'sei',
-        explanation: 'У непрямій мові для 3-ї особи однини дієслово sein має форму Konjunktiv I — sei.'
+        explanation: 'Для 3-ї особи однини (er) у непрямій мові дієслово sein має форму Konjunktiv I — sei.'
       },
       {
         type: 'builder',
@@ -538,14 +566,14 @@ export const GRAMMAR_LESSONS_B1 = [
       },
       {
         type: 'choice',
-        prompt: 'Як правильно передати непряму мову з haben: «Вона каже, що в неї немає грошей»?',
+        prompt: 'Як правильно передати непряму мову з haben (3-тя особа однини): «Вона каже, що в неї немає грошей»?',
         options: [
           'Sie sagt, sie habe kein Geld.',
           'Sie sagt, sie hat kein Geld.',
           'Sie sagt, sie haben kein Geld.'
         ],
         answer: 'Sie sagt, sie habe kein Geld.',
-        explanation: 'Для 3-ї особи однини форма Konjunktiv I від haben — habe.'
+        explanation: 'У непрямій мові для однини (sie) форма Konjunktiv I від haben — habe.'
       },
       {
         type: 'fill',
@@ -556,14 +584,14 @@ export const GRAMMAR_LESSONS_B1 = [
       },
       {
         type: 'choice',
-        prompt: 'Обери правильне речення: «Виглядає так, ніби зараз піде дощ» (als ob).',
+        prompt: 'Яка форма Konjunktiv I правильна для дієслова können у 3-й особі однини (непряма мова)?',
         options: [
-          'Es sieht aus, als ob es gleich regnen würde.',
-          'Es sieht aus, als ob es gleich regnen wird.',
-          'Es sieht aus, als ob es gleich regnet hat.'
+          'Er erklärt, er könne morgen helfen.',
+          'Er erklärt, er kann morgen helfen.',
+          'Er erklärt, er konnte morgen helfen.'
         ],
-        answer: 'Es sieht aus, als ob es gleich regnen würde.',
-        explanation: 'Після als ob уживається Konjunktiv II: regnen würde.'
+        answer: 'Er erklärt, er könne morgen helfen.',
+        explanation: 'Konjunktiv I від können утворюється від основи інфінітива + -e: könne (без умлаута у K-II та без -n у Präsens).'
       },
       {
         type: 'builder',
@@ -573,5 +601,4 @@ export const GRAMMAR_LESSONS_B1 = [
         explanation: 'Обидві частини описують нереальну ситуацію в минулому через hätte/hättest + Partizip II.'
       }
     ]
-  }
-];
+  },
