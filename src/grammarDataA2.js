@@ -858,8 +858,7 @@ export const GRAMMAR_LESSONS_A2 = [
         explanation: 'Ввічливе звертання на Sie будується через Würden Sie ... + Infinitiv.'
       }
     ]
-  }
-],
+  },
 
   {
     id: 'a2_8_reflexiv_praepositionen_da_wo',
