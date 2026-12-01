@@ -1168,4 +1168,633 @@ export const GRAMMAR_LESSONS_B1 = [
       }
     ]
   },
+
+    {
+    id: 'b1_11_adjektivdeklination_komparation_b1',
+    level: 'B1',
+    order: 11,
+    isFree: false,
+    title: 'Повне відмінювання прикметників (з Genitiv) та je ..., desto ...',
+    germanTitle: 'Adjektivdeklination (alle 4 Kasus) & Komparation (immer + Komparativ, je ... desto)',
+    goal: 'Безпомилково відмінювати прикметники у всіх чотирьох відмінках (включно з Genitiv та множиною) і будувати порівняння з immer та je ..., desto/umso ...',
+    ruleSummary:
+      'На рівні B1 до відмінювання прикметників додається Genitiv: після будь-якого артикля чи присвійного займенника (des, der, eines, einer, meines) прикметник має закінчення -en, а в Genitiv без артикля (сильне відмінювання) — -en у чоловічому/середньому роді та -er у жіночому роді та множині. У порівняннях з’являються дві важливі конструкції: «immer + Komparativ» (поступове зростання: immer schneller — дедалі швидше) та «je + Komparativ ..., desto / umso + Komparativ» (пропорційна залежність: «Чим більше я тренуюся, тим краще я говорю»). У частині з «je» дієслово стоїть у кінці (підрядне речення), а після «desto / umso» — одразу після прикметника!',
+    tables: [
+      {
+        title: '1. Повна таблиця закінчень прикметників у всіх 4 відмінках',
+        subtitle: 'Включно з Genitiv та множиною (слабке / змішане / сильне відмінювання)',
+        headers: ['Відмінок', 'Чоловічий (der / ein / —)', 'Жіночий (die / eine / —)', 'Середній (das / ein / —)', 'Множина (die / meine / —)'],
+        rows: [
+          ['Nominativ', '-e / -er / -er', '-e / -e / -e', '-e / -es / -es', '-en / -en / -e'],
+          ['Akkusativ', '-en / -en / -en', '-e / -e / -e', '-e / -es / -es', '-en / -en / -e'],
+          ['Dativ', '-en / -en / -em', '-en / -en / -er', '-en / -en / -em', '-en / -en / -en'],
+          ['Genitiv', '-en / -en / -en', '-en / -en / -er', '-en / -en / -en', '-en / -en / -er']
+        ],
+        example: 'Trotz des starken Regens kaufen wir frische Brötchen und trinken heißen Kaffee.'
+      },
+      {
+        title: '2. Градація та пропорційне порівняння: immer + Komparativ та je ..., desto/umso ...',
+        subtitle: 'Зверни увагу на порядок слів у реченні з je ..., desto/umso ...',
+        headers: ['Конструкція', 'Порядок слів', 'Приклад'],
+        rows: [
+          ['immer + Komparativ', 'звичайний порядок слів (дедалі більше/швидше)', 'Die Tage werden im Frühling immer länger.'],
+          ['je + Komparativ ..., desto / umso + Komparativ', 'Je + Komp. + ... + ДІЄСЛОВО (кінець), desto + Komp. + ДІЄСЛОВО + підмет', 'Je mehr ich übe, desto besser spreche ich Deutsch.']
+        ],
+        example: 'Je früher wir losfahren, umso schneller kommen wir an.'
+      }
+    ],
+    ukrainianTrap:
+      'У конструкції «je ..., desto ...» учні часто ставлять дієслово після підмета в другій частині («desto ich spreche besser» — помилка!). Запам’ятай: «desto / umso + Komparativ» разом займають 1-шу позицію головного речення, тому дієслово йде одразу після них: «desto besser spreche ich». А в Genitiv множини без артикля прикметник має закінчення -er («der Preis frischer Lebensmittel»), а після артикля — -en («der Preis der frischen Lebensmittel»).',
+    examTip:
+      'Якщо перед прикметником у Genitiv стоїть des, der, eines, einer, meines або meiner — сміливо став закінчення -en!',
+    exercises: [
+      {
+        type: 'choice',
+        prompt: 'Обери правильний порядок слів: «Чим більше ти читаєш, тим більшим стає твій словниковий запас».',
+        options: [
+          'Je mehr du liest, desto größer wird dein Wortschatz.',
+          'Je mehr du liest, desto größer dein Wortschatz wird.',
+          'Je mehr liest du, desto größer wird dein Wortschatz.'
+        ],
+        answer: 'Je mehr du liest, desto größer wird dein Wortschatz.',
+        explanation: 'У частині з je дієслово liest стоїть у кінці, а в частині з desto дієслово wird стоїть одразу після desto größer.'
+      },
+      {
+        type: 'fill',
+        prompt: 'Впиши закінчення прикметника у Genitiv: «Wegen des stark___ Sturms fielen viele Bäume um.» (der Sturm)',
+        placeholder: 'en...',
+        answer: 'en',
+        explanation: 'Після des у Genitiv прикметник завжди отримує закінчення -en: des starken Sturms.'
+      },
+      {
+        type: 'builder',
+        prompt: 'Склади речення: «Життя у великих містах стає дедалі дорожчим» (immer teurer).',
+        tokens: ['Das', 'Leben', 'in', 'Großstädten', 'wird', 'immer', 'teurer.'],
+        answer: 'Das Leben in Großstädten wird immer teurer.',
+        explanation: 'Поступове зростання ознаки передається через immer + Komparativ: immer teurer.'
+      },
+      {
+        type: 'choice',
+        prompt: 'Як правильно сказати в Genitiv без артикля: «Запах свіжої кави» (der Kaffee, Genitiv без артикля)?',
+        options: [
+          'Der Duft frischen Kaffees',
+          'Der Duft frischer Kaffees',
+          'Der Duft frischem Kaffees'
+        ],
+        answer: 'Der Duft frischen Kaffees',
+        explanation: 'У Genitiv чоловічого/середнього роду без артикля прикметник отримує закінчення -en (оскільки -s уже є в іменнику Kaffees): frischen Kaffees.'
+      },
+      {
+        type: 'fill',
+        prompt: 'Впиши другу частину парного порівняння: «Je länger man wartet, ___ schwieriger wird die Entscheidung.»',
+        placeholder: 'desto / umso...',
+        answer: 'desto',
+        explanation: 'Після підрядної частини з je головне речення вводиться словом desto (або umso) + Komparativ.'
+      },
+      {
+        type: 'choice',
+        prompt: 'Обери правильне закінчення у множині без артикля (Nominativ): «Важливі рішення потребують часу» (die Entscheidung).',
+        options: [
+          'Wichtige Entscheidungen brauchen Zeit.',
+          'Wichtigen Entscheidungen brauchen Zeit.',
+          'Wichtiger Entscheidungen brauchen Zeit.'
+        ],
+        answer: 'Wichtige Entscheidungen brauchen Zeit.',
+        explanation: 'У множині в Nominativ та Akkusativ без артикля прикметник має сильне закінчення -e: Wichtige Entscheidungen.'
+      },
+      {
+        type: 'builder',
+        prompt: 'Склади речення: «Чим швидше ми працюємо, тим раніше ми закінчимо» (je ..., umso ...).',
+        tokens: ['Je', 'schneller', 'wir', 'arbeiten,', 'umso', 'früher', 'sind', 'wir', 'fertig.'],
+        answer: 'Je schneller wir arbeiten, umso früher sind wir fertig.',
+        explanation: 'У частині з je дієслово arbeiten у кінці, а після umso früher одразу стоїть дієслово sind.'
+      }
+    ]
+  },
+
+  {
+    id: 'b1_12_nebensaetze_konnektoren_b1',
+    level: 'B1',
+    order: 12,
+    isFree: false,
+    title: 'Складнопідрядні речення B1: час, наслідок, мета, умова та допусту',
+    germanTitle: 'Nebensätze B1: während, solange, sobald, seitdem, sodass, damit, falls & selbst wenn',
+    goal: 'Точно поєднувати думки у складнопідрядних реченнях і розрізняти damit vs um ... zu, sodass vs weil та falls vs wenn.',
+    ruleSummary:
+      'На рівні B1 з’являється повний набір сполучників для точних логічних зв’язків (у всіх них дієслово йде в самий кінець підрядного речення): 1) час: während (під час / у той час як), solange (поки / доти, доки), sobald (як тільки), seit / seitdem (відтоді як), bis (поки не), bevor / ehe (перш ніж), nachdem (після того як); 2) наслідок: sodass або so + прикметник ..., dass («так ..., що»); 3) мета: damit («щоб» — обов’язково, коли підмети в головному й підрядному реченнях РІЗНІ!); 4) умова й допусту: falls («у разі якщо»), obwohl («хоча») та auch wenn / selbst wenn («навіть якщо»).',
+    tables: [
+      {
+        title: '1. Розширені часові сполучники (дієслово у кінці підрядного речення)',
+        subtitle: 'Точне позначення одночасності, передування або моменту старту дії',
+        headers: ['Сполучник', 'Значення', 'Приклад'],
+        rows: [
+          ['während', 'під час того як / у той час як (одночасність або протиставлення)', 'Während ich koche, deckt er den Tisch.'],
+          ['solange', 'поки / доти, доки триває стан', 'Solange es regnet, bleiben wir im Café.'],
+          ['sobald', 'як тільки (одразу після завершення дії)', 'Sobald ich zu Hause bin, rufe ich dich an.'],
+          ['seit / seitdem', 'відтоді як (почалося в минулому й триває досі)', 'Seitdem er in Wien wohnt, spricht er viel besser Deutsch.'],
+          ['bis / ehe', 'поки не / перш ніж', 'Wir warten, bis der Regen aufhört. / Ehe wir gehen, prüfen wir alles.']
+        ],
+        example: 'Sobald der Kurs endet, fahren wir nach Hause, weil wir seitdem viel gelernt haben.'
+      },
+      {
+        title: '2. Мета: damit (різні підмети) vs um ... zu (однаковий підмет)',
+        subtitle: 'Головне правило вибору конструкції зі значенням «щоб»',
+        headers: ['Ситуація', 'Конструкція', 'Приклад'],
+        rows: [
+          ['РІЗНІ підмети (я роблю, щоб ти/він...)', 'damit + підмет 2 + ... + дієслово (кінець)', 'Ich erkläre es langsam, damit du alles verstehst.'],
+          ['ОДНАКОВИЙ підмет (я роблю, щоб я...)', 'um ... zu + Infinitiv (або damit)', 'Ich lerne viel, um die Prüfung zu bestehen.']
+        ],
+        example: 'Die Eltern arbeiten viel, damit ihre Kinder studieren können.'
+      },
+      {
+        title: '3. Наслідок (sodass / so ... dass), умова (falls) та допусту (auch wenn / selbst wenn)',
+        subtitle: 'Як виразити результат дії, гіпотетичну умову та поступку',
+        headers: ['Сполучник', 'Значення', 'Приклад'],
+        rows: [
+          ['sodass / so ..., dass', 'так що / настільки ..., що (наслідок)', 'Es war so kalt, dass der See zufror.'],
+          ['falls', 'у разі якщо / раптом (менш імовірна умова)', 'Falls du Hilfe brauchst, melde dich bitte.'],
+          ['auch wenn / selbst wenn', 'навіть якщо (посилений допусту)', 'Selbst wenn es regnet, findet das Konzert statt.']
+        ],
+        example: 'Der Film war so spannend, sodass / dass niemand eingeschlafen ist.'
+      }
+    ],
+    ukrainianTrap:
+      'Найчастіша помилка на іспиті B1 — вживати «um ... zu» при різних дійових особах («Ich gebe dir das Buch, um du es liest» — груба помилка!). Якщо в головному реченні одна особа (ich), а в підрядному інша (du/er/die Kinder), дозволений ТІЛЬКИ сполучник «damit»: «Ich gebe dir das Buch, damit du es liest».',
+    examTip:
+      'У частині Schreiben B1 пара «damit» (при різних особах) та «sodass» / «so ..., dass» (для опису наслідку) одразу піднімає оцінку за граматичну різноманітність.',
+    exercises: [
+      {
+        type: 'choice',
+        prompt: 'Обери правильний сполучник мети (різні підмети): «Я говорю повільніше, щоб ти мене краще розумів».',
+        options: [
+          'Ich spreche langsamer, damit du mich besser verstehst.',
+          'Ich spreche langsamer, um du mich besser zu verstehen.',
+          'Ich spreche langsamer, sodass du mich besser verstehst.'
+        ],
+        answer: 'Ich spreche langsamer, damit du mich besser verstehst.',
+        explanation: 'Підмети різні (ich і du), тому для вираження мети потрібен сполучник damit із дієсловом у кінці.'
+      },
+      {
+        type: 'fill',
+        prompt: 'Впиши сполучник («як тільки»): «___ der Zug ankommt, steigen wir sofort aus.»',
+        placeholder: 'Sobald...',
+        answer: 'Sobald',
+        explanation: '«Як тільки» у німецькій — sobald; дієслово ankommt пишеться разом у кінці підрядного речення.'
+      },
+      {
+        type: 'builder',
+        prompt: 'Склади речення наслідку: «Він говорив так тихо, що я нічого не зрозумів» (so leise, dass).',
+        tokens: ['Er', 'sprach', 'so', 'leise,', 'dass', 'ich', 'nichts', 'verstanden', 'habe.'],
+        answer: 'Er sprach so leise, dass ich nichts verstanden habe.',
+        explanation: 'Корелят so + прислівник leise у головному реченні поєднується з підрядним наслідку через dass.'
+      },
+      {
+        type: 'choice',
+        prompt: 'Як правильно сказати: «Відтоді як я регулярно бігаю, я почуваюся значно бадьорішим»?',
+        options: [
+          'Seitdem ich regelmäßig jogge, fühle ich mich viel fitter.',
+          'Sobald ich regelmäßig jogge, fühle ich mich viel fitter.',
+          'Bevor ich regelmäßig jogge, fühle ich mich viel fitter.'
+        ],
+        answer: 'Seitdem ich regelmäßig jogge, fühle ich mich viel fitter.',
+        explanation: 'Дія почалася в минулому і триває досі — використовуємо сполучник seitdem (або seit).'
+      },
+      {
+        type: 'fill',
+        prompt: 'Впиши сполучник умови («у разі якщо»): «___ du morgen keine Zeit hast, verschieben wir den Termin.»',
+        placeholder: 'Falls...',
+        answer: 'Falls',
+        explanation: 'Falls означає «у разі якщо» і ставить дієслово hast у кінець підрядного речення.'
+      },
+      {
+        type: 'choice',
+        prompt: 'Обери правильний варіант: «Навіть якщо квитки дорогі, ми все одно поїдемо на концерт».',
+        options: [
+          'Selbst wenn die Tickets teuer sind, fahren wir zum Konzert.',
+          'Selbst wenn die Tickets sind teuer, fahren wir zum Konzert.',
+          'Damit die Tickets teuer sind, fahren wir zum Konzert.'
+        ],
+        answer: 'Selbst wenn die Tickets teuer sind, fahren wir zum Konzert.',
+        explanation: 'Посилений допусту «навіть якщо» передається через selbst wenn (або auch wenn) з дієсловом у кінці.'
+      },
+      {
+        type: 'builder',
+        prompt: 'Склади речення: «Поки ти готуєш каву, я швидко перегляну пошту» (während).',
+        tokens: ['Während', 'du', 'Kaffee', 'kochst,', 'checke', 'ich', 'kurz', 'meine', 'E-Mails.'],
+        answer: 'Während du Kaffee kochst, checke ich kurz meine E-Mails.',
+        explanation: 'Одночасність двох дій: während + дієслово kochst у кінці, а головне речення починається з дієслова checke.'
+      }
+    ]
+  },
+
+  {
+    id: 'b1_13_doppelkonnektoren_adverbien_ersatzinfinitiv',
+    level: 'B1',
+    order: 13,
+    isFree: false,
+    title: 'Двоскладні сполучники, прислівники-зв’язки та Ersatzinfinitiv',
+    germanTitle: 'Zweiteilige Konnektoren, Konjunktionaladverbien & Ersatzinfinitiv',
+    goal: 'Вільно поєднувати аргументи парними сполучниками (sowohl ... als auch, einerseits ... andererseits) і будувати Perfekt із модальними дієсловами (Ersatzinfinitiv).',
+    ruleSummary:
+      'Для аргументації на рівні B1 ключові парні сполучники: sowohl ... als auch (як ..., так і ...), nicht nur ..., sondern auch (не лише ..., а й ...), entweder ... oder (або ..., або ...), weder ... noch (ні ..., ні ...), zwar ..., aber (хоча ..., але ...) та einerseits ..., andererseits (з одного боку ..., з іншого боку ...). Також у дискурсі вживаються прислівники-зв’язки (infolgedessen — внаслідок цього, dadurch — завдяки цьому, dagegen/hingegen — натомість, immerhin — принаймні/все-таки, übrigens — до речі, schließlich — зрештою, jedenfalls — у будь-якому разі) — після них дієслово стоїть на 2-му місці! А коли модальне дієслово стоїть у Perfekt разом з іншим дієсловом, у кінці стоять ДВА ІНФІНІТИВИ (Ersatzinfinitiv): «Ich habe das nicht machen können».',
+    tables: [
+      {
+        title: '1. Двоскладні сполучники для аргументації (B1)',
+        subtitle: 'Особливо корисні для висловлення власної думки (Sprechen & Schreiben Teil 2)',
+        headers: ['Парний сполучник', 'Переклад', 'Приклад'],
+        rows: [
+          ['sowohl ..., als auch ...', 'як ..., так і ...', 'Das Angebot ist sowohl günstig als auch flexibel.'],
+          ['nicht nur ..., sondern auch ...', 'не лише ..., а й ...', 'Sie spricht nicht nur Deutsch, sondern auch Französisch.'],
+          ['einerseits ..., andererseits ...', 'з одного боку ..., з іншого боку ...', 'Einerseits spart man Zeit, andererseits kostet es mehr Geld.'],
+          ['zwar ..., aber ...', 'хоча (правда) ..., але ...', 'Die Arbeit ist zwar anstrengend, aber macht viel Spaß.'],
+          ['weder ... noch / entweder ... oder', 'ні ... ні / або ... або', 'Er hat weder angerufen noch geschrieben.']
+        ],
+        example: 'Einerseits ist Homeoffice bequem, andererseits fehlt der direkte Kontakt zu Kollegen.'
+      },
+      {
+        title: '2. Прислівники-зв’язки у тексті (дієслово на 2-му місці!)',
+        subtitle: 'Вони займають 1-шу позицію в реченні, тому після них одразу йде дієслово',
+        headers: ['Прислівник', 'Значення', 'Приклад'],
+        rows: [
+          ['infolgedessen / dadurch', 'внаслідок цього / завдяки цьому', 'Er hat viel geübt. Dadurch hat er die Prüfung geschafft.'],
+          ['dagegen / hingegen', 'натомість, на противагу цьому', 'Mein Bruder mag Sport, ich hingegen lese lieber.'],
+          ['immerhin', 'принаймні, все-таки (позитивна оцінка)', 'Es hat geregnet, immerhin war es nicht kalt.'],
+          ['übrigens / schließlich / jedenfalls', 'до речі / зрештою / у будь-якому разі', 'Übrigens beginnt der Kurs schon morgen.']
+        ],
+        example: 'Der Zug hatte Verspätung; infolgedessen habe ich den Anschluss verpasst.'
+      },
+      {
+        title: '3. Ersatzinfinitiv (Perfekt модальних дієслів у складному реченні)',
+        subtitle: 'Замість Partizip II модального дієслова в кінці стоять два інфінітиви!',
+        headers: ['Ситуація', 'Формула', 'Приклад'],
+        rows: [
+          ['Головне речення в Perfekt', 'haben + ... + Infinitiv (основний) + Infinitiv (модальний)', 'Ich habe gestern leider nicht kommen können.'],
+          ['Підрядне речення з weil/dass', '..., weil + підмет + ... + haben + Infinitiv + Infinitiv', 'Er war traurig, weil er nicht hat mitfahren dürfen.']
+        ],
+        example: 'Wir haben das Problem zum Glück schnell lösen können.'
+      }
+    ],
+    ukrainianTrap:
+      'У минулому часі Perfekt із модальним дієсловом ніколи не кажуть «Ich habe das nicht machen gekonnt»! Замість «gekonnt» ставимо інфінітив «können»: «Ich habe das nicht machen können» (два інфінітиви підряд у кінці речення).',
+    examTip:
+      'На усному іспиті Goethe/telc B1 (частина обговорення теми «За і проти») зв’язка «Einerseits ..., andererseits ...» та «Sowohl ..., als auch ...» одразу структурує твою відповідь і додає балів.',
+    exercises: [
+      {
+        type: 'choice',
+        prompt: 'Обери правильний Ersatzinfinitiv: «Я вчора, на жаль, не зміг прийти» (Perfekt + können).',
+        options: [
+          'Ich habe gestern leider nicht kommen können.',
+          'Ich habe gestern leider nicht kommen gekonnt.',
+          'Ich bin gestern leider nicht kommen können.'
+        ],
+        answer: 'Ich habe gestern leider nicht kommen können.',
+        explanation: 'У Perfekt модального дієслова разом з основним дієсловом використовується подвійний інфінітив: kommen können.'
+      },
+      {
+        type: 'fill',
+        prompt: 'Доповни парний сполучник: «Er beherrscht sowohl Englisch ___ auch Spanisch.»',
+        placeholder: 'als...',
+        answer: 'als',
+        explanation: 'Стійка пара «як ..., так і ...» — це sowohl ..., als auch ...'
+      },
+      {
+        type: 'builder',
+        prompt: 'Склади речення з аргументацією: «З одного боку робота цікава, з іншого боку вона вимагає багато часу».',
+        tokens: ['Einerseits', 'ist', 'die', 'Arbeit', 'interessant,', 'andererseits', 'braucht', 'sie', 'viel', 'Zeit.'],
+        answer: 'Einerseits ist die Arbeit interessant, andererseits braucht sie viel Zeit.',
+        explanation: 'Після einerseits і andererseits дієвідмінне дієслово стоїть на 2-му місці (ist / braucht).'
+      },
+      {
+        type: 'choice',
+        prompt: 'Яке слово означає «принаймні / все-таки» в реченні: «Ми не виграли, але принаймні добре зіграли»?',
+        options: [
+          'Wir haben nicht gewonnen, aber immerhin haben wir gut gespielt.',
+          'Wir haben nicht gewonnen, aber infolgedessen haben wir gut gespielt.',
+          'Wir haben nicht gewonnen, aber übrigens haben wir gut gespielt.'
+        ],
+        answer: 'Wir haben nicht gewonnen, aber immerhin haben wir gut gespielt.',
+        explanation: 'Immerhin вводить втішний або позитивний підсумок («принаймні / все ж таки»).'
+      },
+      {
+        type: 'fill',
+        prompt: 'Впиши інфінітив модального дієслова в кінці: «Sie hat den Vertrag gestern noch unterschreiben ___.» (müssen)',
+        placeholder: 'müssen...',
+        answer: 'müssen',
+        explanation: 'Ersatzinfinitiv: після unterschreiben у Perfekt ставимо інфінітив müssen (а не gemusst).'
+      },
+      {
+        type: 'choice',
+        prompt: 'Обери правильний порядок слів після «dadurch» («завдяки цьому»): «Він багато читав. Завдяки цьому він покращив свій стиль».',
+        options: [
+          'Dadurch hat er seinen Stil verbessert.',
+          'Dadurch er hat seinen Stil verbessert.',
+          'Dadurch seinen Stil hat er verbessert.'
+        ],
+        answer: 'Dadurch hat er seinen Stil verbessert.',
+        explanation: 'Dadurch займає 1-шу позицію в реченні, тому допоміжне дієслово hat стоїть на 2-му місці.'
+      },
+      {
+        type: 'builder',
+        prompt: 'Склади речення: «Вона не лише розумна, а й дуже працьовита» (nicht nur ..., sondern auch).',
+        tokens: ['Sie', 'ist', 'nicht', 'nur', 'klug,', 'sondern', 'auch', 'sehr', 'fleißig.'],
+        answer: 'Sie ist nicht nur klug, sondern auch sehr fleißig.',
+        explanation: 'Парний сполучник nicht nur ..., sondern auch ... поєднує два однорідні прикметники.'
+      }
+    ]
+  },
+
+  {
+    id: 'b1_14_wortbildung_suffixe_komposita',
+    level: 'B1',
+    order: 14,
+    isFree: false,
+    title: 'Словотвір B1: суфікси іменників і прикметників та Komposita',
+    germanTitle: 'Wortbildung: Suffixe, Präfixe (un-, -los, -bar, -voll) & Komposita',
+    goal: 'Визначати рід іменників за розширеним списком суфіксів, утворювати прикметники з префіксами й суфіксами та правильно з’єднувати складні іменники (Komposita).',
+    ruleSummary:
+      'На рівні B1 знання словотвору дозволяє розуміти сотні незнайомих слів без словника: 1) рід іменника надійно підказують суфікси (-ung, -heit, -keit, -schaft, -tät, -ion, -ik → die; -chen, -lein, -ment, -um → das; -er, -ling, -ismus → der); 2) прикметники утворюються за допомогою префікса un- (заперечення) та суфіксів -lich, -ig, -isch, -sam, -bar (можливість), -los (відсутність чогось = «без...»), -voll (наповненість = «сповнений...»); 3) у складних іменниках (Komposita) рід і множину визначає ОСТАННЄ слово, а між частинами часто ставиться сполучна морфема -s-, -n- або -en-.',
+    tables: [
+      {
+        title: '1. Прогнозований рід іменників за суфіксами (B1)',
+        subtitle: 'Додаємо інтернаціональні та абстрактні суфікси до базового списку A2',
+        headers: ['Артикль', 'Суфікси', 'Приклади слів B1'],
+        rows: [
+          ['die (жіночий рід)', '-ung, -heit, -keit, -schaft, -tät, -ion, -ik', 'die Freundschaft, die Universität, die Diskussion, die Technik'],
+          ['das (середній рід)', '-chen, -lein, -ment, -um', 'das Dokument, das Instrument, das Zentrum, das Datum'],
+          ['der (чоловічий рід)', '-er (дійова особа/прилад), -ling, -ismus', 'der Empfänger, der Frühling, der Optimismus, der Tourismus']
+        ],
+        example: 'Die Diskussion über den Tourismus im Zentrum war sehr interessant.'
+      },
+      {
+        title: '2. Утворення прикметників: суфікси та префікс un-',
+        subtitle: 'Зверни увагу на антоніми з -voll та -los',
+        headers: ['Морфема', 'Значення', 'Приклади'],
+        rows: [
+          ['un- (префікс)', 'заперечення («не-»)', 'unmöglich, unfreundlich, unzufrieden, unglaublich'],
+          ['-los (суфікс)', 'відсутність («без-»)', 'arbeitslos, kostenlos, fehlerlos, endlos'],
+          ['-voll (суфікс)', 'наявність / повнота', 'wertvoll, sinnvoll, liebevoll, hoffnungsvoll'],
+          ['-bar (суфікс)', 'можливість дії', 'machbar, erreichbar, essbar, bezahlbar'],
+          ['-lich / -ig / -isch / -sam', 'ознака / приналежність / схильність', 'freundlich, ruhig, typisch, sparsam, aufmerksam']
+        ],
+        example: 'Der Kurs ist kostenlos, sehr sinnvoll und für alle erreichbar.'
+      },
+      {
+        title: '3. Складні іменники (Komposita) та сполучні морфеми',
+        subtitle: 'Головне слово — ОСТАННЄ; між частинами часто з’являється -s-, -n- або -en-',
+        headers: ['Складові слова', 'Сполучний елемент', 'Складне слово + артикль останнього слова'],
+        rows: [
+          ['die Arbeit + der Platz', '-s- (після -ung, -heit, -keit, -ion, -tät)', 'der Arbeitsplatz (чол. рід за der Platz)'],
+          ['die Prüfung + die Angst', '-s-', 'die Prüfungsangst (жін. рід за die Angst)'],
+          ['die Straße + die Bahn', '-n-', 'die Straßenbahn (жін. рід за die Bahn)'],
+          ['das Wort + das Buch', 'без сполучника', 'das Wörterbuch (сер. рід за das Buch)']
+        ],
+        example: 'Die Straßenbahn hält direkt vor meinem neuen Arbeitsplatz.'
+      }
+    ],
+    ukrainianTrap:
+      'У складному іменнику рід завжди визначається за ОСТАННІМ словом: «die Arbeit + der Platz = der Arbeitsplatz» (чоловічий рід, хоча die Arbeit жіночого роду!). І не плутай суфікси -los (arbeitslos — безробітний, kostenfrei/kostenlos — безкоштовний) та -voll (wertvoll — цінний, sinnvoll — змістовний).',
+    examTip:
+      'Якщо на іспиті B1 трапилося довге складне слово, поділи його з кінця: останнє слово дасть тобі і головне значення, і точний рід (der/die/das).',
+    exercises: [
+      {
+        type: 'choice',
+        prompt: 'Який артикль має слово «die/der/das Dokument» (суфікс -ment)?',
+        options: ['das Dokument', 'die Dokument', 'der Dokument'],
+        answer: 'das Dokument',
+        explanation: 'Іменники із суфіксом -ment (das Dokument, das Instrument, das Medikament) мають середній рід (das).'
+      },
+      {
+        type: 'fill',
+        prompt: 'Утвори прикметник зі значенням «без роботи / безробітний»: «Er ist seit zwei Monaten ___.» (Arbeit + -los)',
+        placeholder: 'arbeitslos...',
+        answer: 'arbeitslos',
+        explanation: 'Суфікс -los означає відсутність чогось («без»): die Arbeit + -s- + -los → arbeitslos.'
+      },
+      {
+        type: 'builder',
+        prompt: 'Склади речення зі складним іменником (die Prüfung + -s- + die Angst): «У багатьох студентів є страх перед іспитами».',
+        tokens: ['Viele', 'Studenten', 'haben', 'große', 'Prüfungsangst.'],
+        answer: 'Viele Studenten haben große Prüfungsangst.',
+        explanation: 'Після суфікса -ung у складному слові завжди ставиться сполучна -s-: die Prüfungsangst.'
+      },
+      {
+        type: 'choice',
+        prompt: 'Якого роду складне слово «Arbeitsplatz» (die Arbeit + der Platz)?',
+        options: ['der Arbeitsplatz', 'die Arbeitsplatz', 'das Arbeitsplatz'],
+        answer: 'der Arbeitsplatz',
+        explanation: 'Рід складного іменника визначає останнє слово: der Platz → der Arbeitsplatz.'
+      },
+      {
+        type: 'fill',
+        prompt: 'Утвори антонім до слова «möglich» за допомогою префікса un-: «Das ist leider ___.»',
+        placeholder: 'unmöglich...',
+        answer: 'unmöglich',
+        explanation: 'Префікс un- надає прикметнику протилежного значення: möglich → unmöglich (неможливий).'
+      },
+      {
+        type: 'choice',
+        prompt: 'Обери прикметник зі значенням «змістовний / доцільний» (der Sinn + -voll):',
+        options: ['sinnvoll', 'sinnlos', 'sinnbar'],
+        answer: 'sinnvoll',
+        explanation: 'Суфікс -voll передає повноту якості: sinnvoll («сповнений сенсу, доцільний»), а sinnlos — «безглуздий».'
+      },
+      {
+        type: 'builder',
+        prompt: 'Склади речення: «Дискусія про туризм була дуже цікавою» (die Diskussion, der Tourismus).',
+        tokens: ['Die', 'Diskussion', 'über', 'den', 'Tourismus', 'war', 'sehr', 'interessant.'],
+        answer: 'Die Diskussion über den Tourismus war sehr interessant.',
+        explanation: 'Суфікс -ion → die Diskussion (жін. рід); суфікс -ismus → der Tourismus (чол. рід, в Akk. den Tourismus).'
+      }
+    ]
+  },
+
+  {
+    id: 'b1_final_exam',
+    level: 'B1',
+    order: 15,
+    isFree: false,
+    isFinalExam: true,
+    title: 'Фінальний іспит рівня B1',
+    germanTitle: 'Abschlusstest B1 (Goethe / telc B1 Niveau & Fehler-Training)',
+    goal: 'Комплексна перевірка всіх тем рівня B1: Genitiv, n-Deklination, субстантивація, часи й пасив, Konjunktiv I/II, Partizip I/II, відносні речення, складнопідрядні речення та словотвір.',
+    ruleSummary:
+      'Цей підсумковий тест охоплює всі ключові теми граматики рівня B1. Як і в попередніх рівнях, якщо ти припустишся помилки в завданні з певної теми, система автоматично додасть 2 додаткові вправи на закріплення цієї теми в кінець іспиту. Для успішного зарахування рівня потрібно набрати від 70% правильних відповідей.',
+    tables: [
+      {
+        title: 'Правила фінального іспиту рівня B1',
+        subtitle: 'Формат перевірки та автоматичне відпрацювання слабких тем',
+        headers: ['Параметр', 'Умова'],
+        rows: [
+          ['Кількість завдань', '12 змішаних завдань з усіх розділів курсу B1'],
+          ['Розумне закріплення', 'Помилка в темі X → +2 додаткові вправи з теми X у кінець тесту'],
+          ['Прохідний поріг', 'від 70% правильних відповідей → «Засвоєно ✓» + 75 🪙'],
+          ['Нагорода за відповідь', '+10 XP та +10 🪙 за кожну правильну відповідь']
+        ],
+        example: 'Wer alle Themen gut beherrscht, besteht die B1-Prüfung problemlos.'
+      }
+    ],
+    ukrainianTrap:
+      'На рівні B1 помилки найчастіше виникають на стику двох правил: наприклад, коли потрібно одночасно обрати правильний сполучник (damit vs um...zu, obwohl vs trotzdem) і поставити дієслово в потрібну позицію або форму (Ersatzinfinitiv, Konjunktiv II, Passiv).',
+    examTip:
+      'Перед натисканням відповіді перевір: 1) де стоїть відмінюване дієслово (2-ге місце чи кінець); 2) який відмінок вимагає прийменник/дієслово; 3) чи збігаються підмети для damit / um ... zu.',
+    exercises: [
+      {
+        type: 'choice',
+        sourceLessonId: 'b1_1_kasus_genitiv_ndekl',
+        topicTag: 'Genitiv та n-Deklination',
+        prompt: 'Обери правильний варіант: «На підставі поганої погоди рейс скасували» (aufgrund + Genitiv).',
+        options: [
+          'Aufgrund des schlechten Wetters wurde der Flug abgesagt.',
+          'Aufgrund dem schlechten Wetter wurde der Flug abgesagt.',
+          'Aufgrund den schlechten Wetter wurde der Flug abgesagt.'
+        ],
+        answer: 'Aufgrund des schlechten Wetters wurde der Flug abgesagt.',
+        explanation: 'Aufgrund вимагає Genitiv: das Wetter → des schlechten Wetters.'
+      },
+      {
+        type: 'choice',
+        sourceLessonId: 'b1_2_nominalisierung_indefinita',
+        topicTag: 'Субстантивація прикметників і дієприкметників',
+        prompt: 'Обери правильну форму: «Новий службовець працює тут із понеділка» (ein Angestellter).',
+        options: [
+          'Ein neuer Angestellter arbeitet seit Montag hier.',
+          'Ein neuer Angestellte arbeitet seit Montag hier.',
+          'Ein neuen Angestellter arbeitet seit Montag hier.'
+        ],
+        answer: 'Ein neuer Angestellter arbeitet seit Montag hier.',
+        explanation: 'Після ein у Nominativ чоловічого роду субстантивований дієприкметник отримує -er: ein neuer Angestellter.'
+      },
+      {
+        type: 'choice',
+        sourceLessonId: 'b1_3_tempora_vergangenheit_zukunft',
+        topicTag: 'Часи B1 (Plusquamperfekt / Futur II)',
+        prompt: 'Обери правильний Plusquamperfekt: «Після того як вона склала іспит, вона поїхала у відпустку».',
+        options: [
+          'Nachdem sie die Prüfung bestanden hatte, fuhr sie in Urlaub.',
+          'Nachdem sie die Prüfung bestand hatte, fuhr sie in Urlaub.',
+          'Nachdem sie die Prüfung bestanden war, fuhr sie in Urlaub.'
+        ],
+        answer: 'Nachdem sie die Prüfung bestanden hatte, fuhr sie in Urlaub.',
+        explanation: 'Попередня дія в минулому передається через Plusquamperfekt: bestanden hatte.'
+      },
+      {
+        type: 'choice',
+        sourceLessonId: 'b1_4_passiv_alle_formen_alternativen',
+        topicTag: 'Пасив та альтернативи пасиву',
+        prompt: 'Обери правильний Perfekt пасиву: «Лист уже відправили».',
+        options: [
+          'Der Brief ist schon abgeschickt worden.',
+          'Der Brief ist schon abgeschickt geworden.',
+          'Der Brief hat schon abgeschickt worden.'
+        ],
+        answer: 'Der Brief ist schon abgeschickt worden.',
+        explanation: 'У Perfekt пасиву вживається форма worden (без ge-): ist abgeschickt worden.'
+      },
+      {
+        type: 'choice',
+        sourceLessonId: 'b1_5_konjunktiv2_vergangenheit_konjunktiv1',
+        topicTag: 'Konjunktiv II (минулий час) та Konjunktiv I',
+        prompt: 'Обери правильний Konjunktiv II минулого часу: «Якби я це знав, я б не прийшов».',
+        options: [
+          'Wenn ich das gewusst hätte, wäre ich nicht gekommen.',
+          'Wenn ich das wusste, würde ich nicht kommen.',
+          'Wenn ich das gewusst wäre, hätte ich nicht gekommen.'
+        ],
+        answer: 'Wenn ich das gewusst hätte, wäre ich nicht gekommen.',
+        explanation: 'Нереальна умова в минулому будується через hätte/wäre + Partizip II в обох частинах.'
+      },
+      {
+        type: 'choice',
+        sourceLessonId: 'b1_6_verben_praepositionen_reflexiv_da_wo',
+        topicTag: 'Керування дієслів та da(r)- / wo(r)-',
+        prompt: 'Обери правильний варіант: «Усе залежить від погоди» (abhängen von + Dativ).',
+        options: [
+          'Alles hängt vom Wetter ab.',
+          'Alles hängt auf das Wetter ab.',
+          'Alles hängt über dem Wetter ab.'
+        ],
+        answer: 'Alles hängt vom Wetter ab.',
+        explanation: 'Abhängen керує прийменником von + Dativ: von + dem Wetter → vom Wetter.'
+      },
+      {
+        type: 'choice',
+        sourceLessonId: 'b1_7_infinitiv_brauchen_zu',
+        topicTag: 'Інфінітивні звороти та brauchen + zu',
+        prompt: 'Обери правильний варіант: «Тобі не потрібно сьогодні готувати вечерю» (brauchen).',
+        options: [
+          'Du brauchst heute kein Abendessen zu kochen.',
+          'Du brauchst heute kein Abendessen kochen.',
+          'Du musst heute kein Abendessen zu kochen.'
+        ],
+        answer: 'Du brauchst heute kein Abendessen zu kochen.',
+        explanation: 'Конструкція nicht/kein ... brauchen вимагає частки zu перед інфінітивом у кінці.'
+      },
+      {
+        type: 'choice',
+        sourceLessonId: 'b1_8_partizip_1_2_attribut',
+        topicTag: 'Partizip I та Partizip II як означення',
+        prompt: 'Обери правильну форму: «Дитина, яка спить, лежить у ліжку» (Partizip I, das Kind).',
+        options: [
+          'Das schlafende Kind liegt im Bett.',
+          'Das geschlafene Kind liegt im Bett.',
+          'Das schlafend Kind liegt im Bett.'
+        ],
+        answer: 'Das schlafende Kind liegt im Bett.',
+        explanation: 'Активна одночасна дія передається через Partizip I (schlafend) + закінчення -e після das.'
+      },
+      {
+        type: 'choice',
+        sourceLessonId: 'b1_9_relativsaetze_alle_kasus_was_wo',
+        topicTag: 'Відносні речення (Genitiv / was / wo)',
+        prompt: 'Обери правильний відносний займенник у Genitiv: «Ось чоловік, чия машина стоїть перед будинком».',
+        options: [
+          'Hier ist der Mann, dessen Auto vor dem Haus steht.',
+          'Hier ist der Mann, deren Auto vor dem Haus steht.',
+          'Hier ist der Mann, dem Auto vor dem Haus steht.'
+        ],
+        answer: 'Hier ist der Mann, dessen Auto vor dem Haus steht.',
+        explanation: 'Власник чоловічого роду (der Mann) → у Genitiv вживається dessen (без артикля перед Auto).'
+      },
+      {
+        type: 'choice',
+        sourceLessonId: 'b1_11_adjektivdeklination_komparation_b1',
+        topicTag: 'Відмінювання прикметників та je ..., desto ...',
+        prompt: 'Обери правильний порядок слів: «Чим більше ти читаєш, тим більшим стає твій словниковий запас».',
+        options: [
+          'Je mehr du liest, desto größer wird dein Wortschatz.',
+          'Je mehr du liest, desto größer dein Wortschatz wird.',
+          'Je mehr liest du, desto größer wird dein Wortschatz.'
+        ],
+        answer: 'Je mehr du liest, desto größer wird dein Wortschatz.',
+        explanation: 'Після desto größer одразу стоїть дієслово wird (2-га позиція головного речення).'
+      },
+      {
+        type: 'choice',
+        sourceLessonId: 'b1_12_nebensaetze_konnektoren_b1',
+        topicTag: 'Складнопідрядні речення (damit / sodass / sobald)',
+        prompt: 'Обери правильний сполучник мети (різні підмети): «Я говорю повільніше, щоб ти мене краще розумів».',
+        options: [
+          'Ich spreche langsamer, damit du mich besser verstehst.',
+          'Ich spreche langsamer, um du mich besser zu verstehen.',
+          'Ich spreche langsamer, sodass du mich besser verstehst.'
+        ],
+        answer: 'Ich spreche langsamer, damit du mich besser verstehst.',
+        explanation: 'При різних підметах (ich і du) для мети вживається сполучник damit.'
+      },
+      {
+        type: 'choice',
+        sourceLessonId: 'b1_13_doppelkonnektoren_adverbien_ersatzinfinitiv',
+        topicTag: 'Двоскладні сполучники та Ersatzinfinitiv',
+        prompt: 'Обери правильний Ersatzinfinitiv: «Я вчора, на жаль, не зміг прийти» (Perfekt + können).',
+        options: [
+          'Ich habe gestern leider nicht kommen können.',
+          'Ich habe gestern leider nicht kommen gekonnt.',
+          'Ich bin gestern leider nicht kommen können.'
+        ],
+        answer: 'Ich habe gestern leider nicht kommen können.',
+        explanation: 'У Perfekt модального дієслова разом з інфінітивом використовується подвійний інфінітив: kommen können.'
+      }
+    ]
+  }
 ];
+
