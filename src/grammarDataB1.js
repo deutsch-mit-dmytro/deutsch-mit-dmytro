@@ -461,7 +461,7 @@ export const GRAMMAR_LESSONS_B1 = [
       }
     ]
   },
-  
+
   {
     id: 'b1_5_konjunktiv2_vergangenheit_konjunktiv1',
     level: 'B1',
@@ -603,7 +603,7 @@ export const GRAMMAR_LESSONS_B1 = [
     ]
   },
 
-    {
+  {
     id: 'b1_6_verben_praepositionen_reflexiv_da_wo',
     level: 'B1',
     order: 6,
@@ -834,7 +834,7 @@ export const GRAMMAR_LESSONS_B1 = [
     ]
   },
 
-   {
+  {
     id: 'b1_8_partizip_1_2_attribut',
     level: 'B1',
     order: 8,
@@ -939,6 +939,7 @@ export const GRAMMAR_LESSONS_B1 = [
     ]
   },
 
+  {
     id: 'b1_9_relativsaetze_alle_kasus_was_wo',
     level: 'B1',
     order: 9,
@@ -947,7 +948,7 @@ export const GRAMMAR_LESSONS_B1 = [
     germanTitle: 'Relativsätze (alle Kasus, Präpositionen, dessen/deren, was & wo)',
     goal: 'Будувати відносні речення в Nominativ, Akkusativ, Dativ та Genitiv (dessen/deren), вживати прийменники перед відносним займенником і правильно використовувати was та wo.',
     ruleSummary:
-      'На рівні B1 відносні речення охоплюють усі 4 відмінки. Рід і число відносного займенника завжди визначаються за іменником у головному реченні, а відмінок — за його роллю (дієсловом або прийменником) у самому відносному реченні (дієслово йде в кінець). У Genitiv замість звичайного артикля використовуємо dessen (для чол. та сер. роду: «чий / якого») та deren (для жін. роду та множини: «чия / чиї / яких»). Після неозначених слів alles, etwas, nichts, das, vieles або найвищого ступеня (das Beste) замість der/die/das ставимо was, а після назв місць/міст — wo / wohin / woher.',
+      'Щоб безпомилково обрати відносний займенник у будь-якому з 4 відмінків, розділи речення на дві частини: РІД і ЧИСЛО завжди беремо з лівої частини (від іменника, про який говоримо), а ВІДМІНОК — із правої частини (від дієслова чи прийменника всередині самого відносного речення, де відмінюване дієслово стоїть у кінці). Якщо всередині відносного речення є прийменник (наприклад, sprechen über + Akk. або fahren mit + Dat.), він ставиться безпосередньо перед відносним займенником і визначає його відмінок (das Thema, über das wir sprechen). У Genitiv використовуємо dessen (для чоловічого й середнього роду: «чий / якого») та deren (для жіночого роду й множини: «чия / чиї / яких») — причому іменник одразу після dessen/deren вживається БЕЗ артикля (der Mann, dessen Auto neu ist). Після узагальнюючих слів alles, etwas, nichts, das, vieles або найвищого ступеня (das Beste) замість der/die/das ставимо was, а після назв місць/міст — wo / wohin / woher.',
     tables: [
       {
         title: '1. Повна таблиця відносних займенників у всіх 4 відмінках',
@@ -1168,7 +1169,7 @@ export const GRAMMAR_LESSONS_B1 = [
     ]
   },
 
-    {
+  {
     id: 'b1_11_adjektivdeklination_komparation_b1',
     level: 'B1',
     order: 11,
@@ -1395,7 +1396,7 @@ export const GRAMMAR_LESSONS_B1 = [
     germanTitle: 'Zweiteilige Konnektoren, Konjunktionaladverbien & Ersatzinfinitiv',
     goal: 'Вільно поєднувати аргументи парними сполучниками (sowohl ... als auch, einerseits ... andererseits) і будувати Perfekt із модальними дієсловами (Ersatzinfinitiv).',
     ruleSummary:
-      'Для аргументації на рівні B1 ключові парні сполучники: sowohl ... als auch (як ..., так і ...), nicht nur ..., sondern auch (не лише ..., а й ...), entweder ... oder (або ..., або ...), weder ... noch (ні ..., ні ...), zwar ..., aber (хоча ..., але ...) та einerseits ..., andererseits (з одного боку ..., з іншого боку ...). Також у дискурсі вживаються прислівники-зв’язки (infolgedessen — внаслідок цього, dadurch — завдяки цьому, dagegen/hingegen — натомість, immerhin — принаймні/все-таки, übrigens — до речі, schließlich — зрештою, jedenfalls — у будь-якому разі) — після них дієслово стоїть на 2-му місці! А коли модальне дієслово стоїть у Perfekt разом з іншим дієсловом, у кінці стоять ДВА ІНФІНІТИВИ (Ersatzinfinitiv): «Ich habe das nicht machen können».',
+      'Для логічної аргументації на рівні B1 ключові парні сполучники: sowohl ... als auch (як ..., так і ...), nicht nur ..., sondern auch (не лише ..., а й ...), entweder ... oder (або ..., або ...), weder ... noch (ні ..., ні ...), zwar ..., aber (хоча ..., але ...) та einerseits ..., andererseits (з одного боку ..., з іншого боку ...). Прислівники-зв’язки (infolgedessen — внаслідок цього, dadurch — завдяки цьому, dagegen/hingegen — натомість, immerhin — принаймні/все-таки, übrigens — до речі, schließlich — зрештою, jedenfalls — у будь-якому разі) займають 1-шу позицію в реченні, тому дієвідмінне дієслово стоїть одразу після них на 2-му місці. Окрема важлива конструкція B1 — Ersatzinfinitiv (подвійний інфінітив): коли модальне дієслово стоїть у Perfekt разом з іншим дієсловом, замість Partizip II модального дієслова (gekonnt/gemusst) у кінці стоять два інфінітиви: «Ich habe das nicht machen können». У підрядному реченні (з weil, dass тощо) у цій конструкції діє особливе правило порядку слів: відмінюване дієслово haben НЕ йде в самий кінець, а стає ПЕРЕД двома інфінітивами: «..., weil ich das nicht habe machen können».',
     tables: [
       {
         title: '1. Двоскладні сполучники для аргументації (B1)',
@@ -1796,4 +1797,3 @@ export const GRAMMAR_LESSONS_B1 = [
     ]
   }
 ];
-
