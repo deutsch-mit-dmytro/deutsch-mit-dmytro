@@ -601,5 +601,571 @@ export const GRAMMAR_LESSONS_B1 = [
         explanation: 'Обидві частини описують нереальну ситуацію в минулому через hätte/hättest + Partizip II.'
       }
     ]
-  }
-  ];
+  },
+
+    {
+    id: 'b1_6_verben_praepositionen_reflexiv_da_wo',
+    level: 'B1',
+    order: 6,
+    isFree: false,
+    title: 'Керування дієслів, зворотні дієслова та da(r)- / wo(r)-',
+    germanTitle: 'Verben mit Präpositionen, Reflexivpronomen (Akk/Dat) & Pronominaladverbien',
+    goal: 'Упевнено вживати дієслова з фіксованим прийменником, розрізняти sich у Akkusativ і Dativ та поєднувати підрядні речення через daran/darauf/darüber.',
+    ruleSummary:
+      'На рівні B1 розширюється словник дієслів із фіксованим прийменником і відмінком (sich kümmern um + Akk., sich beschweren über + Akk., abhängen von + Dat., beitragen zu + Dat.). Якщо далі йде не людина, а предмет, ідея чи ціле підрядне речення з dass/ob/Infinitiv, використовуємо конструкцію da(r)- + прийменник як місток-корелят (Ich freue mich darauf, dass du kommst). Також у зворотних дієсловах стежимо: якщо з’являється прямий додаток у Akkusativ (наприклад, частини тіла чи речі), зворотний займенник sich у 1-й та 2-й особі однини переходить у Dativ (mir / dir).',
+    tables: [
+      {
+        title: '1. Нові дієслова B1 з фіксованим прийменником та відмінком',
+        subtitle: 'Вчимо дієслово одразу з прийменником, відмінком та формою для неживого предмета',
+        headers: ['Дієслово + прийменник', 'Відмінок', 'Переклад', 'Місток (da(r)-) / Питання (wo(r)-)'],
+        rows: [
+          ['sich kümmern um', '+ Akkusativ', 'піклуватися про когось / щось', 'darum / worum?'],
+          ['sich beschweren über', '+ Akkusativ', 'скаржитися на щось', 'darüber / worüber?'],
+          ['verzichten auf', '+ Akkusativ', 'відмовлятися від чогось', 'darauf / worauf?'],
+          ['sich gewöhnen an', '+ Akkusativ', 'звикати до чогось', 'daran / woran?'],
+          ['abhängen von', '+ Dativ', 'залежати від чогось', 'davon / wovon?'],
+          ['beitragen zu', '+ Dativ', 'сприяти чомусь, робити внесок', 'dazu / wozu?']
+        ],
+        example: 'Es hängt davon ab, ob wir rechtzeitig fertig werden.'
+      },
+      {
+        title: '2. Зворотні дієслова: коли mich/dich, а коли mir/dir?',
+        subtitle: 'У 3-й особі однини й множини завжди sich, у wir — uns, у ihr — euch; різниця лише для ich та du',
+        headers: ['Ситуація в реченні', 'ich / du', 'Приклад'],
+        rows: [
+          ['Немає іншого додатка в Akkusativ', 'mich / dich (Akkusativ)', 'Ich beeile mich. / Du kümmerst dich darum.'],
+          ['Є прямий додаток у Akkusativ (щось собі)', 'mir / dir (Dativ)', 'Ich putze mir die Zähne. / Du merkst dir das Wort.'],
+          ['Стійкі дієслова з Dativ (sich vorstellen, sich leisten, sich überlegen)', 'mir / dir (Dativ)', 'Ich stelle mir die Zukunft vor. / Überleg dir das gut!']
+        ],
+        example: 'Ich überlege mir das genau und ziehe mir eine warme Jacke an.'
+      },
+      {
+        title: '3. Місток da(r)- перед підрядним реченням (dass / ob / Infinitiv)',
+        subtitle: 'Коли після дієслова з прийменником іде ціле підрядне речення, da(r)- + прийменник стоїть у головному реченні',
+        headers: ['Головне речення з корелятом da(r)-', 'Підрядне речення / Інфінітив', 'Переклад'],
+        rows: [
+          ['Ich freue mich darauf,', 'dass du mich am Wochenende besuchst.', 'Я радію тому, що ти приїдеш на вихідних.'],
+          ['Er achtet darauf,', 'keine Fehler im Text zu machen.', 'Він стежить за тим, щоб не робити помилок у тексті.'],
+          ['Alles hängt davon ab,', 'ob das Wetter morgen gut ist.', 'Усе залежить від того, чи буде завтра гарна погода.']
+        ],
+        example: 'Wir gewöhnen uns schnell daran, in einer neuen Stadt zu leben.'
+      }
+    ],
+    ukrainianTrap:
+      'Коли після дієслова з прийменником (наприклад, sich freuen auf, achten auf, abhängen von) стоїть підрядне речення з dass або об, німці ставлять у головному реченні місток «darauf» або «davon» («Ich verlasse mich darauf, dass du pünktlich kommst»). А у зворотних дієсловах із частинами тіла чи одягом («я мию руки», «я вдягаю куртку») ставимо Dativ: «Ich wasche mir die Hände», «Ich ziehe mir die Jacke an».',
+    examTip:
+      'У завданнях B1 Sprachbausteine дуже люблять перевіряти пари: дієслово + правильний прийменник + потрібна форма da(r)- або wo(r)- (наприклад, «Wovon hängt das ab? — Das hängt davon ab...»).',
+    exercises: [
+      {
+        type: 'choice',
+        prompt: 'Обери правильний прийменник і форму: «Усе залежить від погоди» (abhängen + Dativ, das Wetter).',
+        options: [
+          'Alles hängt vom Wetter ab.',
+          'Alles hängt auf das Wetter ab.',
+          'Alles hängt über dem Wetter ab.'
+        ],
+        answer: 'Alles hängt vom Wetter ab.',
+        explanation: 'Дієслово abhängen вимагає прийменника von + Dativ: von + dem Wetter → vom Wetter.'
+      },
+      {
+        type: 'fill',
+        prompt: 'Впиши місток da(r)-: «Ich freue mich ___, dass du die Prüfung bestanden hast.» (sich freuen auf)',
+        placeholder: 'darauf...',
+        answer: 'darauf',
+        explanation: 'Перед підрядним реченням із dass дієслово sich freuen auf вимагає містка darauf.'
+      },
+      {
+        type: 'builder',
+        prompt: 'Склади запитання: «На що поскаржився клієнт?» (sich beschweren über).',
+        tokens: ['Worüber', 'hat', 'sich', 'der', 'Kunde', 'beschwert?'],
+        answer: 'Worüber hat sich der Kunde beschwert?',
+        explanation: 'Sich beschweren керує прийменником über; у питанні до неживого об’єкта утворюється worüber.'
+      },
+      {
+        type: 'choice',
+        prompt: 'Обери правильний зворотний займенник: «Я купую собі нову книгу» (sich etwas kaufen).',
+        options: [
+          'Ich kaufe mir ein neues Buch.',
+          'Ich kaufe mich ein neues Buch.',
+          'Ich kaufe sich ein neues Buch.'
+        ],
+        answer: 'Ich kaufe mir ein neues Buch.',
+        explanation: 'У реченні є прямий додаток у Akkusativ (ein neues Buch), тому зворотний займенник стоїть у Dativ — mir.'
+      },
+      {
+        type: 'fill',
+        prompt: 'Впиши прийменник: «Während der Diät verzichtet er komplett ___ Süßigkeiten.» (verzichten)',
+        placeholder: 'auf / an / für...',
+        answer: 'auf',
+        explanation: 'Дієслово verzichten («відмовлятися від чогось») завжди керує прийменником auf + Akkusativ.'
+      },
+      {
+        type: 'choice',
+        prompt: 'Як правильно сказати: «Ти вже звик до нового графіка?» (sich gewöhnen an + Akkusativ, der Zeitplan)?',
+        options: [
+          'Hast du dich schon an den neuen Zeitplan gewöhnt?',
+          'Hast du dir schon an den neuen Zeitplan gewöhnt?',
+          'Hast du dich schon auf dem neuen Zeitplan gewöhnt?'
+        ],
+        answer: 'Hast du dich schon an den neuen Zeitplan gewöhnt?',
+        explanation: 'Sich gewöhnen вимагає sich у Akkusativ (dich) та прийменник an + Akkusativ (an den neuen Zeitplan).'
+      },
+      {
+        type: 'builder',
+        prompt: 'Склади речення: «Спорт сприяє міцному здоров’ю» (beitragen zu + Dativ, die Gesundheit).',
+        tokens: ['Sport', 'trägt', 'zu', 'einer', 'guten', 'Gesundheit', 'bei.'],
+        answer: 'Sport trägt zu einer guten Gesundheit bei.',
+        explanation: 'Beitragen має відокремлюваний префікс bei- і керує прийменником zu + Dativ (zu einer guten Gesundheit).'
+      }
+    ]
+  },
+
+  {
+    id: 'b1_7_infinitiv_brauchen_zu',
+    level: 'B1',
+    order: 7,
+    isFree: false,
+    title: 'Інфінітивні звороти та конструкція brauchen + zu',
+    germanTitle: 'Infinitivsätze mit zu, um/ohne/statt ... zu & nicht brauchen zu',
+    goal: 'Будувати ускладнені інфінітивні конструкції з відокремлюваними префіксами та впевнено використовувати brauchen + nicht/kein/nur + zu + Infinitiv.',
+    ruleSummary:
+      'На рівні B1 інфінітивні звороти з zu поєднуються з модальними відтінками, зворотними дієсловами та відокремлюваними префіксами (anzufangen, einzuladen, vorzuschlagen). Особливо важлива конструкція «nicht / kein / nur + brauchen + zu + Infinitiv»: вона означає «не потрібно / не обов’язково» (або «лише потрібно») і є повним синонімом до «nicht müssen». Важливо пам’ятати: саме дієслово brauchen вимагає частки zu перед інфінітивом у кінці речення.',
+    tables: [
+      {
+        title: '1. brauchen + nicht / kein / nur + zu + Infinitiv',
+        subtitle: 'Синонім до nicht müssen («не потрібно / не обов’язково») або nur müssen («лише потрібно»)',
+        headers: ['Конструкція з brauchen', 'Значення', 'Приклад'],
+        rows: [
+          ['nicht brauchen + ... + zu + Infinitiv', 'не потрібно / не обов’язково', 'Du brauchst heute nicht zu kochen. (= Du musst nicht kochen.)'],
+          ['kein(e/en) + Іменник + zu + Infinitiv', 'немає потреби в чомусь', 'Sie braucht keine Angst zu haben.'],
+          ['nur brauchen + ... + zu + Infinitiv', 'потрібно лише / достатньо лише', 'Du brauchst mich nur anzurufen.']
+        ],
+        example: 'Wir brauchen heute nicht früh aufzustehen, weil Sonntag ist.'
+      },
+      {
+        title: '2. Позиція частки zu у складних дієсловах',
+        subtitle: 'Де ставиться zu при відокремлюваних і невідокремлюваних префіксах',
+        headers: ['Тип дієслова', 'Правило постановки zu', 'Приклади'],
+        rows: [
+          ['Відокремлюваний префікс (anfangen, einladen, vorschlagen)', 'префікс + zu + корінь (одним словом)', 'anzufangen, einzuladen, vorzuschlagen'],
+          ['Невідділюваний префікс (verstehen, erklären, besuchen)', 'zu стоїть окремо перед дієсловом', 'zu verstehen, zu erklären, zu besuchen'],
+          ['Зворотне дієслово (sich konzentrieren, sich erholen)', 'sich іде на початку звороту, zu — перед інфінітивом', 'Es ist wichtig, sich gut zu erholen.']
+        ],
+        example: 'Ich schlage vor, morgen pünktlich mit der Arbeit anzufangen.'
+      },
+      {
+        title: '3. Коли zu НЕ ставиться (повторення та закріплення)',
+        subtitle: 'Перелік дієслів, після яких інфінітив іде без zu',
+        headers: ['Група дієслів', 'Приклади дієслів', 'Приклад речення'],
+        rows: [
+          ['Модальні дієслова', 'können, müssen, dürfen, sollen, wollen, möchten', 'Ich muss heute noch lernen.'],
+          ['Дієслова руху та сприйняття', 'gehen, fahren, kommen, sehen, hören, lassen', 'Wir gehen einkaufen. / Ich höre ihn singen.'],
+          ['Допоміжне werden (Futur I)', 'werden', 'Morgen wird es regnen.']
+        ],
+        example: 'Ich lasse mein Fahrrad reparieren, aber ich brauche nichts zu bezahlen.'
+      }
+    ],
+    ukrainianTrap:
+      'Учні часто забувають частку zu в конструкції з brauchen і пишуть «Du brauchst nicht kommen» замість нормативного «Du brauchst nicht zu kommen». Запам’ятай: після модального müssen частки zu немає («Du musst nicht kommen»), а після brauchen у цьому значенні частка zu обов’язкова!',
+    examTip:
+      'У завданнях на трансформацію речень B1 часто просять замінити «müssen + nicht» на «brauchen + nicht + zu» або навпаки (наприклад: «Du musst das Formular nicht ausfüllen» = «Du brauchst das Formular nicht auszufüllen»).',
+    exercises: [
+      {
+        type: 'choice',
+        prompt: 'Обери правильний варіант: «Тобі не потрібно сьогодні готувати вечерю» (brauchen).',
+        options: [
+          'Du brauchst heute kein Abendessen zu kochen.',
+          'Du brauchst heute kein Abendessen kochen.',
+          'Du musst heute kein Abendessen zu kochen.'
+        ],
+        answer: 'Du brauchst heute kein Abendessen zu kochen.',
+        explanation: 'Конструкція «kein ... brauchen» вимагає частки zu перед інфінітивом: zu kochen.'
+      },
+      {
+        type: 'fill',
+        prompt: 'Впиши форму з zu для дієслова vorschlagen (запропонувати): «Ich habe vor, eine Pause ___.»',
+        placeholder: 'vorzuschlagen...',
+        answer: 'vorzuschlagen',
+        explanation: 'Vorschlagen має відокремлюваний префікс vor-, тому zu ставиться всередину: vorzuschlagen.'
+      },
+      {
+        type: 'builder',
+        prompt: 'Склади речення: «Тобі потрібно лише зателефонувати мені» (nur brauchen, anrufen).',
+        tokens: ['Du', 'brauchst', 'mich', 'nur', 'anzurufen.'],
+        answer: 'Du brauchst mich nur anzurufen.',
+        explanation: 'Nur brauchen + zu + Infinitiv: у відокремлюваному дієслові anrufen частка zu ставиться після an- → anzurufen.'
+      },
+      {
+        type: 'choice',
+        prompt: 'Як правильно сказати: «Замість того щоб скаржитися, ми шукаємо рішення» (statt ... zu)?',
+        options: [
+          'Statt sich zu beschweren, suchen wir eine Lösung.',
+          'Statt zu sich beschweren, suchen wir eine Lösung.',
+          'Statt sich beschweren, suchen wir eine Lösung.'
+        ],
+        answer: 'Statt sich zu beschweren, suchen wir eine Lösung.',
+        explanation: 'У звороті statt ... zu займенник sich стоїть після statt, а zu — перед невідокремлюваним дієсловом beschweren.'
+      },
+      {
+        type: 'fill',
+        prompt: 'Впиши форму з zu для дієслова einladen: «Danke für die Idee, alle Kollegen ___.»',
+        placeholder: 'einzuladen...',
+        answer: 'einzuladen',
+        explanation: 'Einladen має відокремлюваний префікс ein-, тому з часткою zu отримуємо einzuladen.'
+      },
+      {
+        type: 'choice',
+        prompt: 'У якому реченні частка zu НЕ потрібна?',
+        options: [
+          'Wir gehen heute Nachmittag im Park spazieren.',
+          'Wir haben keine Zeit, im Park spazieren.',
+          'Wir freuen uns darauf, im Park spazieren.'
+        ],
+        answer: 'Wir gehen heute Nachmittag im Park spazieren.',
+        explanation: 'Після дієслова руху gehen інфінітив (spazieren) вживається без частки zu.'
+      },
+      {
+        type: 'builder',
+        prompt: 'Склади речення: «Вам не потрібно заповнювати цю анкету» (nicht brauchen, ausfüllen).',
+        tokens: ['Sie', 'brauchen', 'dieses', 'Formular', 'nicht', 'auszufüllen.'],
+        answer: 'Sie brauchen dieses Formular nicht auszufüllen.',
+        explanation: 'Nicht brauchen + auszufüllen (zu всередині дієслова ausfüllen).'
+      }
+    ]
+  },
+
+  {
+    id: 'b1_8_partizip_1_2_attribut',
+    level: 'B1',
+    order: 8,
+    isFree: false,
+    title: 'Дієприкметники Partizip I та Partizip II як означення',
+    germanTitle: 'Partizip I & Partizip II als Adjektiv vor dem Nomen',
+    goal: 'Утворювати Partizip I та Partizip II і правильно вживати їх перед іменником із закінченнями прикметників.',
+    ruleSummary:
+      'У німецькій мові дієприкметники часто ставляться перед іменником як означення і відмінюються ТОЧНО так само, як звичайні прикметники. Partizip I утворюється від інфінітива + -d (lachend, steigend, lesend) і передає АКТИВНУ, ОДНОЧАСНУ дію («той, що робить щось зараз»: das weinende Kind — дитина, яка плаче). Partizip II (repariert, gekauft, geschlossen) передає ЗАВЕРШЕНУ дію або ПАСИВНИЙ результат («зроблений»: das reparierte Fahrrad — відремонтований велосипед).',
+    tables: [
+      {
+        title: '1. Partizip I vs Partizip II: утворення та значення',
+        subtitle: 'Активна незавершена дія (Partizip I) проти завершеного результату (Partizip II)',
+        headers: ['Форма', 'Як утворюється', 'Значення', 'Приклад перед іменником'],
+        rows: [
+          ['Partizip I', 'Infinitiv + -d (+ закінчення прикм.)', 'активна дія, що триває одночасно', 'das weinende Kind (дитина, яка плаче)'],
+          ['Partizip I (з sich)', 'sich + Infinitiv + -d (+ закінчення прикм.)', 'активна зворотна дія', 'die sich schnell entwickelnde Technik'],
+          ['Partizip II', 'ge-...-(e)t / -en (+ закінчення прикм.)', 'завершена дія / пасивний результат', 'das reparierte Fahrrad (відремонтований велосипед)'],
+          ['Partizip II (неперехідні дієслова руху/зміни стану)', 'Partizip II з sein (+ закінчення прикм.)', 'завершений процес / стан', 'der angekommene Zug (потяг, що прибув)']
+        ],
+        example: 'Die steigenden Preise betreffen viele berufstätige Eltern.'
+      },
+      {
+        title: '2. Відмінювання дієприкметників перед іменником',
+        subtitle: 'Закінчення повністю збігаються зі звичайною таблицею прикметників',
+        headers: ['Артикль / Відмінок', 'Partizip I (актив)', 'Partizip II (пасив / результат)'],
+        rows: [
+          ['Nominativ (der / die / das)', 'der lachende Mann / das schlafende Baby', 'der geschriebene Brief / das gekaufte Buch'],
+          ['Akkusativ (den / die / das)', 'ich sehe den wartenden Kunden', 'ich lese den geschriebenen Brief'],
+          ['Dativ (dem / der / den)', 'mit dem fahrenden Zug', 'in der geschlossenen Tür'],
+          ['Множина без артикля (Nom/Akk)', 'steigende Preise / lachende Kinder', 'gekaufte Tickets / geöffnete Fenster']
+        ],
+        example: 'Wir steigen in den gerade angekommenen Zug ein.'
+      }
+    ],
+    ukrainianTrap:
+      'Не плутай активний Partizip I і пасивний Partizip II: «der prüfende Lehrer» — це «викладач, який перевіряє (екзаменує)», а «der geprüfte Student» — «студент, якого перевірили (екзаменували)». Також не забувай про закінчення прикметника після -d у Partizip I (nicht «das weinend Kind», а «das weinende Kind»)!',
+    examTip:
+      'У текстах B1 (новини, оголошення, статті) часто зустрічаються вирази на кшталт «die steigenden Kosten» (зростаючі витрати) або «die folgenden Punkte» (наступні пункти) — це класичний Partizip I.',
+    exercises: [
+      {
+        type: 'choice',
+        prompt: 'Обери правильну форму: «Дитина, яка спить, лежить у ліжку» (schlafen → Partizip I, das Kind).',
+        options: [
+          'Das schlafende Kind liegt im Bett.',
+          'Das geschlafene Kind liegt im Bett.',
+          'Das schlafend Kind liegt im Bett.'
+        ],
+        answer: 'Das schlafende Kind liegt im Bett.',
+        explanation: 'Дія активна й відбувається зараз → Partizip I (schlafend) + закінчення -e після das → Das schlafende Kind.'
+      },
+      {
+        type: 'fill',
+        prompt: 'Впиши Partizip II як означення: «Ich fahre jetzt mit dem ___ Auto.» (reparieren, das Auto, Dativ)',
+        placeholder: 'reparierten...',
+        answer: 'reparierten',
+        explanation: 'Машина вже відремонтована (завершений результат → Partizip II repariert); після dem у Dativ додаємо -en → reparierten.'
+      },
+      {
+        type: 'builder',
+        prompt: 'Склади речення: «Зростаючі ціни турбують багатьох людей» (steigen → Partizip I, die Preise).',
+        tokens: ['Die', 'steigenden', 'Preise', 'beunruhigen', 'viele', 'Menschen.'],
+        answer: 'Die steigenden Preise beunruhigen viele Menschen.',
+        explanation: 'Partizip I від steigen (steigend) у множині після die отримує закінчення -en: Die steigenden Preise.'
+      },
+      {
+        type: 'choice',
+        prompt: 'Як правильно сказати: «Я показую контролеру куплені квитки» (kaufen → Partizip II, die Tickets, Akkusativ)?',
+        options: [
+          'Ich zeige dem Kontrolleur die gekauften Tickets.',
+          'Ich zeige dem Kontrolleur die kaufenden Tickets.',
+          'Ich zeige dem Kontrolleur die gekaufte Tickets.'
+        ],
+        answer: 'Ich zeige dem Kontrolleur die gekauften Tickets.',
+        explanation: 'Квитки вже куплені (Partizip II gekauft) + закінчення -en для множини після die → die gekauften Tickets.'
+      },
+      {
+        type: 'fill',
+        prompt: 'Утвори Partizip I від дієслова warten: «Der Arzt ruft den ___ Patienten auf.» (der Patient, Akkusativ)',
+        placeholder: 'wartenden...',
+        answer: 'wartenden',
+        explanation: 'Пацієнт, який чекає (активна дія → Partizip I wartend); після den в Akkusativ додаємо -en → wartenden.'
+      },
+      {
+        type: 'choice',
+        prompt: 'Обери правильний варіант: «Потяг, що щойно прибув, стоїть на 3-й колії» (ankommen, der Zug).',
+        options: [
+          'Der gerade angekommene Zug steht auf Gleis 3.',
+          'Der gerade ankommende Zug steht auf Gleis 3.',
+          'Der gerade angekommen Zug steht auf Gleis 3.'
+        ],
+        answer: 'Der gerade angekommene Zug steht auf Gleis 3.',
+        explanation: 'Потяг уже прибув (завершена дія неперехідного дієслова з sein → Partizip II angekommen) + -e після der → angekommene.'
+      },
+      {
+        type: 'builder',
+        prompt: 'Склади речення: «На столі лежить написаний лист» (schreiben → Partizip II, der Brief).',
+        tokens: ['Auf', 'dem', 'Tisch', 'liegt', 'der', 'geschriebene', 'Brief.'],
+        answer: 'Auf dem Tisch liegt der geschriebene Brief.',
+        explanation: 'Завершений результат (geschrieben) + -e після der у Nominativ чоловічого роду: der geschriebene Brief.'
+      }
+    ]
+  },
+
+  {
+    id: 'b1_9_relativsaetze_alle_kasus_was_wo',
+    level: 'B1',
+    order: 9,
+    isFree: false,
+    title: 'Відносні речення в усіх 4 відмінках, з прийменниками та was / wo',
+    germanTitle: 'Relativsätze (alle Kasus, Präpositionen, dessen/deren, was & wo)',
+    goal: 'Будувати відносні речення в Nominativ, Akkusativ, Dativ та Genitiv (dessen/deren), вживати прийменники перед відносним займенником і правильно використовувати was та wo.',
+    ruleSummary:
+      'На рівні B1 відносні речення охоплюють усі 4 відмінки. Рід і число відносного займенника завжди визначаються за іменником у головному реченні, а відмінок — за його роллю (дієсловом або прийменником) у самому відносному реченні (дієслово йде в кінець). У Genitiv замість звичайного артикля використовуємо dessen (для чол. та сер. роду: «чий / якого») та deren (для жін. роду та множини: «чия / чиї / яких»). Після неозначених слів alles, etwas, nichts, das, vieles або найвищого ступеня (das Beste) замість der/die/das ставимо was, а після назв місць/міст — wo / wohin / woher.',
+    tables: [
+      {
+        title: '1. Повна таблиця відносних займенників у всіх 4 відмінках',
+        subtitle: 'Зверни увагу на Dativ множини (denen) та Genitiv (dessen / deren)',
+        headers: ['Рід / Число', 'Nominativ', 'Akkusativ', 'Dativ', 'Genitiv'],
+        rows: [
+          ['Чоловічий (der)', 'der', 'den', 'dem', 'dessen'],
+          ['Жіночий (die)', 'die', 'die', 'der', 'deren'],
+          ['Середній (das)', 'das', 'das', 'dem', 'dessen'],
+          ['Множина (die)', 'die', 'die', 'denen', 'deren']
+        ],
+        example: 'Das ist der Kollege, dessen Laptop kaputt ist und dem ich heute helfe.'
+      },
+      {
+        title: '2. Відносні речення з прийменником',
+        subtitle: 'Прийменник ставиться БЕЗПОСЕРЕДНЬО перед відносним займенником і задає йому відмінок',
+        headers: ['Головне речення', 'Прийменник + Відносний займенник', 'Кінець підрядного речення'],
+        rows: [
+          ['Das ist das Buch,', 'über das (sprechen über + Akk)', 'wir gestern gesprochen haben.'],
+          ['Hier kommt die Freundin,', 'mit der (mit + Dat)', 'ich nach Berlin fahre.'],
+          ['Das sind die Freunde,', 'auf die (warten auf + Akk)', 'wir schon lange warten.']
+        ],
+        example: 'Der Film, für den ich mich interessiere, läuft heute Abend.'
+      },
+      {
+        title: '3. Особливі відносні слова: was та wo / wohin / woher',
+        subtitle: 'Коли замість der/die/das потрібне питально-відносне слово',
+        headers: ['Відносне слово', 'Після яких слів вживається', 'Приклад'],
+        rows: [
+          ['was', 'alles, etwas, nichts, vieles, das або найвищий ступінь (das Beste, das Schönste)', 'Alles, was du sagst, stimmt. / Das ist das Beste, was mir passieren konnte.'],
+          ['wo / wohin / woher', 'назви міст, країн або загальні слова місця (der Ort, die Stadt)', 'Berlin ist eine Stadt, wo man viel erleben kann.']
+        ],
+        example: 'Nichts, was er erklärt hat, war unverständlich.'
+      }
+    ],
+    ukrainianTrap:
+      'У Genitiv після dessen або deren іменник вживається БЕЗ артикля («der Mann, dessen Auto neu ist» — не «dessen das Auto»!). І не забувай, що рід dessen/deren залежить від власника (der Mann → dessen, die Frau → deren, die Eltern → deren), а не від наступного іменника.',
+    examTip:
+      'У тестах B1 часто перевіряють два місця у відносних реченнях: 1) вибір dessen vs deren (подивись на рід і число власника перед комою); 2) вживання «was» після слів «alles», «nichts», «etwas» та «das Beste».',
+    exercises: [
+      {
+        type: 'choice',
+        prompt: 'Обери правильний відносний займенник у Genitiv: «Ось чоловік, чия машина стоїть перед будинком» (der Mann, das Auto).',
+        options: [
+          'Hier ist der Mann, dessen Auto vor dem Haus steht.',
+          'Hier ist der Mann, deren Auto vor dem Haus steht.',
+          'Hier ist der Mann, dem Auto vor dem Haus steht.'
+        ],
+        answer: 'Hier ist der Mann, dessen Auto vor dem Haus steht.',
+        explanation: 'Власник — чоловічого роду (der Mann), тому в Genitiv використовуємо dessen (без артикля перед Auto).'
+      },
+      {
+        type: 'fill',
+        prompt: 'Впиши відносний займенник у Dativ множини: «Das sind die Freunde, ___ ich sehr vertraue.» (die Freunde, vertrauen + Dativ)',
+        placeholder: 'denen...',
+        answer: 'denen',
+        explanation: 'Дієслово vertrauen вимагає Dativ; для множини (die Freunde) форма відносного займенника в Dativ — denen.'
+      },
+      {
+        type: 'builder',
+        prompt: 'Склади речення з прийменником: «Це тема, про яку ми часто дискутуємо» (das Thema, diskutieren über + Akk).',
+        tokens: ['Das', 'ist', 'das', 'Thema,', 'über', 'das', 'wir', 'oft', 'diskutieren.'],
+        answer: 'Das ist das Thema, über das wir oft diskutieren.',
+        explanation: 'Прийменник über стоїть перед відносним займенником середнього роду в Akkusativ: über das.'
+      },
+      {
+        type: 'choice',
+        prompt: 'Обери правильне слово після alles: «Усе, що ти мені пообіцяв, ти виконав».',
+        options: [
+          'Alles, was du mir versprochen hast, hast du erfüllt.',
+          'Alles, das du mir versprochen hast, hast du erfüllt.',
+          'Alles, welches du mir versprochen hast, hast du erfüllt.'
+        ],
+        answer: 'Alles, was du mir versprochen hast, hast du erfüllt.',
+        explanation: 'Після узагальнюючого займенника alles завжди вживається відносне слово was.'
+      },
+      {
+        type: 'fill',
+        prompt: 'Впиши відносний займенник у Genitiv для жіночого роду: «Die Kollegin, ___ Hilfe ich brauche, ist heute im Urlaub.» (die Kollegin)',
+        placeholder: 'deren...',
+        answer: 'deren',
+        explanation: 'Власниця — жіночого роду (die Kollegin), тому в Genitiv маємо deren.'
+      },
+      {
+        type: 'choice',
+        prompt: 'Як правильно сказати: «Це найкраще, що могло статися» (das Beste)?',
+        options: [
+          'Das ist das Beste, was passieren konnte.',
+          'Das ist das Beste, das passieren konnte.',
+          'Das ist das Beste, welches passieren konnte.'
+        ],
+        answer: 'Das ist das Beste, was passieren konnte.',
+        explanation: 'Після субстантивованого найвищого ступеня (das Beste) ставимо відносне слово was.'
+      },
+      {
+        type: 'builder',
+        prompt: 'Склади речення: «Місто, де я виріс, дуже затишне» (die Stadt, wo, aufwachsen).',
+        tokens: ['Die', 'Stadt,', 'wo', 'ich', 'aufgewachsen', 'bin,', 'ist', 'sehr', 'gemütlich.'],
+        answer: 'Die Stadt, wo ich aufgewachsen bin, ist sehr gemütlich.',
+        explanation: 'Після позначення місця (die Stadt) вживається відносне слово wo, а дієслово bin іде в кінець підрядного речення.'
+      }
+    ]
+  },
+
+  {
+    id: 'b1_10_es_funktionen_praepositionen_erweitert',
+    level: 'B1',
+    order: 10,
+    isFree: false,
+    title: 'Функції займенника es та розширені прийменники місця й часу',
+    germanTitle: 'Funktionen von es (Platzhalter, Korrelat) & Lokale/Temporale Präpositionen',
+    goal: 'Розуміти 3 головні ролі займенника es (коли він зникає при інверсії, а коли лишається) та вживати складніші прийменники місця й часу.',
+    ruleSummary:
+      'Займенник es у німецькій виконує три різні функції: 1) обов’язковий безособовий підмет (Es regnet, Es gibt, Es geht mir gut — не зникає при перестановці слів); 2) формальний заповнювач 1-го місця («Platzhalter»: Es kommen heute viele Gäste — якщо на 1-ше місце поставити viele Gäste або heute, то es зникає: Heute kommen viele Gäste); 3) корелят підрядного речення з dass або Infinitiv + zu (Es freut mich, dass du kommst / Ich finde es wichtig, pünktlich zu sein). Також на B1 розширюємо прийменники місця (entlang + Akk після іменника, gegenüber + Dativ) та часу (ab, seit/seitdem, innerhalb, bis zu).',
+    tables: [
+      {
+        title: '1. Три функції займенника es: коли залишається, а коли зникає',
+        subtitle: 'Критично важливо для правильного порядку слів у реченні B1',
+        headers: ['Функція es', 'Чи зникає при зміні порядку слів?', 'Приклад (прямий порядок → інверсія)'],
+        rows: [
+          ['1. Безособовий підмет (погода, es gibt, стан)', 'НІ, завжди залишається', 'Es regnet heute. → Heute regnet es.'],
+          ['2. Заповнювач 1-ї позиції (Platzhalter)', 'ТАК, зникає, якщо 1-ше місце зайняте', 'Es warten draußen viele Leute. → Draußen warten viele Leute.'],
+          ['3. Корелят (представник підрядного dass / zu + Inf.)', 'У середині речення залишається; на 1-му місці зникає', 'Ich finde es toll, dass du lernst. / Es ist toll, dass du lernst. → Dass du lernst, ist toll.']
+        ],
+        example: 'Es freut mich sehr, dass du kommst. — Ich halte es für wichtig, täglich zu üben.'
+      },
+      {
+        title: '2. Розширені прийменники місця (B1)',
+        subtitle: 'Зверни увагу на позицію entlang та відмінок після gegenüber',
+        headers: ['Прийменник', 'Відмінок і позиція', 'Значення та приклад'],
+        rows: [
+          ['entlang', '+ Akkusativ, стоїть ПІСЛЯ іменника', 'Wir gehen den Fluss entlang. (вздовж річки)'],
+          ['gegenüber', '+ Dativ, може стояти до або після іменника', 'Gegenüber dem Bahnhof / Dem Bahnhof gegenüber liegt ein Hotel.'],
+          ['an ... vorbei', '+ Dativ, обіймає іменник з обох боків', 'Wir fahren am Park vorbei. (повз парк)'],
+          ['bis zu', '+ Dativ (до певної точки / межі)', 'Wir gehen bis zum Rathaus. (до ратуші)']
+        ],
+        example: 'Wir gehen die Straße entlang und biegen gegenüber der Post links ab.'
+      },
+      {
+        title: '3. Уточнення часових прийменників (B1)',
+        subtitle: 'Коли беремо ab, seit, innerhalb, während, vor, nach',
+        headers: ['Прийменник', 'Відмінок', 'Значення та приклад'],
+        rows: [
+          ['ab', '+ Dativ (або без артикля)', 'починаючи з (теперішнього чи майбутнього): Ab nächster Woche arbeite ich voll.'],
+          ['seit', '+ Dativ', 'вже протягом / з минулого дотепер: Seit einem Jahr wohne ich hier.'],
+          ['innerhalb', '+ Genitiv', 'протягом / в межах строку: Innerhalb von drei Tagen / Innerhalb einer Woche.'],
+          ['während', '+ Genitiv', 'під час: Während der Konferenz war das Handy aus.']
+        ],
+        example: 'Ab dem ersten Mai beginnt der neue Kurs und dauert innerhalb eines Semesters.'
+      }
+    ],
+    ukrainianTrap:
+      'У конструкціях типу «Я вважаю важливим...» або «Мені подобається, що...» у середині головного речення потрібен корелят es: «Ich finde es wichtig, Deutsch zu lernen» (не «Ich finde wichtig...»). А прийменник entlang у значенні «вздовж» ставиться ПІСЛЯ іменника в Akkusativ: «den Weg entlang».',
+    examTip:
+      'У завданнях на B1 часто перевіряють слово «es» після дієслів оцінки й думки: finden, halten für, ermöglichen, verbieten (наприклад: «Ich finde es super, dass...»).',
+    exercises: [
+      {
+        type: 'choice',
+        prompt: 'Обери правильний варіант із корелятом es: «Я вважаю важливим вивчати іноземні мови».',
+        options: [
+          'Ich finde es wichtig, Fremdsprachen zu lernen.',
+          'Ich finde wichtig, Fremdsprachen zu lernen.',
+          'Ich finde das wichtig, Fremdsprachen lernen.'
+        ],
+        answer: 'Ich finde es wichtig, Fremdsprachen zu lernen.',
+        explanation: 'Дієслово finden у поєднанні з прикметником та інфінітивним зворотом вимагає корелята es: Ich finde es wichtig, ...'
+      },
+      {
+        type: 'fill',
+        prompt: 'Впиши прийменник місця після іменника: «Wir spazieren den Strand ___.» (вздовж пляжу)',
+        placeholder: 'entlang...',
+        answer: 'entlang',
+        explanation: 'Прийменник entlang у значенні «вздовж» ставиться після іменника в Akkusativ: den Strand entlang.'
+      },
+      {
+        type: 'builder',
+        prompt: 'Склади речення (інверсія без es): «Сьогодні на концерт приходить багато гостей» (kommen, viele Gäste).',
+        tokens: ['Heute', 'kommen', 'viele', 'Gäste', 'zum', 'Konzert.'],
+        answer: 'Heute kommen viele Gäste zum Konzert.',
+        explanation: 'Коли 1-ше місце зайняте словом Heute, формальне es (з варіанта «Es kommen heute viele Gäste...») зникає.'
+      },
+      {
+        type: 'choice',
+        prompt: 'Як правильно сказати: «Навпроти вокзалу знаходиться аптека» (gegenüber + Dativ, der Bahnhof)?',
+        options: [
+          'Gegenüber dem Bahnhof befindet sich eine Apotheke.',
+          'Gegenüber den Bahnhof befindet sich eine Apotheke.',
+          'Gegenüber des Bahnhofs befindet sich eine Apotheke.'
+        ],
+        answer: 'Gegenüber dem Bahnhof befindet sich eine Apotheke.',
+        explanation: 'Прийменник gegenüber керує відмінком Dativ: der Bahnhof → gegenüber dem Bahnhof.'
+      },
+      {
+        type: 'fill',
+        prompt: 'Впиши прийменник часу для майбутнього старту: «___ nächsten Montag gilt der neue Fahrplan.» (починаючи з)',
+        placeholder: 'Ab / Seit...',
+        answer: 'Ab',
+        explanation: 'Для точки відліку в майбутньому («починаючи з наступного понеділка») вживається прийменник ab.'
+      },
+      {
+        type: 'choice',
+        prompt: 'Обери правильний варіант: «Ми проходимо повз музей» (an ... vorbei + Dativ, das Museum).',
+        options: [
+          'Wir gehen am Museum vorbei.',
+          'Wir gehen ans Museum vorbei.',
+          'Wir gehen auf dem Museum vorbei.'
+        ],
+        answer: 'Wir gehen am Museum vorbei.',
+        explanation: 'Конструкція an + Dativ + vorbei: an + dem Museum → am Museum vorbei.'
+      },
+      {
+        type: 'builder',
+        prompt: 'Склади речення: «Мене дуже тішить, що ти знайшов нову роботу» (freuen, es).',
+        tokens: ['Es', 'freut', 'mich', 'sehr,', 'dass', 'du', 'einen', 'neuen', 'Job', 'gefunden', 'hast.'],
+        answer: 'Es freut mich sehr, dass du einen neuen Job gefunden hast.',
+        explanation: 'Корелят Es на 1-му місці представляє підрядне речення з dass.'
+      }
+    ]
+  },
+];
