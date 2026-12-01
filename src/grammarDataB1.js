@@ -834,7 +834,7 @@ export const GRAMMAR_LESSONS_B1 = [
     ]
   },
 
-  {
+   {
     id: 'b1_8_partizip_1_2_attribut',
     level: 'B1',
     order: 8,
@@ -843,7 +843,7 @@ export const GRAMMAR_LESSONS_B1 = [
     germanTitle: 'Partizip I & Partizip II als Adjektiv vor dem Nomen',
     goal: 'Утворювати Partizip I та Partizip II і правильно вживати їх перед іменником із закінченнями прикметників.',
     ruleSummary:
-      'У німецькій мові дієприкметники часто ставляться перед іменником як означення і відмінюються ТОЧНО так само, як звичайні прикметники. Partizip I утворюється від інфінітива + -d (lachend, steigend, lesend) і передає АКТИВНУ, ОДНОЧАСНУ дію («той, що робить щось зараз»: das weinende Kind — дитина, яка плаче). Partizip II (repariert, gekauft, geschlossen) передає ЗАВЕРШЕНУ дію або ПАСИВНИЙ результат («зроблений»: das reparierte Fahrrad — відремонтований велосипед).',
+      'У німецькій мові дієприкметники часто ставляться між артиклем та іменником і працюють як звичайні прикметники (отримують ті самі закінчення -e, -en, -er, -es, -em). Щоб не плутати Partizip I та Partizip II, розгорни словосполучення у відносне речення: 1) Partizip I (інфінітив + -d: lachend, steigend, lesend) передає АКТИВНУ, ОДНОЧАСНУ дію — тобто сам іменник виконує дію прямо зараз (das weinende Kind = das Kind, das weint — дитина, яка плаче; die sich schnell entwickelnde Technik = die Technik, die sich schnell entwickelt). 2) Partizip II (repariert, gekauft, angekommen) передає ЗАВЕРШЕНУ дію або ПАСИВНИЙ результат — дію вже виконали над предметом або процес уже завершився (das reparierte Fahrrad = das Fahrrad, das repariert wurde — відремонтований велосипед; der angekommene Zug = der Zug, der angekommen ist — потяг, що вже прибув).',
     tables: [
       {
         title: '1. Partizip I vs Partizip II: утворення та значення',
@@ -939,7 +939,6 @@ export const GRAMMAR_LESSONS_B1 = [
     ]
   },
 
-  {
     id: 'b1_9_relativsaetze_alle_kasus_was_wo',
     level: 'B1',
     order: 9,
