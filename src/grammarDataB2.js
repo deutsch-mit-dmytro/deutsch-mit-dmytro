@@ -1600,5 +1600,722 @@ export const GRAMMAR_LESSONS_B2 = [
         explanation: 'Парний сполучник високого стилю «чи то ..., чи то ...» — sei es ..., sei es ...'
       }
     ]
+  },
+
+    {
+    id: 'b2_15_nomen_deklination_genitiv_besonderheiten',
+    level: 'B2',
+    order: 15,
+    isFree: false,
+    title: 'Особливості відмінювання іменників: мішаний тип та Genitiv в однині',
+    germanTitle: 'Besonderheiten der Substantivdeklination & Genitiv Singular',
+    goal: 'Безпомилково відмінювати іменники мішаного типу (der Name, der Gedanke, das Herz) та знати всі тонкощі Genitiv в однині (-s vs -es, запозичення, географічні та власні назви).',
+    ruleSummary:
+      'Окрім слабкого відмінювання (n-Deklination), на рівні B2 важливо знати мішаний тип відмінювання іменників: невелика група слів чоловічого роду (der Name, der Gedanke, der Buchstabe, der Wille, der Glaube, der Friede, der Funke, der Same) у Nominativ однини закінчується на -e (іноді -en), у Akkusativ та Dativ однини отримує -n (den/dem Namen, Gedanken), а в Genitiv однини бере одразу два закінчення — -ns (des Namens, des Gedankens)! Окремий виняток середнього роду — das Herz (Nom./Akk. das Herz, Dat. dem Herzen, Gen. des Herzens). У Genitiv однини звичайних іменників чоловічого й середнього роду діють чіткі правила вибору -es або -s, а також особливі норми для іноземних запозичень, географічних і власних назв.',
+    tables: [
+      {
+        title: '1. Мішаний тип відмінювання (der Name, der Gedanke, das Herz тощо)',
+        subtitle: 'Поєднує ознаки слабкого (-n) та сильного (-s) відмінювання: у Genitiv однини маємо -ns!',
+        headers: ['Іменник', 'Nominativ Sg.', 'Akkusativ Sg.', 'Dativ Sg.', 'Genitiv Sg. / Plural'],
+        rows: [
+          ['der Name (ім’я)', 'der Name', 'den Namen', 'dem Namen', 'des Namens / die Namen'],
+          ['der Gedanke (думка)', 'der Gedanke', 'den Gedanken', 'dem Gedanken', 'des Gedankens / die Gedanken'],
+          ['der Buchstabe (літера)', 'der Buchstabe', 'den Buchstaben', 'dem Buchstaben', 'des Buchstabens / die Buchstaben'],
+          ['der Wille / der Glaube', 'der Wille / der Glaube', 'den Willen / den Glauben', 'dem Willen / dem Glauben', 'des Willens / des Glaubens'],
+          ['der Friede(n) (мир)', 'der Friede / Frieden', 'den Frieden', 'dem Frieden', 'des Friedens'],
+          ['das Herz (серце — виняток)', 'das Herz', 'das Herz', 'dem Herzen', 'des Herzens / die Herzen']
+        ],
+        example: 'Er äußerte den Gedanken, dass die Bedeutung des Namens oft unterschätzt wird.'
+      },
+      {
+        title: '2. Тонкощі Genitiv в однині (-es vs -s та іноземні запозичення)',
+        subtitle: 'Коли обов’язкове -es, коли переважно -s, а де закінчення може опускатися',
+        headers: ['Категорія іменників (der / das)', 'Правило Genitiv Singular', 'Приклади'],
+        rows: [
+          ['Слова на свистячі/шиплячі (-s, -ß, -x, -z, -sch, -tz)', 'обов’язково -es', 'des Hauses, des Platzes, des Gesetzes, des Tisches'],
+          ['Односкладові іменники', 'найчастіше -es (у сталих зворотах обов’язково)', 'des Tages, des Jahres, des Kindes (im Laufe des Jahres)'],
+          ['Багатоскладові та слова на -er, -el, -en, -ling, -chen, -lein', 'найчастіше -s', 'des Lehrers, des Mädchens, des Fensters, des Frühlings'],
+          ['Іншомовні слова (на -us, -ismus, -os або нові англіцизми)', 'слова на -us/-ismus/-os не змінюються; інші запозичення можуть мати -s або без закінчення', 'des Tourismus, des Rhythmus, des Chaos / des Laptops (або des Internet/Internets)']
+        ],
+        example: 'Im Laufe des Jahres stieg die Bedeutung des Tourismus und des Internets.'
+      },
+      {
+        title: '3. Географічні та власні назви в Genitiv (з артиклем та без нього)',
+        subtitle: 'Вплив артикля й означення на закінчення власних назв',
+        headers: ['Тип назви', 'Правило', 'Приклад'],
+        rows: [
+          ['Власне ім’я / місто БЕЗ артикля', 'Перед іменником + -s (після -s/-z/-x → апостроф)', 'Goethes Werke, Berlins Sehenswürdigkeiten, Max’ Auto'],
+          ['Власне ім’я / місто З артиклем (бо є прикметник або країна має рід)', 'Прикметник бере закінчення; сама назва часто без -s (у країн з артиклем — залежить від роду)', 'die Werke des jungen Goethe, die Straßen des alten Prag, die Hauptstadt der Schweiz / des Irak(s)'],
+          ['Титул + ім’я (Herr, Doktor, Professor)', 'З артиклем відмінюється титул, ім’я без -s; без артикля — ім’я бере -s', 'das Büro des Herrn Müller / Herrn Müllers Büro']
+        ],
+        example: 'Die Museen des heutigen Berlin ziehen Millionen Besucher aus aller Welt an.'
+      }
+    ],
+    ukrainianTrap:
+      'У словах мішаного типу (der Name, der Gedanke, der Buchstabe, der Wille) учні часто пишуть у Genitiv однини «des Namen» або «des Gedanken» (забуваючи фінальне -s!). Обов’язково запам’ятай: «des Namens», «des Gedankens», «des Buchstabens», «des Herzens». А в іншомовних словах на -ismus (der Tourismus, der Optimismus) закінчення в Genitiv ніколи не додається: «des Tourismus» (не «des Tourismusses»!).',
+    examTip:
+      'Якщо перед назвою міста або відомого автора стоїть означений артикль через прикметник («des modernen Wien», «des berühmten Mozart»), закінчення -s до самої назви зазвичай не додається.',
+    exercises: [
+      {
+        type: 'choice',
+        prompt: 'Обери правильну форму Genitiv від слова der Gedanke (думка): «Ця ідея здається мені логічною — сила цієї думки переконує».',
+        options: [
+          'Die Kraft dieses Gedankens überzeugt mich.',
+          'Die Kraft dieses Gedanken überzeugt mich.',
+          'Die Kraft dieses Gedanke überzeugt mich.'
+        ],
+        answer: 'Die Kraft dieses Gedankens überzeugt mich.',
+        explanation: 'Der Gedanke належить до мішаного типу відмінювання: у Genitiv однини має закінчення -ns → dieses Gedankens.'
+      },
+      {
+        type: 'fill',
+        prompt: 'Впиши форму Genitiv від das Herz: «Die Operation ___ dauerte drei Stunden.» (das Herz, Genitiv)',
+        placeholder: 'des Herzens...',
+        answer: 'des Herzens',
+        explanation: 'Виняток середнього роду das Herz у Genitiv однини має форму des Herzens (у Dativ — dem Herzen).'
+      },
+      {
+        type: 'builder',
+        prompt: 'Склади речення: «Визначні пам’ятки старого Праги вражають усіх туристів» (das alte Prag, Genitiv).',
+        tokens: ['Die', 'Sehenswürdigkeiten', 'des', 'alten', 'Prag', 'begeistern', 'alle', 'Touristen.'],
+        answer: 'Die Sehenswürdigkeiten des alten Prag begeistern alle Touristen.',
+        explanation: 'Коли географічна назва вживається з артиклем та прикметником, закінчення -s до назви міста не додається.'
+      },
+      {
+        type: 'choice',
+        prompt: 'Як правильно утворити Genitiv від іменника der Platz (місце/площа)?',
+        options: [
+          'in der Mitte des Platzes',
+          'in der Mitte des Platzs',
+          'in der Mitte des Platz'
+        ],
+        answer: 'in der Mitte des Platzes',
+        explanation: 'Іменники на -z, -tz, -s, -ß, -x у Genitiv однини обов’язково отримують -es: des Platzes.'
+      },
+      {
+        type: 'fill',
+        prompt: 'Впиши форму від der Buchstabe у Akkusativ однини: «Du hast einen ___ vergessen.»',
+        placeholder: 'Buchstaben...',
+        answer: 'Buchstaben',
+        explanation: 'Der Buchstabe (мішаний тип): у Akkusativ і Dativ однини — Buchstaben, у Genitiv — Buchstabens.'
+      },
+      {
+        type: 'choice',
+        prompt: 'Обери правильний варіант Genitiv для іншомовного слова der Optimismus:',
+        options: [
+          'trotz seines großen Optimismus',
+          'trotz seines großen Optimismusses',
+          'trotz seines großen Optimismuses'
+        ],
+        answer: 'trotz seines großen Optimismus',
+        explanation: 'Іменники на -ismus і -us у Genitiv однини не отримують додаткового закінчення -s/-es.'
+      },
+      {
+        type: 'builder',
+        prompt: 'Склади речення: «Кабінет пана Вебера знаходиться на третьому поверсі» (der Herr, Genitiv з артиклем).',
+        tokens: ['Das', 'Büro', 'des', 'Herrn', 'Weber', 'befindet', 'sich', 'im', 'dritten', 'Stock.'],
+        answer: 'Das Büro des Herrn Weber befindet sich im dritten Stock.',
+        explanation: 'З артиклем відмінюється слово Herr (des Herrn), а прізвище Weber залишається без -s.'
+      }
+    ]
+  },
+
+  {
+    id: 'b2_16_rektion_nomen_adjektive_praepositionen',
+    level: 'B2',
+    order: 16,
+    isFree: false,
+    title: 'Керування іменників і прикметників та складні похідні прийменники',
+    germanTitle: 'Rektion der Nomen & Adjektive & komplexe Präpositionen (Genitiv / Dativ)',
+    goal: 'Упевнено вживати іменники та прикметники з фіксованими прийменниками чи відмінками й володіти складними похідними прийменниками рівня B2.',
+    ruleSummary:
+      'На рівні B2 керування поширюється не лише на дієслова, а й на іменники та прикметники: багато іменників зберігають прийменник спорідненого дієслова (das Interesse an + Dat., die Angst vor + Dat., der Zweifel an + Dat., die Hoffnung auf + Akk., der Einfluss auf + Akk.), а прикметники вимагають конкретного прийменника (stolz auf + Akk., abhängig von + Dat., interessiert an + Dat., böse auf + Akk., bekannt für + Akk., dankbar für + Akk.) або безпосередньо відмінка Genitiv (sich einer Sache bewusst sein, einer Sache sicher sein, einer Sache verdächtig sein). Також у діловій та публіцистичній мові B2 активно використовуються похідні прийменники з Genitiv (oberhalb, unterhalb, diesseits, jenseits, anhand, anlässlich, angesichts, infolge, mangels, mittels) та прийменники з Dativ і постпозицією (laut, zufolge, entsprechend, gemäß).',
+    tables: [
+      {
+        title: '1. Керування іменників (Nomen mit festen Präpositionen)',
+        subtitle: 'Вчимо іменник разом з артиклем, прийменником і відмінком',
+        headers: ['Іменник + прийменник', 'Відмінок', 'Переклад', 'Приклад'],
+        rows: [
+          ['das Interesse an', '+ Dativ', 'інтерес до чогось', 'Er zeigt großes Interesse an moderner Kunst.'],
+          ['die Angst vor', '+ Dativ', 'страх перед чимось / кимось', 'Viele Menschen haben Angst vor Veränderungen.'],
+          ['der Zweifel an', '+ Dativ', 'сумнів у чомусь', 'Es besteht kein Zweifel an seiner Kompetenz.'],
+          ['die Hoffnung auf', '+ Akkusativ', 'надія на щось', 'Wir geben die Hoffnung auf eine schnelle Lösung nicht auf.'],
+          ['der Einfluss auf / die Kritik an', '+ Akk. / + Dat.', 'вплив на / критика чогось', 'Der Einfluss auf die Jugend / die Kritik an dem Plan']
+        ],
+        example: 'Angesichts der Kritik an dem Projekt wächst der Zweifel an seinem Erfolg.'
+      },
+      {
+        title: '2. Керування прикметників (з прийменником або напряму з Genitiv)',
+        subtitle: 'Прикметники, які вимагають конкретного прийменника або родового відмінка',
+        headers: ['Прикметник', 'Керування', 'Значення та приклад'],
+        rows: [
+          ['stolz auf / böse auf', '+ Akkusativ', 'гордий за / злий на: Sie ist stolz auf ihren Sohn. / Sei mir nicht böse!'],
+          ['bekannt für / dankbar für', '+ Akkusativ', 'відомий чимось / вдячний за: Die Stadt ist bekannt für ihre Museen.'],
+          ['abhängig von / interessiert an', '+ Dativ', 'залежний від / зацікавлений у: Wir sind von Ihrer Hilfe abhängig.'],
+          ['(sich) bewusst / sicher / fähig / müde', '+ Genitiv', 'свідомий чогось / упевнений у чомусь: Ich bin mir meines Fehlers bewusst.']
+        ],
+        example: 'Wir sind Ihnen für Ihre Unterstützung dankbar und sind uns der Verantwortung bewusst.'
+      },
+      {
+        title: '3. Складні похідні прийменники рівня B2 (Genitiv vs Dativ / постпозиція)',
+        subtitle: 'Точні прийменники для офіційних, наукових і новинних текстів',
+        headers: ['Прийменник', 'Відмінок і позиція', 'Значення та приклад'],
+        rows: [
+          ['oberhalb / unterhalb', '+ Genitiv', 'вище / нижче (рівня, межі): oberhalb der Grenze / unterhalb des Durchschnitts'],
+          ['diesseits / jenseits', '+ Genitiv', 'по цей бік / по той бік: jenseits des Flusses / diesseits der Grenze'],
+          ['anhand / mittels', '+ Genitiv', 'на основі, за допомогою (матеріалів/засобів): anhand dieser Beispiele / mittels eines Tests'],
+          ['anlässlich / angesichts', '+ Genitiv', 'з нагоди / з огляду на (обставини): anlässlich des Jubiläums / angesichts der Krise'],
+          ['infolge / mangels', '+ Genitiv', 'внаслідок / через брак, за відсутності: infolge des Unfalls / mangels Beweisen (мн. без арт. Dat.) / mangels Geldes'],
+          ['laut / gemäß / entsprechend', '+ Dativ (або Genitiv); відповідно до / згідно з', 'laut dem Bericht / gemäß den Vorschriften (може стояти до або після іменника)'],
+          ['zufolge', '+ Dativ, зазвичай ПІСЛЯ іменника (постпозиція!)', 'dem Bericht zufolge («згідно зі звітом»); перед іменником: zufolge + Genitiv']
+        ],
+        example: 'Anlässlich des Firmenjubiläums wurde anhand aktueller Zahlen Bilanz gezogen.'
+      }
+    ],
+    ukrainianTrap:
+      'Увага на три тонкі деталі: 1) прикметник «bewusst» вимагає зворотного займенника в Dativ (mir/dir/sich) + об’єкта в Genitiv: «Ich bin MIR des Risikos bewusst» («Я усвідомлюю ризик»); 2) прийменник «zufolge» вживається переважно в постпозиції (ПІСЛЯ іменника) із Dativ: «einer Studie zufolge» («згідно з дослідженням»), «seinen Angaben zufolge» («за його даними»); 3) «mangels» («через брак чогось») керує Genitiv, але якщо іменник у множині вжито без артикля, то ставиться Dativ: «mangels Beweisen».',
+    examTip:
+      'У завданнях B2 Lesen та Sprachbausteine прийменники «angesichts» (з огляду на), «anlässlich» (з нагоди), «anhand» (на основі) та «zufolge» (згідно з, після іменника) зустрічаються майже в кожному варіанті тесту.',
+    exercises: [
+      {
+        type: 'choice',
+        prompt: 'Обери правильний прийменник і позицію: «Згідно з новим дослідженням, усе більше людей працюють дистанційно» (die neue Studie, zufolge).',
+        options: [
+          'Einer neuen Studie zufolge arbeiten immer mehr Menschen im Homeoffice.',
+          'Zufolge eine neue Studie arbeiten immer mehr Menschen im Homeoffice.',
+          'Eines neuen Studiums zufolge arbeiten immer mehr Menschen im Homeoffice.'
+        ],
+        answer: 'Einer neuen Studie zufolge arbeiten immer mehr Menschen im Homeoffice.',
+        explanation: 'Прийменник zufolge у постпозиції (після іменника) вимагає Dativ: die Studie → Einer neuen Studie zufolge.'
+      },
+      {
+        type: 'fill',
+        prompt: 'Впиши прийменник для іменника der Zweifel: «Ich habe keinen Zweifel ___ seiner Ehrlichkeit.»',
+        placeholder: 'an / auf / vor...',
+        answer: 'an',
+        explanation: 'Іменник der Zweifel (як і дієслово zweifeln) керує прийменником an + Dativ: Zweifel an + Dativ.'
+      },
+      {
+        type: 'builder',
+        prompt: 'Склади речення з прикметником bewusst + Genitiv: «Ми повністю усвідомлюємо складність цієї ситуації» (sich bewusst sein, die Schwierigkeit).',
+        tokens: ['Wir', 'sind', 'uns', 'der', 'Schwierigkeit', 'dieser', 'Situation', 'voll', 'bewusst.'],
+        answer: 'Wir sind uns der Schwierigkeit dieser Situation voll bewusst.',
+        explanation: 'Sich (Dativ: uns) + Genitiv (der Schwierigkeit) + bewusst sein.'
+      },
+      {
+        type: 'choice',
+        prompt: 'Який прийменник означає «з огляду на / перед обличчям» у реченні: «З огляду на високі ціни на енергію багато фірм економлять»? ',
+        options: [
+          'Angesichts der hohen Energiepreise sparen viele Firmen.',
+          'Anlässlich der hohen Energiepreise sparen viele Firmen.',
+          'Unterhalb der hohen Energiepreise sparen viele Firmen.'
+        ],
+        answer: 'Angesichts der hohen Energiepreise sparen viele Firmen.',
+        explanation: 'Angesichts + Genitiv означає «з огляду на, зважаючи на серйозні обставини», тоді як anlässlich — «з нагоди (події/свята)».'
+      },
+      {
+        type: 'fill',
+        prompt: 'Впиши прийменник для прикметника stolz: «Die Eltern sind sehr stolz ___ die Leistungen ihrer Tochter.»',
+        placeholder: 'auf / über / für...',
+        answer: 'auf',
+        explanation: 'Прикметник stolz («гордий за») завжди керує прийменником auf + Akkusativ.'
+      },
+      {
+        type: 'choice',
+        prompt: 'Обери правильний варіант зі словом «anhand» («на основі, за допомогою» + Genitiv, die Beispiele):',
+        options: [
+          'Anhand konkreter Beispiele lässt sich die Regel leicht erklären.',
+          'Anhand konkrete Beispiele lässt sich die Regel leicht erklären.',
+          'Anhand konkreten Beispielen lässt sich die Regel leicht erklären.'
+        ],
+        answer: 'Anhand konkreter Beispiele lässt sich die Regel leicht erklären.',
+        explanation: 'Anhand вимагає Genitiv: у множині без артикля прикметник має сильне закінчення -er → anhand konkreter Beispiele.'
+      },
+      {
+        type: 'builder',
+        prompt: 'Склади речення: «Через брак доказів процес було припинено» (mangels, die Beweise, einstellen).',
+        tokens: ['Mangels', 'Beweisen', 'wurde', 'das', 'Verfahren', 'eingestellt.'],
+        answer: 'Mangels Beweisen wurde das Verfahren eingestellt.',
+        explanation: 'Прийменник mangels («через брак / за відсутності») із множиною без артикля вживається з Dativ: Mangels Beweisen.'
+      }
+    ]
+  },
+
+  {
+    id: 'b2_17_modalpartikeln_satzadverbien',
+    level: 'B2',
+    order: 17,
+    isFree: false,
+    title: 'Модальні частки (Modalpartikeln) та суб’єктивні прислівники (Satzadverbien)',
+    germanTitle: 'Modalpartikeln (ja, doch, mal, eben, halt, denn, etwa...) & Satzadverbien',
+    goal: 'Точно розуміти емоційні та прагматичні відтінки модальних часток у діалогах і розрізняти суб’єктивні прислівники оцінки (зокрема anscheinend vs scheinbar).',
+    ruleSummary:
+      'Модальні частки (Modalpartikeln / Abtönungspartikeln: ja, doch, mal, eben, halt, schon, eigentlich, denn, etwa, bloß, nur, wohl, ruhig) не змінюють граматичної будови речення, але передають ставлення мовця (здивування, нетерпіння, очевидність, заспокоєння, надію). Вони завжди ненаголошені, стоять у Mittelfeld (після дієслова та особових займенників, але перед запереченням nicht і ремою) і не можуть стояти на 1-му місці. Окремий пласт лексики B2 — оціночні та суб’єктивні прислівники (Satzadverbien: bekanntlich, erfreulicherweise, bedauerlicherweise, glücklicherweise, möglicherweise, vermutlich, zweifellos, offensichtlich, anscheinend, scheinbar), які коментують усе речення цілком.',
+    tables: [
+      {
+        title: '1. Семантичні відтінки ключових модальних часток (Modalpartikeln)',
+        subtitle: 'Як одна маленька частка змінює емоційний підтекст фрази',
+        headers: ['Частка', 'Тип речення', 'Прагматичний відтінок (значення)', 'Приклад'],
+        rows: [
+          ['ja', 'Розповідне / Окличне', 'відомий обом факт («адже») або здивування («ого, та ти ж...»)', 'Das weißt du ja! / Du bist ja schon da!'],
+          ['doch', 'Розповідне / Imperativ / Питання', 'нагадування («та ж»), заперечення заперечення або нетерпляче прохання', 'Komm doch endlich! / Das ist doch klar!'],
+          ['eben / halt', 'Розповідне', 'неминучість, змирення з фактом («ну що поробиш, так уже є»)', 'Das Leben ist eben / halt nicht immer einfach.'],
+          ['denn / eigentlich', 'Питальне', 'живий інтерес («а...?»), зміна теми («власне кажучи / до речі»)', 'Wie heißt du denn? / Hast du eigentlich morgen Zeit?'],
+          ['etwa', 'Питання Так/Ні', 'тривожне припущення, сподівання на «ні» («невже...?»)', 'Bist du etwa schon wieder krank?'],
+          ['bloß / nur', 'Окличне / W-питання / Imperativ', 'посилення бажання, відчаю або застереження («тільки / ж»)', 'Wo bleibt er bloß? / Mach das bloß nicht!'],
+          ['ruhig / mal / schon', 'Imperativ / Розповідне', 'заспокоєння («сміливо»), пом’якшення («-но») або впевненість («та все буде добре»)', 'Du kannst ruhig fragen. / Es wird schon klappen.']
+        ],
+        example: 'Mach dir doch keine Sorgen, es wird schon alles gut gehen!'
+      },
+      {
+        title: '2. Синтаксична позиція модальних часток у реченні',
+        subtitle: 'Модальні частки стоять у Mittelfeld і НІКОЛИ не займають 1-ше місце (Vorfeld)',
+        headers: ['Елемент речення', 'Позиція', 'Приклад правильного порядку слів'],
+        rows: [
+          ['Перед часткою', 'Підмет (1) + Дієслово (2) + Особовий займенник (mir, dich, ihm)', 'Ich habe es dir doch schon gestern gesagt!'],
+          ['Модальна частка', 'Стоїть ПІСЛЯ особових займенників, але ПЕРЕД запереченням nicht і новою інформацією', 'Warum hast du mir denn nicht Bescheid gegeben?']
+        ],
+        example: 'Er hat sich ja gestern gar nicht gemeldet.'
+      },
+      {
+        title: '3. Суб’єктивні та оціночні прислівники (Satzadverbien) + anscheinend vs scheinbar',
+        subtitle: 'Критична різниця між тим, що відповідає дійсності (anscheinend), і тим, що лише здається (scheinbar)',
+        headers: ['Прислівник', 'Значення', 'Приклад'],
+        rows: [
+          ['anscheinend', 'судячи з усього, вочевидь (мовець вважає це ПРАВДОЮ на основі фактів)', 'Die Straße ist nass — es hat anscheinend geregnet.'],
+          ['scheinbar', 'на позір, удавано (лише так виглядає, але НАСПРАВДІ це НЕ так!)', 'Er hörte scheinbar aufmerksam zu, dachte aber an etwas ganz anderes.'],
+          ['bekanntlich / zweifellos / offensichtlich', 'як відомо / безсумнівно / очевидно', 'Bekanntlich ist Übung der Schlüssel zum Erfolg.'],
+          ['erfreulicherweise / bedauerlicherweise / glücklicherweise', 'на радість / на жаль / на щастя', 'Bedauerlicherweise muss der Termin verschoben werden.'],
+          ['möglicherweise / vermutlich', 'можливо / ймовірно, мабуть', 'Vermutlich hat er den Brief noch nicht erhalten.']
+        ],
+        example: 'Anscheinend ist der Zug pünktlich, obwohl die Anzeige scheinbar defekt ist.'
+      }
+    ],
+    ukrainianTrap:
+      'Дві класичні помилки на B2: 1) плутати «anscheinend» і «scheinbar»! Якщо ви бачите мокрий асфальт і робите логічний висновок, що йшов дощ — це «anscheinend» («вочевидь, судячи з усього»). Якщо ж людина вдає, що спить, хоча насправді не спить — це «scheinbar» («удавано, на позір»); 2) ставити модальну частку на 1-ше місце в реченні («Doch weiß ich das» — у значенні частки неправильно; правильно: «Ich weiß das doch»).',
+    examTip:
+      'У частині B2 Hören (діалоги носіїв) модальні частки etwa («Невже...?»), doch, ja та halt часто підказують справжній настрій співрозмовника (роздратування, співчуття або здивування), що напряму перевіряється в тестових питаннях.',
+    exercises: [
+      {
+        type: 'choice',
+        prompt: 'Обери правильне слово: «Він удавано спокійно кивав головою, хоча всередині страшенно злився» (лише так виглядало, але насправді ні).',
+        options: [
+          'Er nickte scheinbar ruhig, obwohl er innerlich wütend war.',
+          'Er nickte anscheinend ruhig, obwohl er innerlich wütend war.',
+          'Er nickte bekanntlich ruhig, obwohl er innerlich wütend war.'
+        ],
+        answer: 'Er nickte scheinbar ruhig, obwohl er innerlich wütend war.',
+        explanation: 'Scheinbar вказує на удаваність («на позір»), тоді як anscheinend — на обґрунтоване припущення, що це правда.'
+      },
+      {
+        type: 'fill',
+        prompt: 'Впиши модальну частку тривожного припущення («невже»): «Hast du ___ deinen Schlüssel schon wieder verloren?»',
+        placeholder: 'etwa...',
+        answer: 'etwa',
+        explanation: 'У питаннях Так/Ні частка etwa виражає тривожне здивування або сподівання на негативну відповідь («Невже ти знову загубив ключ?»).'
+      },
+      {
+        type: 'builder',
+        prompt: 'Склади речення з правильним місцем модальної частки doch: «Я ж тобі це вчора вже пояснював!»',
+        tokens: ['Ich', 'habe', 'es', 'dir', 'doch', 'gestern', 'schon', 'erklärt!'],
+        answer: 'Ich habe es dir doch gestern schon erklärt!',
+        explanation: 'Модальна частка doch стоїть у Mittelfeld після особових займенників (es dir).'
+      },
+      {
+        type: 'choice',
+        prompt: 'Яка частка передає заспокоєння та дозвіл: «Ти можеш сміливо зайти, я зараз не зайнятий»?',
+        options: [
+          'Du kannst ruhig hereinkommen, ich bin gerade nicht beschäftigt.',
+          'Du kannst etwa hereinkommen, ich bin gerade nicht beschäftigt.',
+          'Du kannst bloß hereinkommen, ich bin gerade nicht beschäftigt.'
+        ],
+        answer: 'Du kannst ruhig hereinkommen, ich bin gerade nicht beschäftigt.',
+        explanation: 'Модальна частка ruhig у поєднанні з können/dürfen означає «сміливо, без вагань».'
+      },
+      {
+        type: 'fill',
+        prompt: 'Впиши оціночний прислівник («на жаль»): «___ können wir Ihre Bewerbung diesmal nicht berücksichtigen.»',
+        placeholder: 'Bedauerlicherweise / Leider...',
+        answer: 'Bedauerlicherweise',
+        explanation: 'Офіційний оціночний прислівник високого стилю зі значенням «на жаль» — bedauerlicherweise.'
+      },
+      {
+        type: 'choice',
+        prompt: 'Що виражає частка «halt» у реченні: «Der Zug ist weg — da müssen wir halt auf den nächsten warten»?',
+        options: [
+          'Змирення з неминучим фактом («ну що ж, доведеться почекати»).',
+          'Радісне здивування від несподіванки.',
+          'Сувору заборону чекати.'
+        ],
+        answer: 'Змирення з неминучим фактом («ну що ж, доведеться почекати»).',
+        explanation: 'Частки halt та eben виражають прийняття обставин, які неможливо змінити.'
+      },
+      {
+        type: 'builder',
+        prompt: 'Склади речення з «anscheinend»: «Судячи з усього, усі квитки на сьогоднішній вечір уже розпродані».',
+        tokens: ['Anscheinend', 'sind', 'alle', 'Tickets', 'für', 'heute', 'Abend', 'schon', 'ausverkauft.'],
+        answer: 'Anscheinend sind alle Tickets für heute Abend schon ausverkauft.',
+        explanation: 'Оціночний прислівник Anscheinend на 1-й позиції вимагає дієслова sind на 2-му місці.'
+      }
+    ]
+  },
+
+  {
+    id: 'b2_18_wortbildung_praefixe_suffixe_b2',
+    level: 'B2',
+    order: 18,
+    isFree: false,
+    title: 'Словотвір високого рівня: семантика префіксів дієслів і прикметників',
+    germanTitle: 'Wortbildung B2: Verbpräfixe (ver-, zer-, ent-, er-, miss-...) & Adjektivaffixe',
+    goal: 'Розшифровувати значення незнайомих дієслів за семантичними моделями префіксів (ver-, zer-, ent-, er-, be-, miss-, wider-) та утворювати точні відтінки прикметників за допомогою префіксів і напівсуфіксів (-frei, -arm, -reich, -wert, -würdig, -fähig).',
+    ruleSummary:
+      'На рівні B2 словотвір працює як ключ до розуміння тисяч нових слів без словника. Продуктивні дієслівні префікси мають сталі семантичні моделі: 1) zer- — руйнування, поділ на шматки (zerbrechen, zerreißen, zerstören); 2) ent- — видалення, позбавлення або початок процесу (entdecken, entfernen, entstehen, enttäuschen); 3) ver- — зміна стану, помилка/неправильна дія або доведення до кінця (sich verlaufen, sich versprechen, verbessern, verbrauchen); 4) er- — досягнення результату або початок (erreichen, erfinden, erkranken); 5) be- — перетворення неперехідного дієслова на перехідне з Akkusativ (antworten auf → etwas beantworten; wohnen in → ein Haus bewohnen); 6) miss- — невдача або протилежність (missverstehen, misslingen); 7) wider- — опір або відображення (widersprechen + Dat., widerspiegeln). У прикметниках додаються підсилювальні префікси (hoch-, tief-, super-, ultra-), заперечні (un-, miss-, non-, anti-, pseudo-) та продуктивні напівсуфікси (-frei, -arm, -reich, -wert, -würdig, -fähig).',
+    tables: [
+      {
+        title: '1. Семантичні моделі невідокремлюваних дієслівних префіксів (B2)',
+        subtitle: 'Як префікс змінює значення кореневого дієслова та його керування',
+        headers: ['Префікс', 'Типові значення', 'Приклади дієслів'],
+        rows: [
+          ['zer-', 'руйнування, розпад на частини', 'zerbrechen (розбити), zerreißen (розірвати), zerstören (зруйнувати), zerschneiden'],
+          ['ent-', 'позбавлення, віддалення, виникнення', 'entfernen (видалити), entdecken (відкрити), entstehen (виникнути), entlasten (розвантажити)'],
+          ['ver-', 'помилка (з sich), витрата до кінця, перетворення', 'sich verlaufen (заблукати), sich versprechen (обмовитися), verbrauchen (витратити), verlängern'],
+          ['er-', 'досягнення мети, завершення, початок стану', 'erreichen (досягти), erarbeiten (опрацювати), erkranken (захворіти), erkennen (впізнати)'],
+          ['be-', 'робить дієслово перехідним (+ Akkusativ без прийменника!)', 'eine Frage beantworten (замість antworten auf), ein Thema besprechen (замість sprechen über)'],
+          ['miss- / wider-', 'помилка, невдача / опір, відображення', 'misslingen (не вдатися), missbrauchen (зловживати), widersprechen (суперечити + Dat.), widerspiegeln']
+        ],
+        example: 'Er hat sich versprochen, aber die Aufgabe trotzdem erfolgreich erarbeitet.'
+      },
+      {
+        title: '2. Напівсуфікси прикметників (-frei, -arm, -reich, -wert, -würdig, -fähig)',
+        subtitle: 'Точні смислові відтінки для опису характеристик, якості та придатності',
+        headers: ['Напівсуфікс', 'Значення', 'Приклади'],
+        rows: [
+          ['-frei', 'повна відсутність (позитивно/нейтрально: «без...»)', 'fehlerfrei (безпомилковий), alkoholfrei, barrierfrei (безбар’єрний), kostenfrei'],
+          ['-arm', 'низький вміст («бідний на..., з низьким вмістом»)', 'fettarm (нежирний), zuckerarm (з низьким вмістом цукру), kalorienarm, regenarm'],
+          ['-reich', 'високий вміст («багатий на...»)', 'vitaminreich (багатий на вітаміни), erfolgreich, abwechslungsreich (різноманітний)'],
+          ['-wert / -würdig', 'вартий чогось / гідний чогось', 'sehenswert (вартий уваги/огляду), lesenswert, glaubwürdig (достовірний), merkwürdig (дивний)'],
+          ['-fähig', 'здатний до чогось / придатний', 'teamfähig (здатний працювати в команді), leistungsfähig, funktionsfähig']
+        ],
+        example: 'Eine abwechslungsreiche, vitaminreiche und fettarme Ernährung ist sehr empfehlenswert.'
+      },
+      {
+        title: '3. Підсилювальні та заперечні префікси прикметників (B2)',
+        subtitle: 'Стилістичне підсилення або заперечення якості',
+        headers: ['Група префіксів', 'Префікси', 'Приклади'],
+        rows: [
+          ['Підсилювальні (високий ступінь)', 'hoch-, tief-, super-, ultra-', 'hochaktuell (надзвичайно актуальний), hochqualifiziert, tieftraurig, ultramodern'],
+          ['Заперечні / протилежні', 'un-, miss-, non-, anti-, pseudo-', 'unabhängig, missverständlich (двозначний), nonverbal, antiautoritär, pseudowissenschaftlich']
+        ],
+        example: 'Diese hochaktuelle Studie liefert glaubwürdige und keineswegs missverständliche Ergebnisse.'
+      }
+    ],
+    ukrainianTrap:
+      'Не плутай напівсуфікси «-frei» та «-arm»: «zuckerfrei» означає 0% цукру («без цукру»), а «zuckerarm» — «зі зниженим вмістом цукру»! Так само важлива різниця між «fehlerfrei» (зовсім без помилок) та «fehlerarm» (із невеликою кількістю помилок). А дієслово «widersprechen» (наголос на префіксі wider-!) вимагає Dativ і невідокремлюване: «Ich widerspreche dir» (а не «Ich spreche dir wider»).',
+    examTip:
+      'У частині B2 Lesen вміння розкласти слово на префікс + корінь + суфікс (наприклад, «missverständlich» = miss + versteh + lich = «той, що може бути неправильно зрозумілим») дозволяє легко вгадати значення без словника.',
+    exercises: [
+      {
+        type: 'choice',
+        prompt: 'Обери правильний напівсуфікс: «Цей йогурт містить мало жиру, але багато білка» (fett___, eiweiß___).',
+        options: [
+          'Dieser Joghurt ist fettarm und eiweißreich.',
+          'Dieser Joghurt ist fettfrei und eiweißarm.',
+          'Dieser Joghurt ist fettvoll und eiweißlos.'
+        ],
+        answer: 'Dieser Joghurt ist fettarm und eiweißreich.',
+        explanation: 'Низький вміст позначається напівсуфіксом -arm (fettarm), а високий вміст — -reich (eiweißreich).'
+      },
+      {
+        type: 'fill',
+        prompt: 'Утвори дієслово з префіксом обмовки/помилки (ver- + sich): «Entschuldigung, ich habe mich ___.» (sprechen → обмовитися)',
+        placeholder: 'versprochen...',
+        answer: 'versprochen',
+        explanation: 'Префікс ver- із зворотним sich виражає помилку в дії: sich versprechen → hat sich versprochen.'
+      },
+      {
+        type: 'builder',
+        prompt: 'Склади речення: «Виставка в центрі міста справді варта уваги» (sehenswert, die Ausstellung).',
+        tokens: ['Die', 'Ausstellung', 'im', 'Stadtzentrum', 'ist', 'wirklich', 'sehenswert.'],
+        answer: 'Die Ausstellung im Stadtzentrum ist wirklich sehenswert.',
+        explanation: 'Напівсуфікс -wert означає «вартий чогось»: sehenswert («вартий того, щоб подивитися»).'
+      },
+      {
+        type: 'choice',
+        prompt: 'Який префікс надає дієслову значення «розділити на шматки / зруйнувати» (наприклад, папір або скло)?',
+        options: [
+          'zer- (zerreißen, zerbrechen)',
+          'ent- (entstehen, entdecken)',
+          'be- (besprechen, beantworten)'
+        ],
+        answer: 'zer- (zerreißen, zerbrechen)',
+        explanation: 'Префікс zer- має стале значення руйнування або поділу на дрібні частини.'
+      },
+      {
+        type: 'fill',
+        prompt: 'Впиши напівсуфікс придатності: «Für diesen Job muss man sehr ___ sein.» (das Team → здатний працювати в команді)',
+        placeholder: 'teamfähig...',
+        answer: 'teamfähig',
+        explanation: 'Здатність до певної діяльності виражається напівсуфіксом -fähig: teamfähig.'
+      },
+      {
+        type: 'choice',
+        prompt: 'Обери правильний варіант керування з дієсловом widersprechen (+ Dativ): «Я змушений тобі заперечити (суперечити)».',
+        options: [
+          'Ich muss dir leider widersprechen.',
+          'Ich muss dich leider widersprechen.',
+          'Ich muss dir leider wider sprechen.'
+        ],
+        answer: 'Ich muss dir leider widersprechen.',
+        explanation: 'Widersprechen невідокремлюване і завжди керує відмінком Dativ (dir).'
+      },
+      {
+        type: 'builder',
+        prompt: 'Склади речення: «Ця тема є надзвичайно актуальною для нашого суспільства» (hochaktuell, die Gesellschaft).',
+        tokens: ['Dieses', 'Thema', 'ist', 'für', 'unsere', 'Gesellschaft', 'hochaktuell.'],
+        answer: 'Dieses Thema ist für unsere Gesellschaft hochaktuell.',
+        explanation: 'Підсилювальний префікс hoch- виражає високий ступінь ознаки: hochaktuell.'
+      }
+    ]
+  },
+
+  {
+    id: 'b2_final_exam',
+    level: 'B2',
+    order: 19,
+    isFree: false,
+    isFinalExam: true,
+    title: 'Фінальний іспит рівня B2 (Goethe / telc B2 / TestDaF)',
+    germanTitle: 'Abschlusstest B2 (Alle 18 Module & Intelligentes Fehler-Training)',
+    goal: 'Комплексна фінальна перевірка всіх граматичних модулів рівня B2: Futur II, подвійне керування та префікси, суб’єктивні модальні дієслова, інфінітивні конструкції, Funktionsverbgefüge, пасив та його альтернативи, Konjunktiv I і II, поширені означення, герундив, дієприкметникові звороти, номіналізація, складний синтаксис, частки та словотвір.',
+    ruleSummary:
+      'Цей фінальний іспит охоплює всі 18 граматичних модулів рівня B2. Як і в попередніх рівнях, якщо ти припустишся помилки в завданні з певної теми, система автоматично додасть 2 додаткові тренувальні вправи саме з цієї теми в кінець іспиту. Для успішного завершення рівня B2 необхідно набрати від 70% правильних відповідей.',
+    tables: [
+      {
+        title: 'Правила фінального іспиту рівня B2',
+        subtitle: 'Формат підсумкового контролю та автоматичне відпрацювання помилок',
+        headers: ['Параметр', 'Умова'],
+        rows: [
+          ['Кількість завдань', '16 комплексних завдань з усіх розділів курсу B2'],
+          ['Авто-закріплення', 'Помилка в темі X → +2 додаткові вправи з теми X у кінець тесту'],
+          ['Прохідний поріг', 'від 70% правильних відповідей → «Засвоєно ✓» + 75 🪙'],
+          ['Нагорода за відповідь', '+10 XP та +10 🪙 за кожну правильну відповідь']
+        ],
+        example: 'Wer die B2-Grammatik sicher beherrscht, ist bestens auf C1 und TestDaF vorbereitet.'
+      }
+    ],
+    ukrainianTrap:
+      'На рівні B2 кожне речення поєднує кілька граматичних механізмів одночасно (наприклад, номіналізацію з Genitiv, пасив із модальним дієсловом або непряму мову з правилом заміни). Перевіряй форму кожного слова в ланцюжку.',
+    examTip:
+      'Перед фінальною відповіддю аналізуй структуру речення: 1) стан і час (актив/пасив, Futur II, K-I/K-II); 2) керування дієслова, іменника або прийменника; 3) позицію дієслів у головному й підрядному реченнях.',
+    exercises: [
+      {
+        type: 'choice',
+        sourceLessonId: 'b2_1_tempora_system_futur2',
+        topicTag: 'Система часів та Futur II',
+        prompt: 'Обери правильний Futur II: «До завтрашнього вечора я вже завершу цей проєкт» (abschließen).',
+        options: [
+          'Bis morgen Abend werde ich dieses Projekt abgeschlossen haben.',
+          'Bis morgen Abend werde ich dieses Projekt abschließen haben.',
+          'Bis morgen Abend habe ich dieses Projekt abgeschlossen werden.'
+        ],
+        answer: 'Bis morgen Abend werde ich dieses Projekt abgeschlossen haben.',
+        explanation: 'Завершена дія в майбутньому до певного моменту передається через Futur II: werde + ... + abgeschlossen haben.'
+      },
+      {
+        type: 'choice',
+        sourceLessonId: 'b2_2_doppelte_rektion_praefixe',
+        topicTag: 'Подвійне керування та префікси',
+        prompt: 'Обери правильний Perfekt: «Собака несподівано налякав дитину» (jemanden erschrecken).',
+        options: [
+          'Der Hund hat das Kind plötzlich erschreckt.',
+          'Der Hund ist das Kind plötzlich erschrocken.',
+          'Der Hund hat das Kind plötzlich erschrocken.'
+        ],
+        answer: 'Der Hund hat das Kind plötzlich erschreckt.',
+        explanation: 'Перехідне дієслово erschrecken (налякати когось) відмінюється як слабке: hat erschreckt.'
+      },
+      {
+        type: 'choice',
+        sourceLessonId: 'b2_3_modalverben_subjektiv',
+        topicTag: 'Суб’єктивні модальні дієслова',
+        prompt: 'Обери речення зі скепсисом мовця (wollen): «Він стверджує, що не бачив аварії».',
+        options: [
+          'Er will den Unfall nicht gesehen haben.',
+          'Er soll den Unfall nicht gesehen haben.',
+          'Er wollte den Unfall nicht gesehen haben.'
+        ],
+        answer: 'Er will den Unfall nicht gesehen haben.',
+        explanation: 'Скептичний переказ слів самого суб’єкта про минуле: will + ... + gesehen haben.'
+      },
+      {
+        type: 'choice',
+        sourceLessonId: 'b2_4_modale_infinitivkonstruktionen',
+        topicTag: 'Модальні інфінітивні конструкції',
+        prompt: 'Обери правильний варіант із пасивним значенням необхідності: «Договір має бути підписаний до п’ятниці».',
+        options: [
+          'Der Vertrag ist bis Freitag zu unterschreiben.',
+          'Der Vertrag hat bis Freitag zu unterschreiben.',
+          'Der Vertrag ist bis Freitag unterschreiben.'
+        ],
+        answer: 'Der Vertrag ist bis Freitag zu unterschreiben.',
+        explanation: 'Пасивна необхідність виражається конструкцією sein + zu + Infinitiv.'
+      },
+      {
+        type: 'choice',
+        sourceLessonId: 'b2_5_funktionsverbgefuege',
+        topicTag: 'Funktionsverbgefüge',
+        prompt: 'Обери правильне функціональне дієслово: «Після переговорів сторони прийняли рішення».',
+        options: [
+          'Nach den Verhandlungen haben die Parteien eine Entscheidung getroffen.',
+          'Nach den Verhandlungen haben die Parteien eine Entscheidung gemacht.',
+          'Nach den Verhandlungen haben die Parteien eine Entscheidung gezogen.'
+        ],
+        answer: 'Nach den Verhandlungen haben die Parteien eine Entscheidung getroffen.',
+        explanation: 'Стійке сполучення офіційного стилю — eine Entscheidung treffen.'
+      },
+      {
+        type: 'choice',
+        sourceLessonId: 'b2_6_passiv_alle_zeiten_besonderheiten',
+        topicTag: 'Повна система пасиву (Dativ-пасив)',
+        prompt: 'Обери правильний пасив від «Man hilft den Verletzten sofort» (helfen + Dativ):',
+        options: [
+          'Den Verletzten wird sofort geholfen.',
+          'Die Verletzten werden sofort geholfen.',
+          'Den Verletzten werden sofort geholfen.'
+        ],
+        answer: 'Den Verletzten wird sofort geholfen.',
+        explanation: 'У пасиві дієслово з Dativ зберігає додаток у Dativ, а дієслово werden стоїть у 3-й особі однини (wird).'
+      },
+      {
+        type: 'choice',
+        sourceLessonId: 'b2_7_passiversatzformen',
+        topicTag: 'Альтернативи пасиву (Passiversatzformen)',
+        prompt: 'Обери правильний Rezipientenpassiv від «Die Versicherung erstattet ihm den Schaden» (erhalten):',
+        options: [
+          'Er erhält den Schaden von der Versicherung erstattet.',
+          'Ihm erhält den Schaden von der Versicherung erstattet.',
+          'Er wird den Schaden von der Versicherung erstattet.'
+        ],
+        answer: 'Er erhält den Schaden von der Versicherung erstattet.',
+        explanation: 'У Rezipientenpassiv отримувач дії стає підметом у Nominativ (Er) + erhalten + Partizip II.'
+      },
+      {
+        type: 'choice',
+        sourceLessonId: 'b2_8_konjunktiv_1_indirekte_rede',
+        topicTag: 'Konjunktiv I та правило заміни',
+        prompt: 'Обери правильну форму непрямої мови для множини (Ersatzregel): «Die Experten sagen: „Wir haben noch keine Lösung.“»',
+        options: [
+          'Die Experten sagen, sie hätten noch keine Lösung.',
+          'Die Experten sagen, sie haben noch keine Lösung.',
+          'Die Experten sagen, sie seien noch keine Lösung.'
+        ],
+        answer: 'Die Experten sagen, sie hätten noch keine Lösung.',
+        explanation: 'Оскільки форма K-I для множини (haben) збігається з Präsens, обов’язково вживається заміна на Konjunktiv II: hätten.'
+      },
+      {
+        type: 'choice',
+        sourceLessonId: 'b2_9_konjunktiv_2_fortgeschritten',
+        topicTag: 'Konjunktiv II (високий рівень)',
+        prompt: 'Обери правильний безсполучниковий умовний варіант (без wenn): «Якби я це знав заздалегідь, я б не погодився».',
+        options: [
+          'Hätte ich das vorher gewusst, hätte ich nicht zugestimmt.',
+          'Wenn hätte ich das vorher gewusst, hätte ich nicht zugestimmt.',
+          'Gewusst hätte ich das vorher, hätte ich nicht zugestimmt.'
+        ],
+        answer: 'Hätte ich das vorher gewusst, hätte ich nicht zugestimmt.',
+        explanation: 'При опущенні сполучника wenn дієслово у Konjunktiv II (Hätte) ставиться на 1-ше місце.'
+      },
+      {
+        type: 'choice',
+        sourceLessonId: 'b2_10_partizipien_erweitertes_attribut_gerundiv',
+        topicTag: 'Поширені означення та Gerundiv',
+        prompt: 'Обери правильний герундив від «die Probleme, die dringend gelöst werden müssen»:',
+        options: [
+          'die dringend zu lösenden Probleme',
+          'die dringend gelösten Probleme',
+          'die dringend lösenden Probleme'
+        ],
+        answer: 'die dringend zu lösenden Probleme',
+        explanation: 'Герундив будується за формулою: zu + Partizip I + закінчення прикметника (die dringend zu lösenden Probleme).'
+      },
+      {
+        type: 'choice',
+        sourceLessonId: 'b2_11_partizipialsaetze',
+        topicTag: 'Дієприкметникові звороти',
+        prompt: 'Обери правильний дієприкметниковий зворот від «Nachdem er das Studium abgeschlossen hatte, zog er nach Hamburg»:',
+        options: [
+          'Das Studium abgeschlossen, zog er nach Hamburg.',
+          'Das Studium abgeschlossene, zog er nach Hamburg.',
+          'Das Studium abschließend, zog er nach Hamburg.'
+        ],
+        answer: 'Das Studium abgeschlossen, zog er nach Hamburg.',
+        explanation: 'Попередня завершена дія передається через незмінний Partizip II у кінці звороту (abgeschlossen).'
+      },
+      {
+        type: 'choice',
+        sourceLessonId: 'b2_12_konnektoren_gruppe1_kausal_konsekutiv_konzessiv_konditional',
+        topicTag: 'Сполучники (Причина, Наслідок, Допуст, Умова)',
+        prompt: 'Обери правильне слово за позицією в реченні: «Він не прийде, адже йому треба вчитися» (nämlich).',
+        options: [
+          'Er kommt nicht, er muss nämlich lernen.',
+          'Er kommt nicht, nämlich er muss lernen.',
+          'Er kommt nicht, weil er muss lernen.'
+        ],
+        answer: 'Er kommt nicht, er muss nämlich lernen.',
+        explanation: 'Сполучник nämlich стоїть у середині другого речення після відмінюваного дієслова (muss).'
+      },
+      {
+        type: 'choice',
+        sourceLessonId: 'b2_13_konnektoren_gruppe2_nominalisierung_verbalisierung',
+        topicTag: 'Номіналізація та вербалізація',
+        prompt: 'Як правильно номіналізувати мету «Um die Daten zu schützen...»?',
+        options: [
+          'Zum Schutz der Daten wurden neue Passwörter eingeführt.',
+          'Zum Schutz den Daten wurden neue Passwörter eingeführt.',
+          'Bei dem Schutz die Daten wurden neue Passwörter eingeführt.'
+        ],
+        answer: 'Zum Schutz der Daten wurden neue Passwörter eingeführt.',
+        explanation: 'Мета в Nominalstil: zu + Dativ (Zum Schutz) + Genitiv об’єкта (der Daten).'
+      },
+      {
+        type: 'choice',
+        sourceLessonId: 'b2_14_relativsaetze_doppelkonnektoren_topologie',
+        topicTag: 'Складні відносні речення та топологія',
+        prompt: 'Обери правильний відносний займенник, що стосується всього попереднього речення: «Вона успішно захистила роботу, чим ми дуже пишаємося».',
+        options: [
+          'Sie hat ihre Arbeit erfolgreich verteidigt, worauf wir sehr stolz sind.',
+          'Sie hat ihre Arbeit erfolgreich verteidigt, auf das wir sehr stolz sind.',
+          'Sie hat ihre Arbeit erfolgreich verteidigt, auf was wir sehr stolz sind.'
+        ],
+        answer: 'Sie hat ihre Arbeit erfolgreich verteidigt, worauf wir sehr stolz sind.',
+        explanation: 'Коментар до всього речення з прийменником (stolz auf) вимагає форми wo(r)- + прийменник: worauf.'
+      },
+      {
+        type: 'choice',
+        sourceLessonId: 'b2_15_nomen_deklination_genitiv_besonderheiten',
+        topicTag: 'Відмінювання іменників (мішаний тип та Genitiv)',
+        prompt: 'Обери правильну форму Genitiv від слова der Gedanke (думка):',
+        options: [
+          'Die Kraft dieses Gedankens überzeugt mich.',
+          'Die Kraft dieses Gedanken überzeugt mich.',
+          'Die Kraft dieses Gedanke überzeugt mich.'
+        ],
+        answer: 'Die Kraft dieses Gedankens überzeugt mich.',
+        explanation: 'Der Gedanke належить до мішаного типу відмінювання: у Genitiv однини має закінчення -ns (dieses Gedankens).'
+      },
+      {
+        type: 'choice',
+        sourceLessonId: 'b2_16_rektion_nomen_adjektive_praepositionen',
+        topicTag: 'Керування іменників/прикметників та похідні прийменники',
+        prompt: 'Обери правильний прийменник і позицію: «Згідно з новим дослідженням, дедалі більше людей працюють дистанційно» (zufolge).',
+        options: [
+          'Einer neuen Studie zufolge arbeiten immer mehr Menschen im Homeoffice.',
+          'Zufolge eine neue Studie arbeiten immer mehr Menschen im Homeoffice.',
+          'Eines neuen Studiums zufolge arbeiten immer mehr Menschen im Homeoffice.'
+        ],
+        answer: 'Einer neuen Studie zufolge arbeiten immer mehr Menschen im Homeoffice.',
+        explanation: 'Прийменник zufolge у постпозиції вимагає відмінка Dativ: Einer neuen Studie zufolge.'
+      }
+    ]
   }
-  ];
+];
