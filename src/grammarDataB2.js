@@ -1031,5 +1031,574 @@ export const GRAMMAR_LESSONS_B2 = [
         explanation: 'Синтетична форма Konjunktiv II від bringen (brachte + умлаут + -e) — brächte.'
       }
     ]
+  },
+
+    {
+    id: 'b2_10_partizipien_erweitertes_attribut_gerundiv',
+    level: 'B2',
+    order: 10,
+    isFree: false,
+    title: 'Поширені дієприкметникові означення, субстантивація та Gerundiv',
+    germanTitle: 'Erweitertes Partizipialattribut, Nominalisierung & Gerundiv (zu + Partizip I)',
+    goal: 'Розгортати та згортати поширені означення перед іменником, відмінювати субстантивовані дієприкметники та будувати герундив (zu + Partizip I).',
+    ruleSummary:
+      'У науковій, діловій та публіцистичній німецькій мові рівня B2 замість довгих підрядних означальних речень використовують синтаксичну компресію — поширене означення (Erweitertes Partizipialattribut): усі залежні слова (час, місце, виконавець із von/durch, об’єкт) ставляться МІЖ артиклем та дієприкметником, а сам дієприкметник (Partizip I або Partizip II) стоїть безпосередньо перед іменником і отримує звичайне закінчення прикметника! Окрема важлива конструкція B2 — герундив (Gerundiv): «zu + Partizip I» перед іменником (die noch zu erledigenden Aufgaben), який має ПАСИВНЕ значення необхідності або можливості (= die Aufgaben, die noch erledigt werden müssen/können). Також дієприкметники регулярно переходять у розряд іменників (der Abgeordnete, die Auszubildende, das Gesagte, das Folgende) і відмінюються за правилами прикметників.',
+    tables: [
+      {
+        title: '1. Поширене означення (Erweitertes Partizipialattribut): трансформація Relativsatz → Attribut',
+        subtitle: 'Уся інформація підрядного речення стискається в рамку між артиклем і головним іменником',
+        headers: ['Підрядне означальне речення (Relativsatz)', 'Поширене означення (Erweitertes Attribut)', 'Тип дієприкметника'],
+        rows: [
+          ['der Gesetzentwurf, der gestern von der Regierung verabschiedet wurde', 'der gestern von der Regierung verabschiedete Gesetzentwurf', 'Partizip II (пасивна дія в минулому)'],
+          ['die Kosten für Energie, die zurzeit schnell wachsen', 'die zurzeit schnell wachsenden Kosten für Energie', 'Partizip I (активна дія в теперішньому)'],
+          ['eine Studie, die weltweit großes Aufsehen erregt hat', 'eine weltweit großes Aufsehen erregende Studie', 'Partizip I + об’єкт у Akkusativ'],
+          ['die vor Kurzem in Berlin eröffnete Ausstellung', 'die Ausstellung, die vor Kurzem in Berlin eröffnet wurde', 'Partizip II (від неперехідного / пасивного)']
+        ],
+        example: 'Der gestern vom Parlament verabschiedete Gesetzentwurf tritt nächste Woche in Kraft.'
+      },
+      {
+        title: '2. Герундив (Gerundiv): zu + Partizip I перед іменником',
+        subtitle: 'Вживається ТІЛЬКИ від перехідних дієслів і завжди має ПАСИВНЕ значення («який треба / можна зробити»)',
+        headers: ['Підрядне речення з müssen / können + Passiv', 'Герундив (zu + Partizip I + закінчення прикм.)', 'Переклад'],
+        rows: [
+          ['die Aufgaben, die noch erledigt werden müssen', 'die noch zu erledigenden Aufgaben', 'завдання, які ще потрібно виконати'],
+          ['ein Problem, das kaum gelöst werden kann', 'ein kaum zu lösendes Problem', 'проблема, яку навряд чи можна вирішити'],
+          ['die Regeln, die von allen beachtet werden müssen', 'die von allen zu beachtenden Regeln', 'правила, яких усі повинні дотримуватися'],
+          ['bei відокремлюваних префіксах (ausfüllen, einreichen)', 'die bis Freitag einzureichenden Unterlagen', 'документи, які слід подати до п’ятниці']
+        ],
+        example: 'Die bis morgen einzureichenden Anträge liegen auf dem Schreibtisch.'
+      },
+      {
+        title: '3. Субстантивовані дієприкметники (особи та абстрактні поняття)',
+        subtitle: 'Відмінюються як прикметники залежно від артикля (der/ein/—)',
+        headers: ['Слово', 'З означеним артиклем (Nom. / Akk.)', 'З неозначеним артиклем (Nom. / Akk.)', 'Множина (означ. / без арт.)'],
+        rows: [
+          ['der/die Abgeordnete (депутат/-ка)', 'der / den Abgeordneten (жін.: die)', 'ein Abgeordneter / einen Abgeordneten', 'die Abgeordneten / Abgeordnete'],
+          ['der/die Auszubildende (стажер/-ка)', 'der / den Auszubildenden (жін.: die)', 'eine Auszubildende (жін.)', 'die Auszubildenden / Auszubildende'],
+          ['das Gesagte / das Folgende (сказане / наступне)', 'das Gesagte / des Gesagten (Gen.)', 'viel Gesagtes / nichts Folgendes', '—']
+        ],
+        example: 'Ein Abgeordneter diskutierte mit der neuen Auszubildenden über das zuvor Gesagte.'
+      }
+    ],
+    ukrainianTrap:
+      'У герундиві («die zu lösende Aufgabe») форма виглядає як Partizip I (з закінченням -d-), тому учні часто помилково перекладають її активно («завдання, яке вирішує...»). Запам’ятай: щойно перед Partizip I з’являється частка zu («zu + Partizip I»), значення стає суто ПАСИВНИМ — «завдання, яке має бути вирішене / яке можна вирішити»! А в дієсловах із відокремлюваним префіксом частка zu ставиться всередину: «einzureichende», «auszufüllende».',
+    examTip:
+      'Щоб швидко зрозуміти довге поширене означення під час читання тексту B2, знайди артикль на початку (наприклад, der / die / das) і стрибни одразу до іменника в кінці групи, а потім читай дієприкметник перед іменником справа наліво.',
+    exercises: [
+      {
+        type: 'choice',
+        prompt: 'Обери правильний герундив від речення: «die Probleme, die dringend gelöst werden müssen» (дієслово lösen).',
+        options: [
+          'die dringend zu lösenden Probleme',
+          'die dringend gelösten Probleme',
+          'die dringend lösenden Probleme'
+        ],
+        answer: 'die dringend zu lösenden Probleme',
+        explanation: 'Необхідність у пасиві перед іменником виражається герундивом: zu + Partizip I (zu lösend) + закінчення множини -en.'
+      },
+      {
+        type: 'fill',
+        prompt: 'Впиши форму герундива для відокремлюваного дієслова ausfüllen: «Hier liegt das noch ___ Formular.» (das Formular, Nominativ)',
+        placeholder: 'auszufüllende...',
+        answer: 'auszufüllende',
+        explanation: 'У дієслів з відокремлюваним префіксом zu ставиться всередину: auszufüllend + -e після das → auszufüllende.'
+      },
+      {
+        type: 'builder',
+        prompt: 'Склади поширене означення: «Законопроєкт, ухвалений учора урядом» (der Gesetzentwurf, gestern, von der Regierung, verabschieden).',
+        tokens: ['der', 'gestern', 'von', 'der', 'Regierung', 'verabschiedete', 'Gesetzentwurf'],
+        answer: 'der gestern von der Regierung verabschiedete Gesetzentwurf',
+        explanation: 'Між артиклем der та іменником Gesetzentwurf стоять обставини та Partizip II (verabschiedete).'
+      },
+      {
+        type: 'choice',
+        prompt: 'Обери правильну форму субстантивованого дієприкметника: «У фірмі працює один новий стажер» (ein Auszubildender, Nominativ).',
+        options: [
+          'In der Firma arbeitet ein neuer Auszubildender.',
+          'In der Firma arbeitet ein neuer Auszubildende.',
+          'In der Firma arbeitet ein neuen Auszubildender.'
+        ],
+        answer: 'In der Firma arbeitet ein neuer Auszubildender.',
+        explanation: 'Після неозначеного артикля ein у Nominativ чоловічого роду субстантивований дієприкметник отримує -er: ein neuer Auszubildender.'
+      },
+      {
+        type: 'fill',
+        prompt: 'Впиши Partizip I у поширеному означенні: «Die seit Jahren stetig ___ Temperaturen besorgen Klimaforscher.» (steigen, die Temperaturen)',
+        placeholder: 'steigenden...',
+        answer: 'steigenden',
+        explanation: 'Активна тривала дія → Partizip I (steigend) + закінчення -en для множини після die → steigenden.'
+      },
+      {
+        type: 'choice',
+        prompt: 'Як розгорнути поширене означення «die vom Kunden unterschriebenen Verträge» у підрядне речення?',
+        options: [
+          'die Verträge, die vom Kunden unterschrieben wurden',
+          'die Verträge, die den Kunden unterschrieben haben',
+          'die Verträge, die vom Kunden unterschreiben werden'
+        ],
+        answer: 'die Verträge, die vom Kunden unterschrieben wurden',
+        explanation: 'Partizip II (unterschrieben) + виконавець із von (vom Kunden) відповідає пасивному підрядному реченню в минулому часі.'
+      },
+      {
+        type: 'builder',
+        prompt: 'Склади речення з субстантивованим Partizip II: «Усе сказане раніше залишається чинним» (alles, zuvor, sagen → das Gesagte / alles Gesagte).',
+        tokens: ['Alles', 'zuvor', 'Gesagte', 'bleibt', 'weiterhin', 'gültig.'],
+        answer: 'Alles zuvor Gesagte bleibt weiterhin gültig.',
+        explanation: 'Після alles субстантивований Partizip II отримує закінчення -e: Alles zuvor Gesagte.'
+      }
+    ]
+  },
+
+  {
+    id: 'b2_11_partizipialsaetze',
+    level: 'B2',
+    order: 11,
+    isFree: false,
+    title: 'Дієприкметникові звороти (Partizipialsätze)',
+    germanTitle: 'Partizipialsätze (Partizip I & Partizip II als verkürzte Nebensätze)',
+    goal: 'Замінювати підрядні речення часу, причини, умови та способу дії на стислі дієприкметникові звороти без сполучника та стежити за тотожністю підмета.',
+    ruleSummary:
+      'Дієприкметникові звороти (Partizipialsätze) — це скорочені обставинні підрядні речення, у яких немає сполучника і немає відмінюваного дієслова, а сам дієприкметник (Partizip I або Partizip II) стоїть у самому кінці звороту без закінчень прикметника! Головна умова граматичної коректності: підмет дієприкметникового звороту ОБОВ’ЯЗКОВО має збігатися з підметом головного речення. 1) Partizip I (lachend, überlegend) виражає одночасну активну дію (спосіб дії, час або причину: «Laut lachend betrat sie den Raum» = «Während sie laut lachte...»). 2) Partizip II (angekommen, erschöpft, überzeugt) виражає дію, що передувала головній (після завершення дії або причину в пасиві/стані: «In Berlin angekommen, rief er sofort seine Eltern an» = «Nachdem er in Berlin angekommen war...»).',
+    tables: [
+      {
+        title: '1. Partizip I vs Partizip II у дієприкметникових зворотах',
+        subtitle: 'Дієприкметник у кінці звороту НЕ має відмінкових закінчень (незмінна форма!)',
+        headers: ['Тип звороту', 'Смисловий зв’язок', 'Дієприкметниковий зворот', 'Повне підрядне речення'],
+        rows: [
+          ['Partizip I (одночасність / спосіб дії)', 'Як? Під час чого? (indem / während)', 'Auf eine Antwort wartend, blätterte er in einer Zeitschrift.', 'Während er auf eine Antwort wartete, blätterte er in einer Zeitschrift.'],
+          ['Partizip I (причина в активі)', 'Чому? (weil / da)', 'Die Gefahr erkennend, bremste der Fahrer rechtzeitig.', 'Da der Fahrer die Gefahr erkannte, bremste er rechtzeitig.'],
+          ['Partizip II (передування в часі)', 'Коли / Після того як? (nachdem)', 'Am Bahnhof angekommen, kaufte sie zuerst eine Fahrkarte.', 'Nachdem sie am Bahnhof angekommen war, kaufte sie zuerst eine Fahrkarte.'],
+          ['Partizip II (причина / стан у пасиві)', 'Чому? (weil / da + Passiv / Zustand)', 'Von der langen Reise erschöpft, ging er sofort schlafen.', 'Weil er von der langen Reise erschöpft war, ging er sofort schlafen.'],
+          ['Partizip II (умова в пасиві)', 'За якої умови? (wenn + Passiv)', 'Richtig angewendet, spart diese Methode viel Zeit.', 'Wenn diese Methode richtig angewendet wird, spart sie viel Zeit.']
+        ],
+        example: 'In Wien angekommen, besichtigte er gut gelaunt die Altstadt.'
+      },
+      {
+        title: '2. Правило тотожності підмета та заперечення у Partizipialsatz',
+        subtitle: 'Критична перевірка, щоб уникнути синтаксичної помилки',
+        headers: ['Правило', 'Неправильно (помилка підмета)', 'Правильно'],
+        rows: [
+          ['Підмет звороту = підмет головного речення', 'In Berlin angekommen, regnete es stark. (Дощ не прибував у Берлін!)', 'In Berlin angekommen, stellte er fest, dass es stark regnete.'],
+          ['Заперечення через nicht / kein', '—', 'Die Regeln nicht kennend, machte er einen Fehler.'],
+          ['Кома', 'Дієприкметниковий зворот зазвичай відокремлюється комою (особливо поширений)', 'Von allen unterstützt, setzte sie das Projekt um.']
+        ],
+        example: 'Die Konsequenzen nicht bedenkend, unterschrieb er das Dokument.'
+      }
+    ],
+    ukrainianTrap:
+      'Ніколи не додавай відмінкові закінчення (-e, -en) до дієприкметника в дієприкметниковому звороті! Перед іменником ми пишемо «das laut lachende Kind», але в дієприкметниковому звороті в кінці стоїть незмінна форма: «Laut lachend, betrat das Kind den Raum». І завжди перевіряй, чи саме підмет головного речення виконує дію звороту.',
+    examTip:
+      'У письмовій частині іспиту B2 (Schreiben) один-два влучні дієприкметникові звороти на кшталт «Zusammenfassend lässt sich sagen...» або «Davon ausgehend, dass...» одразу демонструють володіння академічним стилем.',
+    exercises: [
+      {
+        type: 'choice',
+        prompt: 'Обери правильний дієприкметниковий зворот від речення: «Nachdem er das Studium abgeschlossen hatte, zog er nach Hamburg.»',
+        options: [
+          'Das Studium abgeschlossen, zog er nach Hamburg.',
+          'Das Studium abgeschlossene, zog er nach Hamburg.',
+          'Das Studium abschließend, zog er nach Hamburg.'
+        ],
+        answer: 'Das Studium abgeschlossen, zog er nach Hamburg.',
+        explanation: 'Дія завершилася перед головною дією → незмінний Partizip II (abgeschlossen) без закінчень.'
+      },
+      {
+        type: 'fill',
+        prompt: 'Впиши незмінний Partizip I: «Nach einer Lösung ___, las sie den Artikel noch einmal.» (suchen)',
+        placeholder: 'suchend...',
+        answer: 'suchend',
+        explanation: 'Одночасна активна дія передається через Partizip I без закінчень: suchend.'
+      },
+      {
+        type: 'builder',
+        prompt: 'Склади дієприкметниковий зворот: «Переконаний у своєму успіху, він почав презентацію» (überzeugt von + Dat., der Erfolg).',
+        tokens: ['Von', 'seinem', 'Erfolg', 'überzeugt,', 'begann', 'er', 'die', 'Präsentation.'],
+        answer: 'Von seinem Erfolg überzeugt, begann er die Präsentation.',
+        explanation: 'Partizip II (überzeugt) у кінці звороту виражає стан/причину, підмет er збігається.'
+      },
+      {
+        type: 'choice',
+        prompt: 'Яке з наведених речень побудоване БЕЗ помилки тотожності підмета?',
+        options: [
+          'Am Flughafen angekommen, holte Anna ihren Koffer ab.',
+          'Am Flughafen angekommen, war das Wetter leider sehr schlecht.',
+          'Am Flughafen angekommen, wartete schon ein Taxi auf Anna.'
+        ],
+        answer: 'Am Flughafen angekommen, holte Anna ihren Koffer ab.',
+        explanation: 'Прибула в аеропорт саме Анна (Anna), тому вона має бути підметом головного речення.'
+      },
+      {
+        type: 'fill',
+        prompt: 'Впиши форму дієприкметника: «Richtig ___, kann dieses Medikament schnell helfen.» (dosieren — дозувати, пасивна умова)',
+        placeholder: 'dosiert...',
+        answer: 'dosiert',
+        explanation: 'Пасивна умова («якщо його правильно дозувати») передається через незмінний Partizip II: Richtig dosiert.'
+      },
+      {
+        type: 'choice',
+        prompt: 'Як перетворити підрядне речення «Indem sie freundlich lächelte, begrüßte sie die Gäste» на дієприкметниковий зворот?',
+        options: [
+          'Freundlich lächelnd, begrüßte sie die Gäste.',
+          'Freundlich gelächelt, begrüßte sie die Gäste.',
+          'Freundlich lächelnde, begrüßte sie die Gäste.'
+        ],
+        answer: 'Freundlich lächelnd, begrüßte sie die Gäste.',
+        explanation: 'Спосіб дії (одночасна активна дія) передається через Partizip I без закінчень: Freundlich lächelnd.'
+      },
+      {
+        type: 'builder',
+        prompt: 'Склади речення: «Виходячи з того, що всі згодні, ми завершуємо засідання» (davon ausgehen, dass).',
+        tokens: ['Davon', 'ausgehend,', 'dass', 'alle', 'einverstanden', 'sind,', 'beenden', 'wir', 'die', 'Sitzung.'],
+        answer: 'Davon ausgehend, dass alle einverstanden sind, beenden wir die Sitzung.',
+        explanation: 'Стійкий зворот рівня B2: Davon ausgehend, dass ... (Partizip I ausgehend).'
+      }
+    ]
+  },
+
+  {
+    id: 'b2_12_konnektoren_gruppe1_kausal_konsekutiv_konzessiv_konditional',
+    level: 'B2',
+    order: 12,
+    isFree: false,
+    title: 'Складнопідрядні речення та сполучники (Причина, Наслідок, Допуст, Умова)',
+    germanTitle: 'Satzverbindungen I: Kausal, Konsekutiv, Konzessiv & Konditional',
+    goal: 'Вільно використовувати повний набір синонімічних сполучників, прислівників і прийменників для вираження причини, наслідку, допусту та умови.',
+    ruleSummary:
+      'На рівні B2 недостатньо знати лише weil, deshalb, obwohl і wenn — потрібно вміти виражати кожен смисловий зв’язок трьома способами: через підрядний сполучник (Nebensatz — дієслово в кінці), сурядний сполучник / прислівник (Hauptsatz — дієслово на 2-му місці) та прийменник (Nominalstil). Зверни увагу на нові одиниці B2: 1) причина: nämlich (стоїть у середині головного речення після дієслова!), dank (+ Gen./Dat. — позитивна причина), aus (+ Dat. — внутрішній мотив без артикля: aus Angst), vor (+ Dat. — мимовільна реакція: vor Freude); 2) наслідок: folglich, demnach, infolgedessen; 3) допуст: obgleich, obschon, wenngleich, dennoch, dessen ungeachtet, ungeachtet (+ Gen.); 4) умова: sofern, vorausgesetzt (dass) («за умови, що») та es sei denn (dass) («хіба що / якщо тільки не» — після es sei denn дієслово стоїть на 2-му місці, а після es sei denn, dass — у кінці!).',
+    tables: [
+      {
+        title: '1. Причина (Kausal) та Наслідок (Konsekutiv)',
+        subtitle: 'Зверни увагу на позицію nämlich (після дієслова) та різницю між aus, vor, dank і wegen',
+        headers: ['Категорія', 'Підрядні сполучники (дієслово в кінці)', 'Сурядні / прислівники (дієслово на 2-му місці)', 'Прийменники (Nominalstil)'],
+        rows: [
+          ['Причина (Kausal)', 'weil, da, zumal («тим більше, що»)', 'denn (поз. 0); nämlich (після дієслова: Er kommt nicht, er ist nämlich krank.)', 'wegen (+ Gen.), aufgrund (+ Gen.), dank (+ Gen./Dat. — позитив), aus (+ Dat. — мотив: aus Neid), vor (+ Dat. — емоція: vor Wut)'],
+          ['Наслідок (Konsekutiv)', 'sodass, so ..., dass / solch ein ..., dass', 'deshalb, darum, deswegen, daher, folglich («отже»), demnach («відповідно»), infolgedessen («внаслідок цього»)', 'infolge (+ Gen. — внаслідок чогось)']
+        ],
+        example: 'Dank seiner guten Vorbereitung bestand er die Prüfung; folglich erhielt er das Stipendium.'
+      },
+      {
+        title: '2. Допуст (Konzessiv): всупереч очікуванням',
+        subtitle: 'Синоніми до obwohl та trotzdem у публіцистичному та офіційному стилях',
+        headers: ['Тип засобу', 'Одиниці рівня B2', 'Приклад'],
+        rows: [
+          ['Підрядні сполучники (дієслово в кінці)', 'obwohl, obgleich, obschon, wenngleich, auch wenn, selbst wenn', 'Obgleich / Wenngleich das Angebot teuer war, nahmen wir es an.'],
+          ['Прислівники (дієслово на 2-му місці)', 'trotzdem, dennoch («проте»), dessen ungeachtet («незважаючи на це»)', 'Das Wetter war schlecht; dennoch / dessen ungeachtet fand das Fest statt.'],
+          ['Прийменники (+ Genitiv)', 'trotz, ungeachtet (може стояти до або після іменника)', 'Ungeachtet der großen Risiken investierte die Firma in das Projekt.']
+        ],
+        example: 'Wenngleich die Zeit knapp war, konnte das Team alle Aufgaben erledigen.'
+      },
+      {
+        title: '3. Умова (Konditional): sofern, vorausgesetzt (dass), es sei denn (dass)',
+        subtitle: 'Увага на порядок слів після es sei denn (без dass — прямий порядок слів!)',
+        headers: ['Сполучник / Прийменник', 'Значення та порядок слів', 'Приклад'],
+        rows: [
+          ['sofern / vorausgesetzt (dass)', 'за умови, якщо (дієслово у кінці)', 'Wir fahren ans Meer, sofern / vorausgesetzt, dass das Wetter mitspielt.'],
+          ['angenommen (dass)', 'припустімо, що (дієслово у кінці)', 'Angenommen, dass er zustimmt, beginnen wir morgen.'],
+          ['es sei denn (без dass vs з dass)', 'хіба що / якщо тільки не (без dass → дієслово на 2-му місці!)', 'Ich komme morgen, es sei denn, ich werde krank. (= es sei denn, dass ich krank werde.)'],
+          ['bei (+ Dat.) / im Falle (+ Gen.)', 'при / у разі (прийменникова група)', 'Bei Regen / Im Falle eines Streiks fällt die Veranstaltung aus.']
+        ],
+        example: 'Das Treffen findet draußen statt, es sei denn, es regnet.'
+      }
+    ],
+    ukrainianTrap:
+      'Три класичні пастки рівня B2: 1) сполучник «nämlich» («адже / річ у тім, що») НІКОЛИ не ставиться на 1-ше місце перед дієсловом — він стоїть у середині другого речення: «Ich bleibe zu Hause, ich habe nämlich Fieber»; 2) після «es sei denn» (без dass) зберігається прямий порядок слів: «..., es sei denn, ich habe keine Zeit»; 3) розрізняй «aus» (свідомий мотив: aus Höflichkeit — із ввічливості) та «vor» (неконтрольована реакція: vor Angst — від страху, vor Lachen — від сміху).',
+    examTip:
+      'У завданнях B2 Sprachbausteine часто ставлять вибір між «nämlich», «denn» та «weil» за позицією в реченні: перед підметом → denn; у середині після дієслова → nämlich; дієслово в кінці → weil / da / zumal.',
+    exercises: [
+      {
+        type: 'choice',
+        prompt: 'Обери правильне слово за позицією в реченні: «Він не прийде на вечірку, адже йому треба готуватися до іспиту».',
+        options: [
+          'Er kommt nicht zur Party, er muss nämlich für die Prüfung lernen.',
+          'Er kommt nicht zur Party, nämlich er muss für die Prüfung lernen.',
+          'Er kommt nicht zur Party, weil er muss für die Prüfung lernen.'
+        ],
+        answer: 'Er kommt nicht zur Party, er muss nämlich für die Prüfung lernen.',
+        explanation: 'Сполучник nämlich стоїть у середині головного речення після відмінюваного дієслова (muss).'
+      },
+      {
+        type: 'fill',
+        prompt: 'Впиши прийменник мимовільної емоційної реакції: «Sie konnte ___ Aufregung kaum ein Wort sagen.» (die Aufregung)',
+        placeholder: 'vor / aus / dank...',
+        answer: 'vor',
+        explanation: 'Неконтрольована реакція чи сильна емоція (від хвилювання, від страху) передається через vor + Dativ: vor Aufregung.'
+      },
+      {
+        type: 'builder',
+        prompt: 'Склади речення з «es sei denn» (без dass, прямий порядок слів): «Ми поїдемо на велосипедах, якщо тільки не піде дощ».',
+        tokens: ['Wir', 'fahren', 'mit', 'dem', 'Rad,', 'es', 'sei', 'denn,', 'es', 'regnet.'],
+        answer: 'Wir fahren mit dem Rad, es sei denn, es regnet.',
+        explanation: 'Після es sei denn (без dass) підрядне речення має прямий порядок слів: es regnet.'
+      },
+      {
+        type: 'choice',
+        prompt: 'Як правильно висловити позитивну причину: «Завдяки вашій швидкій допомозі ми встигли вчасно» (die schnelle Hilfe)?',
+        options: [
+          'Dank Ihrer schnellen Hilfe sind wir rechtzeitig angekommen.',
+          'Wegen Ihrer schnellen Hilfe sind wir rechtzeitig angekommen.',
+          'Vor Ihrer schnellen Hilfe sind wir rechtzeitig angekommen.'
+        ],
+        answer: 'Dank Ihrer schnellen Hilfe sind wir rechtzeitig angekommen.',
+        explanation: 'Позитивна причина («завдяки») виражається прийменником dank + Genitiv або Dativ.'
+      },
+      {
+        type: 'fill',
+        prompt: 'Впиши підрядний сполучник допусту (синонім до obwohl): «___ die Prognose schlecht war, schien den ganzen Tag die Sonne.»',
+        placeholder: 'Obgleich / Wenngleich...',
+        answer: 'Obgleich',
+        explanation: 'Obgleich (або obschon, wenngleich) — стилістичний синонім до obwohl для писемної мови.'
+      },
+      {
+        type: 'choice',
+        prompt: 'Обери правильний варіант умови: «Я підпишу договір за умови, що всі пункти будуть чітко сформульовані» (sofern).',
+        options: [
+          'Ich unterschreibe den Vertrag, sofern alle Punkte klar formuliert sind.',
+          'Ich unterschreibe den Vertrag, sofern sind alle Punkte klar formuliert.',
+          'Ich unterschreibe den Vertrag, infolgedessen alle Punkte klar formuliert sind.'
+        ],
+        answer: 'Ich unterschreibe den Vertrag, sofern alle Punkte klar formuliert sind.',
+        explanation: 'Sofern («за умови, якщо») — підрядний сполучник, який ставить дієслово (sind) у кінець.'
+      },
+      {
+        type: 'builder',
+        prompt: 'Склади речення з «dessen ungeachtet» («незважаючи на це»): «Було багато заперечень; незважаючи на це, план реалізували».',
+        tokens: ['Es', 'gab', 'viele', 'Einwände;', 'dessen', 'ungeachtet', 'wurde', 'der', 'Plan', 'umgesetzt.'],
+        answer: 'Es gab viele Einwände; dessen ungeachtet wurde der Plan umgesetzt.',
+        explanation: 'Dessen ungeachtet займає 1-шу позицію в реченні, тому дієслово wurde стоїть на 2-му місці.'
+      }
+    ]
+  },
+
+  {
+    id: 'b2_13_konnektoren_gruppe2_nominalisierung_verbalisierung',
+    level: 'B2',
+    order: 13,
+    isFree: false,
+    title: 'Сполучники (Мета, Протиставлення, Спосіб, Час) та Номіналізація / Вербалізація',
+    germanTitle: 'Satzverbindungen II & Systematische Nominalisierung / Verbalisierung',
+    goal: 'Володіти сполучниками мети, протиставлення, способу дії та часу (indem, dadurch dass, wohingegen, kaum dass) і системно перетворювати підрядні речення на іменникові групи та навпаки.',
+    ruleSummary:
+      'Друга група логічних зв’язків рівня B2 включає: 1) мету (Final): damit, um ... zu, прийменники zu (+ Dat.), zwecks (+ Gen. — офіційно «з метою»), für (+ Akk.); 2) протиставлення (Adversativ): aber, sondern, doch, jedoch, allerdings, hingegen, demgegenüber, підрядні während та wohingegen («тоді як / на противагу тому, що»), прийменник im Gegensatz zu (+ Dat.); 3) спосіб дії та засіб (Modal/Instrumental): indem («тим, що / шляхом того, що»), dadurch, dass («завдяки тому, що»), ohne dass / ohne ... zu, anstatt dass / anstatt ... zu, прийменники durch (+ Akk.), mittels (+ Gen.), mithilfe (+ Gen.); 4) час (Temporal): während, solange, sobald, sowie («як тільки»), kaum dass («ледве / щойно»), nachdem, bevor, ehe, seit/seitdem, bis. Головне практичне вміння рівня B2 — номіналізація (перетворення дієслівного підрядного речення на прийменникову групу з іменником, часто на -ung або субстантивований інфінітив) та вербалізація (зворотний перехід у підрядне речення).',
+    tables: [
+      {
+        title: '1. Мета (Final), Протиставлення (Adversativ) та Спосіб/Засіб (Modal/Instrumental)',
+        subtitle: 'Усі рівні вираження: підрядне речення, прислівник і прийменникова група',
+        headers: ['Категорія', 'Підрядні сполучники / Інфінітив', 'Прислівники / Сурядні', 'Прийменники (Nominalstil)'],
+        rows: [
+          ['Мета (Final)', 'damit (різні підмети), um ... zu (однаковий підмет)', 'dafür, dazu (для цього)', 'zu (+ Dat.: zur Verbesserung), zwecks (+ Gen.: zwecks Klärung), für (+ Akk.)'],
+          ['Протиставлення (Adversativ)', 'während («тоді як»), wohingegen («на противагу тому, що»)', 'aber, sondern, doch, jedoch, allerdings, hingegen, demgegenüber', 'im Gegensatz zu (+ Dat.: im Gegensatz zu meinem Bruder)'],
+          ['Спосіб дії / Засіб (Modal / Instrumental)', 'indem, dadurch, dass (засіб); ohne dass / ohne ... zu; anstatt dass / anstatt ... zu', 'dadurch (завдяки цьому / таким чином)', 'durch (+ Akk.: durch regelmäßiges Üben), mittels (+ Gen.), mithilfe (+ Gen.)']
+        ],
+        example: 'Man lernt eine Sprache am besten, indem man sie täglich anwendet (= durch tägliche Anwendung).'
+      },
+      {
+        title: '2. Розширені часові зв’язки B2: sowie, kaum dass, ehe, bis',
+        subtitle: 'Тонкі відтінки послідовності та миттєвої зміни дій',
+        headers: ['Сполучник', 'Значення та особливість', 'Приклад'],
+        rows: [
+          ['sowie / sobald', 'як тільки (дієслово у кінці)', 'Sowie die Ergebnisse vorliegen, informieren wir Sie.'],
+          ['kaum dass', 'ледве / щойно (миттєва наступна дія)', 'Kaum dass er das Haus verlassen hatte, fing es an zu regnen.'],
+          ['ehe / bevor', 'перш ніж / до того як', 'Ehe man einen Vertrag unterschreibt, sollte man ihn genau lesen.'],
+          ['bei (+ Dat.) / nach (+ Dat.) / vor (+ Dat.) / während (+ Gen.)', 'часові прийменники для номіналізації', 'Bei der Ankunft (Als er ankam) / Nach dem Abschluss (Nachdem er abgeschlossen hatte)']
+        ],
+        example: 'Kaum dass die Sitzung begonnen hatte, kam es zu einer heftigen Diskussion.'
+      },
+      {
+        title: '3. Системна таблиця Номіналізації та Вербалізації (B2)',
+        subtitle: 'Як перетворити підрядне речення (Verbalstil) у прийменникову конструкцію (Nominalstil) і навпаки',
+        headers: ['Зв’язок', 'Verbalstil (підрядне речення)', 'Nominalstil (прийменник + іменник)'],
+        rows: [
+          ['Причина', 'Weil die Preise gestiegen sind, kaufen viele weniger.', 'Aufgrund / Wegen des Preisanstiegs kaufen viele weniger.'],
+          ['Допуст', 'Obwohl es stark regnete, gingen wir wandern.', 'Trotz des starken Regens gingen wir wandern.'],
+          ['Час (одночасність)', 'Während die Operation durchgeführt wurde, wartete die Familie.', 'Während der Durchführung der Operation wartete die Familie.'],
+          ['Час (після)', 'Nachdem das Projekt beendet worden war, feierte das Team.', 'Nach der Beendigung des Projekts feierte das Team.'],
+          ['Умова', 'Wenn die Zahlung nicht rechtzeitig eingeht, wird der Vertrag gekündigt.', 'Bei nicht rechtzeitigem Zahlungseingang wird der Vertrag gekündigt.'],
+          ['Мета', 'Um die Qualität zu sichern, führt man Kontrollen durch.', 'Zur Sicherung der Qualität führt man Kontrollen durch.'],
+          ['Засіб', 'Indem man neue Technologien einsetzt, spart man Energie.', 'Durch den Einsatz neuer Technologien spart man Energie.']
+        ],
+        example: 'Um die Kosten zu senken (= Zur Senkung der Kosten), optimieren wir die Prozesse.'
+      }
+    ],
+    ukrainianTrap:
+      'Під час номіналізації звертай увагу на дві речі: 1) прислівник при дієслові стає прикметником перед іменником («stark regnen» → «der starke Regen»; «schnell handeln» → «durch schnelles Handeln»); 2) додаток у Akkusativ при перехідному дієслові перетворюється на Genitiv після іменника («die Qualität sichern» → «zur Sicherung der Qualität»)!',
+    examTip:
+      'У частині B2 Lesen (наукові й ділові тексти) переважає Nominalstil, а в завданнях на перефразування потрібно перевести його назад у Verbalstil (розгорнути прийменник + іменник у підрядне речення з weil, obwohl, nachdem, indem або um ... zu).',
+    exercises: [
+      {
+        type: 'choice',
+        prompt: 'Обери правильний сполучник засобу дії: «Можна заощадити багато грошей, тим що порівнюєш ціни перед покупкою».',
+        options: [
+          'Man kann viel Geld sparen, indem man vor dem Kauf die Preise vergleicht.',
+          'Man kann viel Geld sparen, wohingegen man vor dem Kauf die Preise vergleicht.',
+          'Man kann viel Geld sparen, kaum dass man vor dem Kauf die Preise vergleicht.'
+        ],
+        answer: 'Man kann viel Geld sparen, indem man vor dem Kauf die Preise vergleicht.',
+        explanation: 'Спосіб або засіб досягнення результату («шляхом того, що / тим, що») передається сполучником indem.'
+      },
+      {
+        type: 'fill',
+        prompt: 'Номіналізуй речення «Obwohl der Verkehr dicht war...»: «Trotz ___ dicht___ Verkehrs kamen wir pünktlich an.» (der Verkehr, Genitiv)',
+        placeholder: 'des dichten...',
+        answer: 'des dichten',
+        explanation: 'Trotz + Genitiv чоловічого роду (der Verkehr) + прикметник з закінченням -en → Trotz des dichten Verkehrs.'
+      },
+      {
+        type: 'builder',
+        prompt: 'Склади речення з протиставленням (wohingegen): «У місті багато культурних заходів, тоді як у селі тихіше».',
+        tokens: ['In', 'der', 'Stadt', 'gibt', 'es', 'viele', 'Events,', 'wohingegen', 'es', 'auf', 'dem', 'Land', 'ruhiger', 'ist.'],
+        answer: 'In der Stadt gibt es viele Events, wohingegen es auf dem Land ruhiger ist.',
+        explanation: 'Wohingegen вводить протиставлення двох фактів і ставить дієслово ist у кінець підрядного речення.'
+      },
+      {
+        type: 'choice',
+        prompt: 'Як правильно номіналізувати мету «Um die Daten zu schützen...» (schützen → der Schutz, die Daten — мн.)?',
+        options: [
+          'Zum Schutz der Daten wurden neue Passwörter eingeführt.',
+          'Zum Schutz den Daten wurden neue Passwörter eingeführt.',
+          'Bei dem Schutz die Daten wurden neue Passwörter eingeführt.'
+        ],
+        answer: 'Zum Schutz der Daten wurden neue Passwörter eingeführt.',
+        explanation: 'Мета в Nominalstil передається через zu + Dativ (zu + dem Schutz → Zum Schutz), а об’єкт стає у Genitiv (der Daten).'
+      },
+      {
+        type: 'fill',
+        prompt: 'Впиши прийменник засобу (+ Genitiv): «___ einer speziellen Software lässt sich der Fehler schnell finden.»',
+        placeholder: 'Mittels / Mithilfe...',
+        answer: 'Mittels',
+        explanation: 'Mittels або Mithilfe + Genitiv («за допомогою чогось») виражає засіб дії.'
+      },
+      {
+        type: 'choice',
+        prompt: 'Обери правильний варіант зі сполучником «kaum dass» («ледве / щойно»):',
+        options: [
+          'Kaum dass wir das Haus verlassen hatten, begann es zu schneien.',
+          'Kaum dass wir hatten das Haus verlassen, begann es zu schneien.',
+          'Kaum dass wir das Haus verlassen hatten, es begann zu schneien.'
+        ],
+        answer: 'Kaum dass wir das Haus verlassen hatten, begann es zu schneien.',
+        explanation: 'Після kaum dass дієслово hatten стоїть у кінці підрядного речення, а головне починається з дієслова begann.'
+      },
+      {
+        type: 'builder',
+        prompt: 'Склади речення в Nominalstil (причина): «Через тривалу хворобу він пропустив багато занять» (aufgrund, die lange Krankheit).',
+        tokens: ['Aufgrund', 'der', 'langen', 'Krankheit', 'hat', 'er', 'viel', 'Unterricht', 'verpasst.'],
+        answer: 'Aufgrund der langen Krankheit hat er viel Unterricht verpasst.',
+        explanation: 'Aufgrund + Genitiv жіночого роду (die lange Krankheit → der langen Krankheit).'
+      }
+    ]
+  },
+
+  {
+    id: 'b2_14_relativsaetze_doppelkonnektoren_topologie',
+    level: 'B2',
+    order: 14,
+    isFree: false,
+    title: 'Високий синтаксис: складні відносні речення, парні сполучники та топологія (Nachfeld)',
+    germanTitle: 'Komplexe Relativsätze (was, wer...der, Genitiv + Präp.), Doppelkonnektoren & Topologie',
+    goal: 'Будувати відносні речення з Genitiv після прийменника, виражати оцінку всього речення через was/worauf/womit, вживати парні сполучники високого регістру та керувати Mittelfeld і Nachfeld.',
+    ruleSummary:
+      'На рівні B2 синтаксис стає гнучким і стилістично багатим: 1) у відносних реченнях прийменник може стояти перед Genitiv (der Kollege, auf dessen Hilfe ich mich verlasse — прийменник auf керує Akkusativ слова Hilfe, а dessen стоїть незмінно перед іменником без артикля!); 2) коли відносне речення стосується НЕ одного слова, а ВСЬОГО попереднього речення, вживаємо «was» (у Nom./Akk.) або «wo(r)- + прийменник» (worauf, womit, wofür, worüber: «Er hat die Prüfung bestanden, was mich sehr freut / worüber ich mich sehr freue»); 3) узагальнюючі підрядні речення будуються за моделлю «Wer ..., der ...» («Хто ..., той ...»); 4) до двоскладних сполучників додаються стилістичні пари «teils ... teils» (частково ..., частково ...), «mal ... mal» (то ..., то ...), «sei es ... sei es» (чи то ..., чи то ...); 5) у топології речення довгі порівняння (als/wie), інфінітивні звороти та важкі прийменникові групи природно виносяться за праву дієслівну рамку в Nachfeld, а у підрядних реченнях з Ersatzinfinitiv дієслово haben/werden ставиться ПЕРЕД подвійним інфінітивом.',
+    tables: [
+      {
+        title: '1. Складні відносні речення B2: Genitiv + прийменник, was / wo(r)- до всього речення та wer ... der',
+        subtitle: 'Точні моделі для підрядних означальних і узагальнюючих речень',
+        headers: ['Модель', 'Граматичне правило', 'Приклад'],
+        rows: [
+          ['Прийменник + dessen / deren + Іменник', 'Прийменник задає відмінок іменнику, а dessen/deren стоїть без артикля між ними', 'Das ist die Kollegin, auf deren Unterstützung (Akk.) ich mich immer verlassen kann.'],
+          ['..., was / worauf / womit / worüber ...', 'Відноситься до ВСЬОГО головного речення (оцінка чи коментар)', 'Sie hat das Angebot abgelehnt, was niemand verstanden hat / womit niemand gerechnet hatte.'],
+          ['Wer ..., der ... / Wem ..., dem ...', 'Узагальнюючий суб’єкт або об’єкт («Хто ..., той ...»)', 'Wer nicht wagt, der nicht gewinnt. / Wem das nicht gefällt, der kann gehen.']
+        ],
+        example: 'Er hat pünktlich abgesagt, wofür wir ihm sehr dankbar sind.'
+      },
+      {
+        title: '2. Двоскладні сполучники високого регістру (B2)',
+        subtitle: 'Додаємо teils ... teils, mal ... mal, sei es ... sei es до базового набору B1',
+        headers: ['Парний сполучник', 'Значення', 'Приклад'],
+        rows: [
+          ['teils ..., teils ...', 'частково ..., частково ...', 'Die Teilnehmer kamen teils aus Deutschland, teils aus Österreich.'],
+          ['mal ..., mal ...', 'то ..., то ... (чергування)', 'Das Wetter war mal sonnig, mal regnerisch.'],
+          ['sei es ..., sei es ...', 'чи то ..., чи то ... (байдуже який варіант)', 'Jeder kann mitmachen, sei es als Student, sei es als Berufstätiger.'],
+          ['sowohl ... als auch / weder ... noch / einerseits ... andererseits', 'як ... так і / ні ... ні / з одного боку ... з іншого', 'Einerseits bietet die Stadt viele Chancen, andererseits sind die Mieten hoch.']
+        ],
+        example: 'Alle Gäste waren begeistert, sei es wegen der Musik, sei es wegen des Essens.'
+      },
+      {
+        title: '3. Топологія речення (Vorfeld – Linke Klammer – Mittelfeld – Rechte Klammer – Nachfeld)',
+        subtitle: 'Що виноситься в Nachfeld (після дієслова в кінці) і як працює Ersatzinfinitiv у підрядному реченні',
+        headers: ['Поле речення', 'Правило розміщення', 'Приклад'],
+        rows: [
+          ['Mittelfeld (TeKaMoLo + тема-рема)', 'Займенники → відома інформація (тема) → нова важлива інформація (рема)', 'Ich habe ihm gestern wegen des Fehlers eine E-Mail geschickt.'],
+          ['Nachfeld (за правою дієслівною рамкою)', 'Довгі порівняння з als/wie, інфінітивні групи та поширені уточнення ставлять ПІСЛЯ дієслова в кінці', 'Er hat heute schneller gearbeitet als alle anderen Kollegen im Team.'],
+          ['Ersatzinfinitiv у підрядному реченні', 'Відмінюване haben/werden стоїть ПЕРЕД двома інфінітивами в кінці підрядного речення!', 'Ich bin froh, dass ich dir gestern habe helfen können.']
+        ],
+        example: 'Es ärgert mich, dass wir das Problem nicht früher haben lösen können.'
+      }
+    ],
+    ukrainianTrap:
+      'Коли відносне речення коментує всю попередню думку («Він запізнився, що мене розлютило»), не вживай «das» або «welches» — після цілого речення дозволене ТІЛЬКИ «was» (або «worüber / worauf / womit», якщо дієслово вимагає прийменника: «..., worüber ich mich geärgert habe»)! І пам’ятай про порядок слів у підрядному реченні з Ersatzinfinitiv: «..., weil er nicht HAT kommen können» (дієслово hat перед двома інфінітивами!).',
+    examTip:
+      'У письмовій роботі B2 винесення довгих порівнянь із «als / wie» у Nachfeld («Wir haben mehr erreicht, als wir erwartet hatten») та коментування думки через «..., was ...» / «..., womit ...» робить речення легкими для читання і природними для носіїв.',
+    exercises: [
+      {
+        type: 'choice',
+        prompt: 'Обери правильний відносний займенник, що стосується всього речення: «Вона успішно захистила дипломну роботу, чим ми дуже пишаємося» (stolz sein auf + Akk.).',
+        options: [
+          'Sie hat ihre Diplomarbeit erfolgreich verteidigt, worauf wir sehr stolz sind.',
+          'Sie hat ihre Diplomarbeit erfolgreich verteidigt, auf das wir sehr stolz sind.',
+          'Sie hat ihre Diplomarbeit erfolgreich verteidigt, auf was wir sehr stolz sind.'
+        ],
+        answer: 'Sie hat ihre Diplomarbeit erfolgreich verteidigt, worauf wir sehr stolz sind.',
+        explanation: 'Коли відносне речення коментує всю попередню думку і дієслово керує прийменником (stolz auf), вживаємо wo(r)- + прийменник: worauf.'
+      },
+      {
+        type: 'fill',
+        prompt: 'Впиши відносний займенник у Genitiv після прийменника: «Das ist der Freund, mit ___ Hilfe ich den Umzug geschafft habe.» (der Freund)',
+        placeholder: 'dessen...',
+        answer: 'dessen',
+        explanation: 'Власник чоловічого роду (der Freund) → dessen (стоїть між прийменником mit та іменником Hilfe без артикля).'
+      },
+      {
+        type: 'builder',
+        prompt: 'Склади підрядне речення з Ersatzinfinitiv: «Він вибачився за те, що не зміг вчасно зателефонувати» (weil, rechtzeitig, anrufen, können).',
+        tokens: ['Er', 'entschuldigte', 'sich,', 'weil', 'er', 'nicht', 'rechtzeitig', 'hat', 'anrufen', 'können.'],
+        answer: 'Er entschuldigte sich, weil er nicht rechtzeitig hat anrufen können.',
+        explanation: 'У підрядному реченні з Ersatzinfinitiv відмінюване hat стоїть перед подвійним інфінітивом (anrufen können).'
+      },
+      {
+        type: 'choice',
+        prompt: 'Обери правильний парний сполучник: «Доповіді були частково дуже цікавими, частково надто довгими».',
+        options: [
+          'Die Vorträge waren teils sehr interessant, teils zu lang.',
+          'Die Vorträge waren weder sehr interessant, teils zu lang.',
+          'Die Vorträge waren je sehr interessant, desto zu lang.'
+        ],
+        answer: 'Die Vorträge waren teils sehr interessant, teils zu lang.',
+        explanation: 'Парний сполучник «частково ..., частково ...» — teils ..., teils ...'
+      },
+      {
+        type: 'fill',
+        prompt: 'Впиши узагальнюючий відносний займенник: «___ nicht rechtzeitig bucht, der muss oft höhere Preise zahlen.»',
+        placeholder: 'Wer...',
+        answer: 'Wer',
+        explanation: 'Узагальнююча модель «Хто ..., той ...» будується за схемою: Wer ..., der ...'
+      },
+      {
+        type: 'choice',
+        prompt: 'Яке речення природно використовує Nachfeld (винесення довгого порівняння за праву дієслівну рамку)?',
+        options: [
+          'Dieses Jahr haben sich viel mehr Teilnehmer angemeldet als im letzten Jahr.',
+          'Dieses Jahr haben sich viel mehr Teilnehmer als im letzten Jahr angemeldet.',
+          'Dieses Jahr haben sich angemeldet viel mehr Teilnehmer als im letzten Jahr.'
+        ],
+        answer: 'Dieses Jahr haben sich viel mehr Teilnehmer angemeldet als im letzten Jahr.',
+        explanation: 'Довге порівняння з als (als im letzten Jahr) у німецькій виноситься в Nachfeld після Partizip II (angemeldet).'
+      },
+      {
+        type: 'builder',
+        prompt: 'Склади речення з «sei es ..., sei es ...»: «Ми підтримаємо тебе в будь-якому разі, чи то порадою, чи то ділом» (mit Rat, mit Tat).',
+        tokens: ['Wir', 'unterstützen', 'dich,', 'sei', 'es', 'mit', 'Rat,', 'sei', 'es', 'mit', 'Tat.'],
+        answer: 'Wir unterstützen dich, sei es mit Rat, sei es mit Tat.',
+        explanation: 'Парний сполучник високого стилю «чи то ..., чи то ...» — sei es ..., sei es ...'
+      }
+    ]
   }
   ];
