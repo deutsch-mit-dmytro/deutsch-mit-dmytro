@@ -3,7 +3,7 @@ import { createClient } from '@supabase/supabase-js';
 import {
   Volume2, Flame, Trophy, CheckCircle2, XCircle,
   Share2, Sparkles, BookOpen, BrainCircuit, ArrowRight,
-  RotateCcw, Crown, Check, Copy, X, Loader2, LogOut, User, ShieldCheck, FileText, ExternalLink, Search, Keyboard, Compass, Camera, Pencil, Coins, Lightbulb, ShoppingBag, Heart, HelpCircle, MessageCircle, Send, Plus, Trash2, ClipboardList, Snowflake, Puzzle, Lock, ArrowLeft, Zap
+  RotateCcw, Crown, Check, Copy, X, Loader2, LogOut, User, ShieldCheck, FileText, ExternalLink, Search, Keyboard, Compass, Camera, Pencil, Coins, Lightbulb, ShoppingBag, Heart, HelpCircle, MessageCircle, Send, Plus, Trash2, ClipboardList, Snowflake, Puzzle, Lock, ArrowLeft, Zap, Home, Award, Library, ChevronRight
 } from 'lucide-react';
 import { GRAMMAR_LESSONS as GRAMMAR_LESSONS_A1 } from './grammarData';
 import { GRAMMAR_LESSONS_A2 } from './grammarDataA2';
@@ -23,9 +23,9 @@ const MONO_JAR_URL = 'https://send.monobank.ua/jar/6yGqswy7kR';
 const LEVEL_TEST_URL = 'https://sites.google.com/view/deutschmitdmytro/full-page-embed';
 const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
 
-const FREE_WORDS_LIMIT = 5; // v2
+const FREE_WORDS_LIMIT = 5;
 const FREE_DAILY_AI_LIMIT = 10;
-const HUNGER_DROP_INTERVAL_MS = 10 * 60 * 1000; // -1% кожні 10 хвилин (-6%/год)
+const HUNGER_DROP_INTERVAL_MS = 10 * 60 * 1000;
 
 const normalizeSpeechText = (rawText) => {
   let text = (rawText || '').trim();
@@ -53,7 +53,7 @@ const FALLBACK_DATA = [
   { id: 1, level: 'A1', category: 'colloquial', article: 'der', word: 'Kumpel', plural: 'die Kumpels', translation: 'приятель, друзяка', example: 'Mein Kumpel kommt heute Abend vorbei.', exampleUa: 'Мій приятель завітає сьогодні ввечері.' },
   { id: 2, level: 'A1', category: 'exam', article: 'die', word: 'Anmeldung', plural: 'die Anmeldungen', translation: 'реєстрація, прописка', example: 'Für den Kurs braucht man eine Anmeldung.', exampleUa: 'Для курсу потрібна реєстрація.' },
   { id: 3, level: 'A1', category: 'official', article: 'der', word: 'Ausweis', plural: 'die Ausweise', translation: 'посвідчення особи', example: 'Zeigen Sie bitte Ihren Ausweis an der Kasse.', exampleUa: 'Покажіть, будь ласка, ваше посвідчення на касі.' },
-  { id: 4, level: 'A2', category: 'colloquial', article: 'die', word: 'Lust', plural: '', translation: 'бажання, охота', example: 'Hast du heute Lust на Kino?', exampleUa: 'Маєш сьогодні бажання піти в кіно?' },
+  { id: 4, level: 'A2', category: 'colloquial', article: 'die', word: 'Lust', plural: '', translation: 'бажання, охота', example: 'Hast du heute Lust auf Kino?', exampleUa: 'Маєш сьогодні бажання піти в кіно?' },
   { id: 5, level: 'B1', category: 'exam', article: 'der', word: 'Vorteil', plural: 'die Vorteile', translation: 'перевага', example: 'Ein großer Vorteil ist die flexible Arbeitszeit.', exampleUa: 'Великою перевагою є гнучкий робочий графік.' },
   { id: 6, level: 'B2', category: 'official', article: 'die', word: 'Voraussetzung', plural: 'die Voraussetzungen', translation: 'передумова, вимога', example: 'Gute Deutschkenntnisse sind eine wichtige Voraussetzung.', exampleUa: 'Добре знання німецької є важливою вимогою.' }
 ];
@@ -63,39 +63,39 @@ const LEVELS = ['A1', 'A2', 'B1', 'B2'];
 const LEVEL_STYLES = {
   A1: {
     subtitle: 'Старт',
-    activeBtn: 'bg-emerald-600 text-white border-emerald-600 shadow-md shadow-emerald-600/20',
-    idleBtn: 'bg-emerald-50/80 text-emerald-900 border-emerald-200 hover:bg-emerald-100/80',
-    badge: 'bg-emerald-100 text-emerald-800 border-emerald-200',
-    bar: 'bg-emerald-500',
-    activeCat: 'bg-emerald-50/70 border-emerald-400 text-slate-900 shadow-sm',
-    checkColor: 'text-emerald-600',
+    activeBtn: 'bg-emerald-700 text-white border-emerald-700 shadow-md shadow-emerald-900/15',
+    idleBtn: 'bg-emerald-50/90 text-emerald-950 border-emerald-200/80 hover:bg-emerald-100/80',
+    badge: 'bg-emerald-100 text-emerald-900 border-emerald-200',
+    bar: 'bg-emerald-600',
+    activeCat: 'bg-emerald-50/80 border-emerald-500 text-stone-900 shadow-xs',
+    checkColor: 'text-emerald-700',
   },
   A2: {
     subtitle: 'База',
-    activeBtn: 'bg-sky-600 text-white border-sky-600 shadow-md shadow-sky-600/20',
-    idleBtn: 'bg-sky-50/80 text-sky-900 border-sky-200 hover:bg-sky-100/80',
-    badge: 'bg-sky-100 text-sky-800 border-sky-200',
-    bar: 'bg-sky-500',
-    activeCat: 'bg-sky-50/70 border-sky-400 text-slate-900 shadow-sm',
-    checkColor: 'text-sky-600',
+    activeBtn: 'bg-teal-700 text-white border-teal-700 shadow-md shadow-teal-900/15',
+    idleBtn: 'bg-teal-50/90 text-teal-950 border-teal-200/80 hover:bg-teal-100/80',
+    badge: 'bg-teal-100 text-teal-900 border-teal-200',
+    bar: 'bg-teal-600',
+    activeCat: 'bg-teal-50/80 border-teal-500 text-stone-900 shadow-xs',
+    checkColor: 'text-teal-700',
   },
   B1: {
     subtitle: 'Середній',
-    activeBtn: 'bg-amber-500 text-slate-950 border-amber-500 shadow-md shadow-amber-500/20',
-    idleBtn: 'bg-amber-50/80 text-amber-900 border-amber-200 hover:bg-amber-100/80',
-    badge: 'bg-amber-100 text-amber-900 border-amber-200',
+    activeBtn: 'bg-amber-500 text-stone-950 border-amber-500 shadow-md shadow-amber-500/20',
+    idleBtn: 'bg-amber-50/90 text-amber-950 border-amber-200/80 hover:bg-amber-100/80',
+    badge: 'bg-amber-100 text-amber-950 border-amber-200',
     bar: 'bg-amber-500',
-    activeCat: 'bg-amber-50/80 border-amber-400 text-slate-900 shadow-sm',
+    activeCat: 'bg-amber-50/90 border-amber-500 text-stone-900 shadow-xs',
     checkColor: 'text-amber-600',
   },
   B2: {
     subtitle: 'Впевнений',
-    activeBtn: 'bg-violet-600 text-white border-violet-600 shadow-md shadow-violet-600/20',
-    idleBtn: 'bg-violet-50/80 text-violet-900 border-violet-200 hover:bg-violet-100/80',
-    badge: 'bg-violet-100 text-violet-800 border-violet-200',
-    bar: 'bg-violet-500',
-    activeCat: 'bg-violet-50/70 border-violet-400 text-slate-900 shadow-sm',
-    checkColor: 'text-violet-600',
+    activeBtn: 'bg-[#0F2922] text-amber-300 border-[#0F2922] shadow-md shadow-stone-900/20',
+    idleBtn: 'bg-stone-100 text-stone-900 border-stone-300 hover:bg-stone-200/70',
+    badge: 'bg-[#0F2922] text-amber-300 border-[#0F2922]',
+    bar: 'bg-[#0F2922]',
+    activeCat: 'bg-stone-100 border-[#0F2922] text-stone-900 shadow-xs',
+    checkColor: 'text-[#0F2922]',
   },
   OWN: {
     subtitle: 'Мій словник',
@@ -103,7 +103,7 @@ const LEVEL_STYLES = {
     idleBtn: 'bg-rose-50 text-rose-900 border-rose-200',
     badge: 'bg-rose-100 text-rose-800 border-rose-200',
     bar: 'bg-rose-500',
-    activeCat: 'bg-rose-50 border-rose-400 text-slate-900',
+    activeCat: 'bg-rose-50 border-rose-400 text-stone-900',
     checkColor: 'text-rose-600',
   },
 };
@@ -445,14 +445,16 @@ export default function App() {
   const [vocabulary, setVocabulary] = useState(FALLBACK_DATA);
   const [loading, setLoading] = useState(true);
 
-  const [courseSection, setCourseSection] = useState('vocabulary'); // 'vocabulary' | 'grammar'
+  // Головна навігація кабінету: 'dashboard' | 'vocabulary' | 'grammar' | 'pet' | 'dictionary' | 'achievements'
+  const [activeNav, setActiveNav] = useState('dashboard');
+
   const [grammarLevel, setGrammarLevel] = useState('A1');
   const [activeGrammarLesson, setActiveGrammarLesson] = useState(null);
-  const [grammarStep, setGrammarStep] = useState('rule'); // 'rule' | 'practice' | 'done'
+  const [grammarStep, setGrammarStep] = useState('rule');
   const [grammarExIndex, setGrammarExIndex] = useState(0);
   const [grammarAnswerInput, setGrammarAnswerInput] = useState('');
   const [grammarBuiltTokens, setGrammarBuiltTokens] = useState([]);
-  const [grammarChecked, setGrammarChecked] = useState(null); // { isCorrect, userAnswer }
+  const [grammarChecked, setGrammarChecked] = useState(null);
   const [grammarCorrectCount, setGrammarCorrectCount] = useState(0);
   const [grammarQueue, setGrammarQueue] = useState([]);
   const [grammarRemedialTopics, setGrammarRemedialTopics] = useState([]);
@@ -486,8 +488,6 @@ export default function App() {
   const [authError, setAuthError] = useState('');
 
   const [legalModal, setLegalModal] = useState(null);
-  const [showProfileDrawer, setShowProfileDrawer] = useState(false);
-  const [profileTab, setProfileTab] = useState('pet');
   const [achFilter, setAchFilter] = useState('all');
   const [dictSubTab, setDictSubTab] = useState('base');
   const [dictSearch, setDictSearch] = useState('');
@@ -644,6 +644,13 @@ export default function App() {
   const [spellingInput, setSpellingInput] = useState('');
   const [spellingResult, setSpellingResult] = useState(null);
   const spellingInputRef = useRef(null);
+
+  const navigateToSection = (sectionId) => {
+    setDailyMixItems([]);
+    setDailyMixCompleted(false);
+    setActiveNav(sectionId);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   const handleDismissOnboarding = () => {
     setShowOnboarding(false);
@@ -1036,7 +1043,6 @@ export default function App() {
     setProUntil(null);
     setFullName('');
     setAvatarUrl('');
-    setShowProfileDrawer(false);
     localStorage.removeItem('dmd_pro');
     localStorage.removeItem('dmd_pro_until');
     localStorage.removeItem('dmd_full_name');
@@ -1135,7 +1141,7 @@ export default function App() {
   const handleStartCustomPractice = (targetMode = 'cards') => {
     if (customWords.length === 0) return;
     setDailyMixItems([]);
-    setCourseSection('vocabulary');
+    setActiveNav('vocabulary');
     setPracticeCustomMode(true);
     setPracticeAllLearnedMode(false);
     setReviewLearnedInModule(false);
@@ -1146,7 +1152,6 @@ export default function App() {
     setCurrentIndex(0);
     setIsFlipped(false);
     setQuizAnswer(null);
-    setShowProfileDrawer(false);
   };
 
   const handleSelectModule = (lvl, cat) => {
@@ -1612,7 +1617,7 @@ export default function App() {
     } catch {
       setAiMessages((prev) => [
         ...prev,
-        { role: 'assistant', text: 'Помилка з’єднання. Перевір інтернет і спробуй ще раз.' }
+        { role: 'assistant', text: 'Помилка з’єднання. Перевір інтернет і спрой ще раз.' }
       ]);
     } finally {
       setAiLoading(false);
@@ -1620,17 +1625,17 @@ export default function App() {
   };
 
   const getArticleColor = (article) => {
-    if (article === 'der') return 'text-blue-600 bg-blue-50 border-blue-200';
-    if (article === 'die') return 'text-rose-600 bg-rose-50 border-rose-200';
-    if (article === 'das') return 'text-emerald-600 bg-emerald-50 border-emerald-200';
-    return 'text-slate-600 bg-slate-100 border-slate-200';
+    if (article === 'der') return 'text-blue-700 bg-blue-50 border-blue-200';
+    if (article === 'die') return 'text-rose-700 bg-rose-50 border-rose-200';
+    if (article === 'das') return 'text-emerald-700 bg-emerald-50 border-emerald-200';
+    return 'text-stone-600 bg-stone-100 border-stone-200';
   };
 
   const getArticleSelectStyle = (art, isSelected) => {
-    if (!isSelected) return 'bg-slate-50 border-slate-200 text-slate-700 hover:border-slate-400';
-    if (art === 'der') return 'bg-blue-600 border-blue-600 text-white shadow-sm';
-    if (art === 'die') return 'bg-rose-600 border-rose-600 text-white shadow-sm';
-    return 'bg-emerald-600 border-emerald-600 text-white shadow-sm';
+    if (!isSelected) return 'bg-stone-50 border-stone-200 text-stone-700 hover:border-stone-400';
+    if (art === 'der') return 'bg-blue-600 border-blue-600 text-white shadow-xs';
+    if (art === 'die') return 'bg-rose-600 border-rose-600 text-white shadow-xs';
+    return 'bg-emerald-600 border-emerald-600 text-white shadow-xs';
   };
 
   const handleMarkLearned = () => {
@@ -1819,10 +1824,23 @@ export default function App() {
     return LEVELS.map((lvl) => {
       const totalInLevel = vocabulary.filter((w) => w.level === lvl).length;
       const learnedInLevel = learnedWordsList.filter((w) => w.level === lvl).length;
-      const percent = totalInLevel > 0 ? Math.min(100, Math.round((learnedInLevel / totalInLevel) * 100)) : 0;
-      return { level: lvl, learned: learnedInLevel, total: totalInLevel, percent };
+      const wordsPercent = totalInLevel > 0 ? Math.min(100, Math.round((learnedInLevel / totalInLevel) * 100)) : 0;
+
+      const totalGrammarInLevel = GRAMMAR_LESSONS.filter((g) => g.level === lvl).length;
+      const doneGrammarInLevel = GRAMMAR_LESSONS.filter((g) => g.level === lvl && completedGrammarIds.includes(g.id)).length;
+      const grammarPercent = totalGrammarInLevel > 0 ? Math.min(100, Math.round((doneGrammarInLevel / totalGrammarInLevel) * 100)) : 0;
+
+      return {
+        level: lvl,
+        learned: learnedInLevel,
+        total: totalInLevel,
+        percent: wordsPercent,
+        doneGrammar: doneGrammarInLevel,
+        totalGrammar: totalGrammarInLevel,
+        grammarPercent,
+      };
     });
-  }, [vocabulary, learnedWordsList]);
+  }, [vocabulary, learnedWordsList, completedGrammarIds]);
 
   const filteredDictionaryWords = useMemo(() => {
     const query = dictSearch.trim().toLowerCase();
@@ -1841,7 +1859,7 @@ export default function App() {
   const handleStartLearnedQuizFromProfile = () => {
     if (learnedWordsList.length === 0) return;
     setDailyMixItems([]);
-    setCourseSection('vocabulary');
+    setActiveNav('vocabulary');
     setPracticeLevelFilter(dictLevelFilter);
     setPracticeAllLearnedMode(true);
     setPracticeCustomMode(false);
@@ -1853,17 +1871,6 @@ export default function App() {
     setCurrentIndex(0);
     setIsFlipped(false);
     setQuizAnswer(null);
-    setShowProfileDrawer(false);
-  };
-
-  const openProfileDrawer = (tab = 'pet') => {
-    setProfileTab(tab);
-    setNameDraft(fullName);
-    setPetNameDraft(pet.name || 'Schnurri');
-    setIsEditingName(false);
-    setIsEditingPetName(false);
-    setProfileSavedMsg('');
-    setShowProfileDrawer(true);
   };
 
   const displayUserName = fullName.trim() || (user?.email ? user.email.split('@')[0] : 'Учень');
@@ -1893,29 +1900,69 @@ export default function App() {
   const sessionWrongList = sessionResults.filter((r) => !r.isCorrect);
   const sessionAccuracy = sessionResults.length > 0 ? Math.round((sessionCorrectCount / sessionResults.length) * 100) : 0;
 
+  const NAV_ITEMS = [
+    { id: 'dashboard', label: 'Кабінет', icon: Home },
+    { id: 'vocabulary', label: 'Лексика', icon: BookOpen, badge: `${learnedIds.length}` },
+    { id: 'grammar', label: 'Граматика', icon: Puzzle, badge: `${completedGrammarIds.length}/${GRAMMAR_LESSONS.length}` },
+    { id: 'pet', label: 'Кіт і Крамничка', icon: ShoppingBag, emoji: catStageInfo.current.emoji },
+    { id: 'dictionary', label: 'Словник', icon: Library, badge: `${learnedWordsList.length + customWords.length}` },
+    { id: 'achievements', label: 'Досягнення', icon: Award, badge: `${unlockedCount}/${userAchievements.length}` },
+  ];
+
+  const activeNavObj = NAV_ITEMS.find((n) => n.id === activeNav) || NAV_ITEMS[0];
+
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 font-sans flex flex-col">
-      <header className="bg-white border-b border-slate-200 sticky top-0 z-30">
-        <div className="max-w-4xl mx-auto px-4 h-16 flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2.5 shrink-0">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 via-red-500 to-slate-900 flex items-center justify-center text-white font-bold shadow-sm">
+    <div className="min-h-screen bg-[#F5F3EE] text-stone-900 font-sans flex flex-col">
+      {/* ВЕРХНЯ ПРЕМІАЛЬНА ПАНЕЛЬ (Deep Forest Emerald #0F2922) */}
+      <header className="bg-[#0F2922] text-white border-b border-emerald-950/80 sticky top-0 z-30 shadow-sm">
+        <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+          <button
+            type="button"
+            onClick={() => navigateToSection('dashboard')}
+            className="flex items-center gap-3 shrink-0 text-left group"
+          >
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 via-amber-500 to-orange-600 flex items-center justify-center text-stone-950 font-black text-sm shadow-md group-hover:scale-105 transition">
               DE
             </div>
             <div>
-              <h1 className="font-bold text-sm sm:text-lg leading-tight tracking-tight">
-                deutsch mit <span className="text-amber-600">Dmytro</span>
+              <h1 className="font-extrabold text-sm sm:text-lg leading-tight tracking-tight text-white">
+                deutsch mit <span className="text-amber-400">Dmytro</span>
               </h1>
-              <p className="text-[11px] text-slate-500 hidden sm:block">Курс та тренажер німецької • A1–B2</p>
+              <p className="text-[11px] text-emerald-200/70 hidden sm:block">Інтерактивна академія • A1–B2</p>
             </div>
-          </div>
+          </button>
 
+          {/* Десктоп-навігація у шапці */}
+          <nav className="hidden xl:flex items-center gap-1 bg-white/5 p-1 rounded-2xl border border-white/10">
+            {NAV_ITEMS.map((item) => {
+              const Icon = item.icon;
+              const isActive = activeNav === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => navigateToSection(item.id)}
+                  className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 ${
+                    isActive
+                      ? 'bg-amber-400 text-stone-950 shadow-xs'
+                      : 'text-emerald-100/80 hover:text-white hover:bg-white/10'
+                  }`}
+                >
+                  {item.emoji ? <span>{item.emoji}</span> : <Icon className="w-3.5 h-3.5" />}
+                  <span>{item.label}</span>
+                </button>
+              );
+            })}
+          </nav>
+
+          {/* Статус-бар справа */}
           <div className="flex items-center gap-1.5 sm:gap-2">
             {!showOnboarding && (
               <button
                 type="button"
                 onClick={() => setShowOnboarding(true)}
-                className="p-2 rounded-full bg-slate-100 hover:bg-amber-100 text-slate-600 hover:text-amber-900 transition"
-                title="Як працює тренажер?"
+                className="p-2 rounded-full bg-white/10 hover:bg-white/20 text-emerald-100 transition"
+                title="Як працює академія?"
               >
                 <HelpCircle className="w-4 h-4" />
               </button>
@@ -1923,660 +1970,1504 @@ export default function App() {
 
             <button
               type="button"
-              onClick={() => user ? openProfileDrawer('pet') : openAuth('login')}
-              className="relative flex items-center gap-1 bg-amber-50 hover:bg-amber-100 text-amber-800 px-2.5 py-1.5 rounded-full text-xs sm:text-sm font-bold border border-amber-200 transition"
-              title="Монети для догляду за котом"
+              onClick={() => navigateToSection('pet')}
+              className="relative flex items-center gap-1.5 bg-amber-400/15 hover:bg-amber-400/25 text-amber-300 px-2.5 sm:px-3 py-1.5 rounded-full text-xs sm:text-sm font-extrabold border border-amber-400/30 transition"
+              title="Монети для кота та крамнички"
             >
-              <Coins className="w-3.5 h-3.5 text-amber-500" />
+              <Coins className="w-3.5 h-3.5 text-amber-400" />
               <span>{coins}</span>
               {xpGain && (
-                <span className="absolute -bottom-6 left-1/2 -translate-x-1/2 bg-emerald-600 text-white text-[11px] font-bold px-2 py-0.5 rounded-full shadow-sm whitespace-nowrap z-40">
+                <span className="absolute -bottom-7 left-1/2 -translate-x-1/2 bg-emerald-500 text-stone-950 text-[11px] font-black px-2.5 py-0.5 rounded-full shadow-md whitespace-nowrap z-40">
                   {xpGain}
                 </span>
               )}
             </button>
 
-            <div className="hidden md:flex items-center gap-1 bg-slate-100 text-slate-700 px-2.5 py-1.5 rounded-full text-xs font-semibold">
-              <Trophy className="w-3.5 h-3.5 text-amber-500" />
+            <div className="hidden md:flex items-center gap-1.5 bg-white/10 text-emerald-100 px-3 py-1.5 rounded-full text-xs font-bold border border-white/10">
+              <Trophy className="w-3.5 h-3.5 text-amber-400" />
               <span>{xp} XP</span>
             </div>
 
             <div
-              className={`flex items-center gap-1 px-2.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold border transition ${
+              className={`flex items-center gap-1 px-2.5 py-1.5 rounded-full text-xs sm:text-sm font-extrabold border transition ${
                 isStreakFrozenToday
-                  ? 'bg-sky-50 text-sky-800 border-sky-200'
-                  : 'bg-orange-50 text-orange-700 border-orange-200'
+                  ? 'bg-sky-500/20 text-sky-200 border-sky-400/30'
+                  : 'bg-orange-500/20 text-orange-300 border-orange-400/30'
               }`}
               title={
                 isStreakFrozenToday
-                  ? 'Серія заморожена до першого виконаного завдання або вивченого слова сьогодні'
+                  ? 'Серія на паузі до першого виконаного завдання сьогодні'
                   : 'Серія активна сьогодні'
               }
             >
               <Flame
                 className={`w-3.5 h-3.5 ${
-                  isStreakFrozenToday ? 'text-sky-400 fill-sky-200' : 'text-orange-500 fill-orange-500'
+                  isStreakFrozenToday ? 'text-sky-300 fill-sky-300/30' : 'text-orange-400 fill-orange-400'
                 }`}
               />
               <span>{streak}</span>
-              {isStreakFrozenToday && <Snowflake className="w-3 h-3 text-sky-500" />}
+              {isStreakFrozenToday && <Snowflake className="w-3 h-3 text-sky-300" />}
             </div>
 
-            <button onClick={() => setShowShareModal(true)} className="p-2 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 transition hidden sm:inline-flex" title="Поділитися прогресом">
+            <button
+              onClick={() => setShowShareModal(true)}
+              className="p-2 rounded-full bg-white/10 hover:bg-white/20 text-emerald-100 transition hidden sm:inline-flex"
+              title="Поділитися прогресом"
+            >
               <Share2 className="w-4 h-4" />
             </button>
 
             {!user ? (
-              <button onClick={() => openAuth('login')} className="flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-slate-800 px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition">
-                <User className="w-3.5 h-3.5" />
+              <button
+                onClick={() => openAuth('login')}
+                className="flex items-center gap-1.5 bg-white/15 hover:bg-white/25 text-white px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold border border-white/15 transition"
+              >
+                <User className="w-3.5 h-3.5 text-amber-300" />
                 <span>Увійти</span>
               </button>
             ) : (
               <button
                 type="button"
-                onClick={() => openProfileDrawer('pet')}
-                className="flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200 pl-1.5 pr-2.5 py-1 rounded-full text-xs font-semibold text-slate-800 transition"
-                title="Відкрити кабінет і кота"
+                onClick={() => navigateToSection('dashboard')}
+                className="flex items-center gap-1.5 bg-white/10 hover:bg-white/20 pl-1.5 pr-2.5 py-1 rounded-full text-xs font-bold text-white border border-white/15 transition"
+                title="Мій кабінет"
               >
                 {avatarUrl ? (
-                  <img src={avatarUrl} alt={displayUserName} className="w-6 h-6 rounded-full object-cover border border-slate-300 shrink-0" />
+                  <img src={avatarUrl} alt={displayUserName} className="w-6 h-6 rounded-full object-cover border border-amber-300 shrink-0" />
                 ) : (
-                  <span className="w-6 h-6 rounded-full bg-slate-900 text-white text-[11px] font-bold flex items-center justify-center shrink-0">
+                  <span className="w-6 h-6 rounded-full bg-amber-400 text-stone-950 text-[11px] font-black flex items-center justify-center shrink-0">
                     {userInitial}
                   </span>
                 )}
-                <span className="max-w-[75px] sm:max-w-[115px] truncate">{displayUserName}</span>
+                <span className="max-w-[75px] sm:max-w-[110px] truncate">{displayUserName}</span>
                 <span className="text-sm leading-none">{catStageInfo.current.emoji}</span>
               </button>
             )}
 
             {!isPro ? (
-              <button onClick={() => { setProCheckMsg(''); setShowPaywall(true); }} className="flex items-center gap-1 bg-slate-900 hover:bg-slate-800 text-white px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-semibold transition shadow-sm">
-                <Crown className="w-3.5 h-3.5 text-amber-400" />
+              <button
+                onClick={() => { setProCheckMsg(''); setShowPaywall(true); }}
+                className="flex items-center gap-1 bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-stone-950 px-3 py-1.5 rounded-full text-xs font-black transition shadow-sm"
+              >
+                <Crown className="w-3.5 h-3.5" />
                 <span className="hidden sm:inline">PRO</span>
               </button>
             ) : (
-              <span className="flex items-center gap-1 bg-emerald-100 text-emerald-800 px-2 py-1.5 rounded-full text-xs font-bold">
-                <Crown className="w-3.5 h-3.5" />
+              <span className="flex items-center gap-1 bg-emerald-400/20 text-emerald-300 border border-emerald-400/30 px-2.5 py-1.5 rounded-full text-xs font-extrabold">
+                <Crown className="w-3.5 h-3.5 text-amber-300" />
+                <span className="hidden sm:inline">PRO</span>
               </span>
             )}
           </div>
         </div>
       </header>
 
-      <main className="max-w-4xl w-full mx-auto px-4 pt-6 pb-24 space-y-6 flex-1">
-        {showOnboarding && (
-          <section className="bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white p-5 sm:p-6 rounded-3xl shadow-md relative overflow-hidden space-y-4">
-            <button
-              type="button"
-              onClick={handleDismissOnboarding}
-              className="absolute top-4 right-4 p-1.5 rounded-full bg-white/10 hover:bg-white/20 text-slate-300 hover:text-white transition"
-              title="Сховати підказку"
+      {/* ОСНОВНИЙ КАБІНЕТ: ЛІВИЙ САЙДБАР + РОБОЧА ЗОНА */}
+      <div className="max-w-7xl w-full mx-auto flex-1 flex">
+        {/* ЛІВИЙ САЙДБАР (на десктопі) */}
+        <aside className="hidden lg:flex w-64 shrink-0 flex-col justify-between bg-white border-r border-[#E6E2D8] p-4 sticky top-16 h-[calc(100vh-4rem)] overflow-y-auto">
+          <div className="space-y-5">
+            {/* Міні-профіль у сайдбарі */}
+            <div className="p-3.5 rounded-2xl bg-[#F5F3EE] border border-[#E6E2D8] space-y-2.5">
+              <div className="flex items-center gap-2.5">
+                {avatarUrl ? (
+                  <img src={avatarUrl} alt={displayUserName} className="w-10 h-10 rounded-xl object-cover border border-stone-300 shrink-0" />
+                ) : (
+                  <div className="w-10 h-10 rounded-xl bg-[#0F2922] text-amber-400 font-black text-sm flex items-center justify-center shrink-0">
+                    {userInitial}
+                  </div>
+                )}
+                <div className="min-w-0 flex-1">
+                  <div className="text-xs font-extrabold text-stone-900 truncate">{displayUserName}</div>
+                  <div className="text-[10px] font-bold text-stone-500 truncate">{getRank()}</div>
+                </div>
+              </div>
+              <div className="flex items-center justify-between text-[11px] pt-1 border-t border-[#E6E2D8]">
+                <span className="font-bold text-stone-600">Кіт {pet.name}:</span>
+                <span className="font-extrabold text-emerald-800">{catStageInfo.current.emoji} {pet.hunger ?? 80}%</span>
+              </div>
+            </div>
+
+            {/* Меню розділів */}
+            <nav className="space-y-1">
+              <div className="px-3 pb-1 text-[10px] font-extrabold uppercase tracking-wider text-stone-400">
+                Навчання
+              </div>
+              {NAV_ITEMS.map((item) => {
+                const Icon = item.icon;
+                const isActive = activeNav === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => navigateToSection(item.id)}
+                    className={`w-full px-3.5 py-2.5 rounded-xl text-xs font-extrabold transition flex items-center justify-between gap-2 ${
+                      isActive
+                        ? 'bg-[#0F2922] text-white shadow-xs'
+                        : 'text-stone-600 hover:bg-[#F5F3EE] hover:text-stone-900'
+                    }`}
+                  >
+                    <span className="flex items-center gap-2.5 truncate">
+                      {item.emoji ? (
+                        <span className="text-base leading-none">{item.emoji}</span>
+                      ) : (
+                        <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-amber-400' : 'text-stone-400'}`} />
+                      )}
+                      <span className="truncate">{item.label}</span>
+                    </span>
+                    {item.badge && (
+                      <span
+                        className={`px-2 py-0.5 rounded-full text-[10px] font-extrabold ${
+                          isActive ? 'bg-amber-400 text-stone-950' : 'bg-stone-100 text-stone-600'
+                        }`}
+                      >
+                        {item.badge}
+                      </span>
+                    )}
+                  </button>
+                );
+              })}
+            </nav>
+
+            {/* Картка апгрейду PRO у сайдбарі */}
+            {!isPro ? (
+              <div className="p-4 rounded-2xl bg-gradient-to-br from-[#0F2922] via-[#16382E] to-[#0F2922] text-white space-y-2.5 shadow-sm">
+                <div className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold">
+                  <Crown className="w-3 h-3" /> Повний курс A1–B2
+                </div>
+                <div className="text-xs font-extrabold leading-snug">
+                  Відкрий усі слова, уроки граматики та безлімітний ШІ
+                </div>
+                <button
+                  type="button"
+                  onClick={() => { setProCheckMsg(''); setShowPaywall(true); }}
+                  className="w-full py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-stone-950 font-black text-xs transition"
+                >
+                  Оформити PRO
+                </button>
+              </div>
+            ) : (
+              <div className="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 space-y-1">
+                <div className="flex items-center gap-1.5 text-xs font-extrabold text-emerald-900">
+                  <Crown className="w-4 h-4 text-amber-500" />
+                  <span>Абонемент PRO активний</span>
+                </div>
+                <p className="text-[11px] text-emerald-700">{formatProUntilDate(proUntil)}</p>
+              </div>
+            )}
+          </div>
+
+          <div className="pt-4 border-t border-[#E6E2D8] space-y-2">
+            <a
+              href={LEVEL_TEST_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-950 text-xs font-bold flex items-center justify-between transition"
             >
-              <X className="w-4 h-4" />
-            </button>
-
-            <div className="space-y-1.5 pr-8">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[11px] font-bold">
-                <Sparkles className="w-3 h-3" /> Повноцінний курс німецької мови
+              <span className="flex items-center gap-1.5">
+                <Compass className="w-3.5 h-3.5 text-amber-600" /> Тест на рівень
               </span>
-              <h2 className="text-lg sm:text-xl font-extrabold leading-snug">
-                Вчи лексику та граматику для життя, роботи та іспитів без зубріння
-              </h2>
-              <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                Обирай між <strong className="text-white">Лексикою</strong> (картки, тести, правопис з озвученням носія) та <strong className="text-amber-300">Граматикою</strong> (короткі шпаргалки без води + конструктор речень).
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
-              <div className="bg-white/10 rounded-2xl p-3 space-y-1">
-                <div className="font-extrabold text-amber-300">1. Лексика A1–B2</div>
-                <p className="text-slate-300 leading-snug">
-                  Живі слова для побуту, навчання та іспитів Goethe/telc з прикладами.
-                </p>
-              </div>
-              <div className="bg-white/10 rounded-2xl p-3 space-y-1">
-                <div className="font-extrabold text-emerald-300">2. Граматика без води</div>
-                <p className="text-slate-300 leading-snug">
-                  Формули порядку слів, типові пастки для українців та інтерактивна практика.
-                </p>
-              </div>
-              <div className="bg-white/10 rounded-2xl p-3 space-y-1">
-                <div className="font-extrabold text-sky-300">3. Кіт {pet.name} та монети 🪙</div>
-                <p className="text-slate-300 leading-snug">
-                  Виконуй завдання, годуй кота, збирай нагороди і веди власний словник.
-                </p>
-              </div>
-            </div>
-
-            <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-              <a
-                href={LEVEL_TEST_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-xs font-semibold text-amber-300 hover:text-amber-200 underline underline-offset-2 inline-flex items-center gap-1"
+              <ExternalLink className="w-3 h-3 text-amber-700" />
+            </a>
+            {user && (
+              <button
+                type="button"
+                onClick={handleLogout}
+                className="w-full px-3 py-2 rounded-xl text-xs font-semibold text-rose-600 hover:bg-rose-50 flex items-center gap-1.5 transition"
               >
-                Не знаєш свій рівень? Пройти швидкий тест <ExternalLink className="w-3 h-3" />
-              </a>
+                <LogOut className="w-3.5 h-3.5" /> Вийти з акаунта
+              </button>
+            )}
+          </div>
+        </aside>
+
+        {/* ПРАВА РОБОЧА ЗОНА */}
+        <main className="flex-1 min-w-0 px-4 sm:px-6 lg:px-8 pt-6 pb-28 lg:pb-16 space-y-6">
+          {/* Хлібні крихти як у сучасному кабінеті */}
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div className="flex items-center gap-1.5 text-stone-500 font-semibold">
+              <button type="button" onClick={() => navigateToSection('dashboard')} className="hover:text-stone-900">
+                deutsch mit Dmytro
+              </button>
+              <ChevronRight className="w-3.5 h-3.5 text-stone-400" />
+              <span className="font-extrabold text-stone-900">{activeNavObj.label}</span>
+            </div>
+
+            {!user && (
+              <button
+                type="button"
+                onClick={() => openAuth('register')}
+                className="text-xs font-bold text-emerald-800 hover:underline"
+              >
+                Створи акаунт, щоб зберегти прогрес у хмарі →
+              </button>
+            )}
+          </div>
+
+          {showOnboarding && (
+            <section className="bg-gradient-to-br from-[#0F2922] via-[#173D33] to-[#0F2922] text-white p-5 sm:p-6 rounded-3xl shadow-md relative overflow-hidden space-y-4 border border-emerald-900">
               <button
                 type="button"
                 onClick={handleDismissOnboarding}
-                className="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs transition"
+                className="absolute top-4 right-4 p-1.5 rounded-full bg-white/10 hover:bg-white/20 text-emerald-200 hover:text-white transition"
+                title="Сховати підказку"
               >
-                Зрозуміло, почати навчання
+                <X className="w-4 h-4" />
               </button>
-            </div>
-          </section>
-        )}
 
-        {/* Картка кота */}
-        <section className="bg-white px-4 py-3.5 rounded-2xl border border-slate-200 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div className="flex items-center gap-3 min-w-0 flex-1">
-            <button
-              type="button"
-              onClick={() => user ? openProfileDrawer('pet') : openAuth('login')}
-              className="relative w-12 h-12 rounded-2xl bg-amber-50 border border-amber-200 flex items-center justify-center text-2xl shrink-0 hover:scale-105 transition"
-              title="Перейти до кота"
-            >
-              <span>{catStageInfo.current.emoji}</span>
-              {equippedAccessoryObj && (
-                <span className="absolute -top-1.5 -right-1.5 text-sm bg-white rounded-full px-0.5 shadow-xs">
-                  {equippedAccessoryObj.icon}
+              <div className="space-y-1.5 pr-8">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[11px] font-extrabold">
+                  <Sparkles className="w-3 h-3" /> Повноцінний курс німецької мови A1–B2
                 </span>
-              )}
-            </button>
-            <div className="min-w-0 flex-1">
-              <div className="flex items-center gap-2 flex-wrap">
-                <span className="text-xs font-extrabold text-slate-900">{pet.name}</span>
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900">
-                  {catStageInfo.current.badge}
-                </span>
-                <span
-                  className={`text-[11px] font-bold flex items-center gap-0.5 ${
-                    (pet.hunger ?? 80) <= 30
-                      ? 'text-rose-600'
-                      : (pet.hunger ?? 80) < 70
-                        ? 'text-amber-700'
-                        : 'text-emerald-700'
-                  }`}
-                >
-                  <Heart className="w-3 h-3 fill-rose-500 text-rose-500" /> {pet.hunger ?? 80}%
-                </span>
-                {isStreakFrozenToday && (
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-sky-100 text-sky-800 inline-flex items-center gap-1">
-                    <Snowflake className="w-3 h-3" /> Серія на паузі до першого завдання
-                  </span>
-                )}
-              </div>
-              <p className="text-xs text-slate-600 leading-snug mt-0.5">{catReaction}</p>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-2 shrink-0">
-            {dailyMixItems.length === 0 && courseSection === 'vocabulary' && currentWord && !showSessionSummary && (mode === 'quiz' || mode === 'spelling') && (
-              <button
-                type="button"
-                onClick={handleRequestCatHint}
-                disabled={Boolean(activeHint)}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 disabled:opacity-50 text-amber-950 text-xs font-bold transition"
-                title="Ціна підказки зростає на +20 🪙 після кожного використання за день"
-              >
-                <Lightbulb className="w-3.5 h-3.5 text-amber-600" />
-                <span>{hintCost === 0 ? 'Підказка (0 🪙)' : `Підказка (${hintCost} 🪙)`}</span>
-              </button>
-            )}
-            <button
-              type="button"
-              onClick={() => user ? openProfileDrawer('pet') : openAuth('login')}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition"
-            >
-              <ShoppingBag className="w-3.5 h-3.5 text-amber-400" />
-              <span>Крамничка</span>
-            </button>
-          </div>
-        </section>
-
-        {/* Блок «⚡ Швидке тренування дня (3 хв)» */}
-        {dailyMixItems.length === 0 ? (
-          <section className="bg-gradient-to-r from-amber-50 via-orange-50/70 to-amber-50 border-2 border-amber-300/80 rounded-2xl p-4 sm:px-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs">
-            <div className="space-y-0.5">
-              <div className="flex items-center gap-2 flex-wrap">
-                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[11px] font-extrabold">
-                  <Zap className="w-3 h-3 fill-slate-950" /> 3 хв • 7 кроків
-                </span>
-                <h2 className="text-sm sm:text-base font-extrabold text-slate-900">
-                  Швидке тренування дня
+                <h2 className="text-lg sm:text-xl font-extrabold leading-snug">
+                  Вчи лексику та граматику для життя, роботи та іспитів без зубріння
                 </h2>
-                {isDailyMixDoneToday && (
-                  <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">
-                    Виконано сьогодні ✓
-                  </span>
-                )}
-              </div>
-              <p className="text-xs text-slate-600">
-                3 слова на пригадування + 2 нові картки + 2 граматичні вправи • <strong>+30 бонусних монет</strong>
-              </p>
-            </div>
-
-            <button
-              type="button"
-              onClick={handleStartDailyMix}
-              className="shrink-0 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-extrabold inline-flex items-center justify-center gap-1.5 transition shadow-xs"
-            >
-              <Zap className="w-4 h-4 text-amber-400" />
-              <span>{isDailyMixDoneToday ? 'Пройти ще раз' : 'Почати мікс'}</span>
-            </button>
-          </section>
-        ) : (
-          <section className="bg-white border-2 border-amber-400 rounded-3xl p-5 sm:p-8 shadow-md space-y-5">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3.5">
-              <div className="flex items-center gap-2">
-                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[11px] font-extrabold">
-                  <Zap className="w-3 h-3 fill-slate-950" /> Мікс дня
-                </span>
-                {!dailyMixCompleted && (
-                  <span className="text-xs font-extrabold text-slate-600">
-                    Крок <strong className="text-slate-900">{dailyMixIndex + 1}</strong> з {dailyMixItems.length}
-                  </span>
-                )}
+                <p className="text-xs sm:text-sm text-emerald-100/80 leading-relaxed">
+                  Обирай між <strong className="text-white">Лексикою</strong> (картки, тести, правопис з озвученням носія) та <strong className="text-amber-300">Граматикою</strong> (короткі шпаргалки без води + конструктор речень).
+                </p>
               </div>
 
-              <button
-                type="button"
-                onClick={() => {
-                  setDailyMixItems([]);
-                  setDailyMixCompleted(false);
-                }}
-                className="inline-flex items-center gap-1 text-xs font-bold text-slate-600 hover:text-slate-900 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 transition"
-              >
-                <X className="w-3.5 h-3.5" /> Вийти з міксу
-              </button>
-            </div>
-
-            {!dailyMixCompleted && currentDailyMixStep && (
-              <>
-                <div className="w-full h-2 rounded-full bg-slate-100 overflow-hidden">
-                  <div
-                    className="h-full bg-amber-500 rounded-full transition-all"
-                    style={{ width: `${Math.round(((dailyMixIndex + 1) / dailyMixItems.length) * 100)}%` }}
-                  />
-                </div>
-
-                {currentDailyMixStep.kind === 'review_quiz' && (
-                  <div className="space-y-5">
-                    <div className="text-center space-y-1">
-                      <span className="text-[11px] font-extrabold uppercase tracking-wider text-amber-700">
-                        {currentDailyMixStep.badge}
-                      </span>
-                      <h3 className="text-3xl sm:text-4xl font-extrabold text-slate-900">
-                        {currentDailyMixStep.wordObj.article && (
-                          <span className="text-slate-400 font-semibold mr-2">{currentDailyMixStep.wordObj.article}</span>
-                        )}
-                        {currentDailyMixStep.wordObj.word}
-                      </h3>
-                    </div>
-
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                      {currentDailyMixStep.options.map((opt) => {
-                        const isChosen = dailyMixAnswer?.userAnswer === opt.translation;
-                        const isRight = opt.id === currentDailyMixStep.wordObj.id;
-                        let style = 'bg-slate-50 border-slate-200 hover:border-slate-400 text-slate-800';
-                        if (dailyMixAnswer) {
-                          if (isRight) style = 'bg-emerald-50 border-emerald-500 text-emerald-950 font-bold';
-                          else if (isChosen) style = 'bg-rose-50 border-rose-500 text-rose-950';
-                          else style = 'bg-slate-50 border-slate-200 opacity-50';
-                        }
-                        return (
-                          <button
-                            key={opt.id}
-                            type="button"
-                            disabled={Boolean(dailyMixAnswer)}
-                            onClick={() => handleCheckDailyMixAnswer(opt)}
-                            className={`p-4 rounded-2xl border-2 text-left text-sm transition flex items-center justify-between ${style}`}
-                          >
-                            <span>{opt.translation}</span>
-                            {dailyMixAnswer && isRight && <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />}
-                            {dailyMixAnswer && isChosen && !isRight && <XCircle className="w-5 h-5 text-rose-600 shrink-0" />}
-                          </button>
-                        );
-                      })}
-                    </div>
-
-                    {dailyMixAnswer && (
-                      <div className="flex justify-end pt-1">
-                        <button
-                          type="button"
-                          onClick={handleNextDailyMixStep}
-                          className="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2"
-                        >
-                          <span>{dailyMixIndex + 1 < dailyMixItems.length ? 'Далі' : 'Завершити мікс (+30 🪙)'}</span>
-                          <ArrowRight className="w-4 h-4" />
-                        </button>
-                      </div>
-                    )}
-                  </div>
-                )}
-
-                {currentDailyMixStep.kind === 'new_card' && (
-                  <div className="space-y-4">
-                    <div
-                      onClick={() => setDailyMixFlipped((prev) => !prev)}
-                      className="bg-slate-50 border-2 border-slate-200 hover:border-amber-300 rounded-2xl p-6 min-h-[220px] flex flex-col justify-between cursor-pointer transition"
-                    >
-                      <div className="flex items-center justify-between">
-                        <span className="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-extrabold">
-                          {currentDailyMixStep.badge} • {currentDailyMixStep.wordObj.level}
-                        </span>
-                        <button
-                          type="button"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            speakGerman(currentDailyMixStep.wordObj.word, currentDailyMixStep.wordObj.article);
-                          }}
-                          className="p-2.5 rounded-full bg-amber-100 hover:bg-amber-200 text-amber-900"
-                        >
-                          <Volume2 className="w-4 h-4" />
-                        </button>
-                      </div>
-
-                      <div className="text-center my-4 space-y-2">
-                        {currentDailyMixStep.wordObj.article && (
-                          <span className={`inline-block px-2.5 py-0.5 rounded-lg text-xs font-bold border ${getArticleColor(currentDailyMixStep.wordObj.article)}`}>
-                            {currentDailyMixStep.wordObj.article}
-                          </span>
-                        )}
-                        <h3 className="text-3xl sm:text-4xl font-extrabold text-slate-900">
-                          {currentDailyMixStep.wordObj.word}
-                        </h3>
-                        {dailyMixFlipped ? (
-                          <div className="pt-3 mt-3 border-t border-slate-200 space-y-1">
-                            <p className="text-xl font-bold text-amber-700">{currentDailyMixStep.wordObj.translation}</p>
-                            {currentDailyMixStep.wordObj.example && (
-                              <p className="text-xs text-slate-600 italic">«{currentDailyMixStep.wordObj.example}»</p>
-                            )}
-                          </div>
-                        ) : (
-                          <p className="text-xs text-slate-400 pt-2">Натисни на картку, щоб відкрити переклад</p>
-                        )}
-                      </div>
-                      <div />
-                    </div>
-
-                    <div className="flex justify-end">
-                      <button
-                        type="button"
-                        onClick={handleNextDailyMixStep}
-                        className="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2"
-                      >
-                        <span>Запам’ятав (+10 🪙)</span>
-                        <ArrowRight className="w-4 h-4" />
-                      </button>
-                    </div>
-                  </div>
-                )}
-
-                {currentDailyMixStep.kind === 'grammar' && currentDailyMixStep.exercise && (
-                  <div className="space-y-4">
-                    <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4">
-                      <span className="text-[10px] font-extrabold uppercase text-emerald-700">
-                        {currentDailyMixStep.badge}
-                      </span>
-                      <h3 className="text-base sm:text-lg font-extrabold text-slate-900 mt-1">
-                        {currentDailyMixStep.exercise.prompt}
-                      </h3>
-                    </div>
-
-                    {currentDailyMixStep.exercise.type === 'choice' && (
-                      <div className="space-y-2">
-                        {currentDailyMixStep.exercise.options.map((opt, i) => {
-                          const isChosen = dailyMixAnswer?.userAnswer === opt;
-                          const isRight = opt === currentDailyMixStep.exercise.answer;
-                          let style = 'bg-white border-slate-200 hover:border-slate-400 text-slate-800';
-                          if (dailyMixAnswer) {
-                            if (isRight) style = 'bg-emerald-50 border-emerald-500 text-emerald-950 font-bold';
-                            else if (isChosen) style = 'bg-rose-50 border-rose-500 text-rose-950';
-                            else style = 'bg-slate-50 border-slate-200 opacity-50';
-                          }
-                          return (
-                            <button
-                              key={i}
-                              type="button"
-                              disabled={Boolean(dailyMixAnswer)}
-                              onClick={() => handleCheckDailyMixAnswer(opt)}
-                              className={`w-full p-3.5 rounded-2xl border-2 text-left text-sm transition flex items-center justify-between ${style}`}
-                            >
-                              <span>{opt}</span>
-                              {dailyMixAnswer && isRight && <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />}
-                              {dailyMixAnswer && isChosen && !isRight && <XCircle className="w-5 h-5 text-rose-600 shrink-0" />}
-                            </button>
-                          );
-                        })}
-                      </div>
-                    )}
-
-                    {currentDailyMixStep.exercise.type === 'builder' && (
-                      <div className="space-y-3">
-                        <div className="min-h-[56px] p-3 rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50 flex flex-wrap gap-2">
-                          {dailyMixBuiltTokens.length === 0 ? (
-                            <span className="text-xs text-slate-400">Обери слова для речення...</span>
-                          ) : (
-                            dailyMixBuiltTokens.map((tok) => (
-                              <button
-                                key={tok.id}
-                                type="button"
-                                disabled={Boolean(dailyMixAnswer)}
-                                onClick={() => setDailyMixBuiltTokens((prev) => prev.filter((x) => x.id !== tok.id))}
-                                className="px-3 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-bold"
-                              >
-                                {tok.text}
-                              </button>
-                            ))
-                          )}
-                        </div>
-                        <div className="flex flex-wrap gap-2">
-                          {currentDailyMixStep.exercise.tokens.map((t, idx) => {
-                            const id = `dm_tok_${dailyMixIndex}_${idx}`;
-                            const used = dailyMixBuiltTokens.some((x) => x.id === id);
-                            return (
-                              <button
-                                key={id}
-                                type="button"
-                                disabled={used || Boolean(dailyMixAnswer)}
-                                onClick={() => setDailyMixBuiltTokens((prev) => [...prev, { id, text: t }])}
-                                className={`px-3 py-1.5 rounded-xl border-2 text-xs font-bold ${
-                                  used ? 'bg-slate-100 border-slate-200 text-slate-300' : 'bg-white border-slate-300 text-slate-800'
-                                }`}
-                              >
-                                {t}
-                              </button>
-                            );
-                          })}
-                        </div>
-                        {!dailyMixAnswer && (
-                          <button
-                            type="button"
-                            disabled={dailyMixBuiltTokens.length === 0}
-                            onClick={() => handleCheckDailyMixAnswer()}
-                            className="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 disabled:opacity-40 text-white text-xs sm:text-sm font-bold"
-                          >
-                            Перевірити речення
-                          </button>
-                        )}
-                      </div>
-                    )}
-
-                    {currentDailyMixStep.exercise.type === 'fill' && (
-                      <form
-                        onSubmit={(e) => {
-                          e.preventDefault();
-                          handleCheckDailyMixAnswer();
-                        }}
-                        className="space-y-3"
-                      >
-                        <input
-                          type="text"
-                          disabled={Boolean(dailyMixAnswer)}
-                          value={dailyMixFillInput}
-                          onChange={(e) => setDailyMixFillInput(e.target.value)}
-                          placeholder={currentDailyMixStep.exercise.placeholder || 'Введи відповідь...'}
-                          className="w-full px-4 py-3 rounded-2xl border-2 border-slate-200 focus:border-amber-400 focus:outline-none text-sm font-bold text-slate-900"
-                        />
-                        {!dailyMixAnswer && (
-                          <button
-                            type="submit"
-                            disabled={!dailyMixFillInput.trim()}
-                            className="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 disabled:opacity-40 text-white text-xs sm:text-sm font-bold"
-                          >
-                            Перевірити
-                          </button>
-                        )}
-                      </form>
-                    )}
-
-                    {dailyMixAnswer && (
-                      <div
-                        className={`p-3.5 rounded-2xl border space-y-2 ${
-                          dailyMixAnswer.isCorrect
-                            ? 'bg-emerald-50 border-emerald-300 text-emerald-950'
-                            : 'bg-rose-50 border-rose-300 text-rose-950'
-                        }`}
-                      >
-                        <div className="text-xs font-extrabold">
-                          {dailyMixAnswer.isCorrect
-                            ? '✓ Правильно! +10 XP • +10 🪙'
-                            : `✗ Правильно: «${currentDailyMixStep.exercise.answer}»`}
-                        </div>
-                        <p className="text-xs text-slate-700">{currentDailyMixStep.exercise.explanation}</p>
-                        <div className="flex justify-end">
-                          <button
-                            type="button"
-                            onClick={handleNextDailyMixStep}
-                            className="px-5 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold inline-flex items-center gap-1.5"
-                          >
-                            <span>{dailyMixIndex + 1 < dailyMixItems.length ? 'Далі' : 'Завершити мікс (+30 🪙)'}</span>
-                            <ArrowRight className="w-3.5 h-3.5" />
-                          </button>
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                )}
-              </>
-            )}
-
-            {dailyMixCompleted && (
-              <div className="text-center py-5 space-y-4">
-                <div className="text-4xl">⚡🏆</div>
-                <div className="space-y-1">
-                  <h3 className="text-xl font-extrabold text-slate-900">Мікс дня виконано!</h3>
-                  <p className="text-xs sm:text-sm text-slate-600">
-                    Ти отримав <strong>+30 бонусних монет і XP</strong> та підтримав щоденну серію.
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+                <div className="bg-white/10 rounded-2xl p-3 space-y-1 border border-white/10">
+                  <div className="font-extrabold text-amber-300">1. Лексика A1–B2</div>
+                  <p className="text-emerald-100/80 leading-snug">
+                    Живі слова для побуту, навчання та іспитів Goethe/telc з прикладами.
                   </p>
                 </div>
+                <div className="bg-white/10 rounded-2xl p-3 space-y-1 border border-white/10">
+                  <div className="font-extrabold text-emerald-300">2. Граматика без води</div>
+                  <p className="text-emerald-100/80 leading-snug">
+                    Таблиці порядку слів, типові пастки для українців та інтерактивна практика.
+                  </p>
+                </div>
+                <div className="bg-white/10 rounded-2xl p-3 space-y-1 border border-white/10">
+                  <div className="font-extrabold text-amber-200">3. Кіт {pet.name} та монети 🪙</div>
+                  <p className="text-emerald-100/80 leading-snug">
+                    Виконуй завдання, годуй кота, збирай нагороди і веди власний словник.
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+                <a
+                  href={LEVEL_TEST_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-xs font-bold text-amber-300 hover:text-amber-200 underline underline-offset-2 inline-flex items-center gap-1"
+                >
+                  Не знаєш свій рівень? Пройти швидкий тест <ExternalLink className="w-3 h-3" />
+                </a>
+                <button
+                  type="button"
+                  onClick={handleDismissOnboarding}
+                  className="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-stone-950 font-black text-xs transition"
+                >
+                  Зрозуміло, почати навчання
+                </button>
+              </div>
+            </section>
+          )}
+
+          {/* БЛОК «⚡ Швидке тренування дня (3 хв)» — активний із будь-якого розділу */}
+          {dailyMixItems.length > 0 && (
+            <section className="bg-white border-2 border-amber-400 rounded-3xl p-5 sm:p-8 shadow-md space-y-5">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-stone-100 pb-3.5">
+                <div className="flex items-center gap-2">
+                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-400 text-stone-950 text-[11px] font-extrabold">
+                    <Zap className="w-3 h-3 fill-stone-950" /> Мікс дня
+                  </span>
+                  {!dailyMixCompleted && (
+                    <span className="text-xs font-extrabold text-stone-600">
+                      Крок <strong className="text-stone-900">{dailyMixIndex + 1}</strong> з {dailyMixItems.length}
+                    </span>
+                  )}
+                </div>
+
                 <button
                   type="button"
                   onClick={() => {
                     setDailyMixItems([]);
                     setDailyMixCompleted(false);
                   }}
-                  className="px-5 py-2.5 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-bold hover:bg-slate-800 transition"
+                  className="inline-flex items-center gap-1 text-xs font-bold text-stone-600 hover:text-stone-900 px-3 py-1.5 rounded-xl bg-stone-100 hover:bg-stone-200 transition"
                 >
-                  Повернутися до курсу
+                  <X className="w-3.5 h-3.5" /> Вийти з міксу
                 </button>
               </div>
-            )}
-          </section>
-        )}
 
-        {dailyMixItems.length === 0 && (
-          <section className="grid grid-cols-2 gap-2.5 bg-white p-2 rounded-2xl border border-slate-200 shadow-xs">
-            <button
-              type="button"
-              onClick={() => setCourseSection('vocabulary')}
-              className={`py-3 px-4 rounded-xl font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 transition ${
-                courseSection === 'vocabulary'
-                  ? 'bg-slate-900 text-white shadow-sm'
-                  : 'bg-slate-50 text-slate-600 hover:bg-slate-100 hover:text-slate-900'
-              }`}
-            >
-              <BookOpen className="w-4 h-4 text-amber-400" />
-              <span>Лексика ({learnedIds.length}/{vocabulary.length})</span>
-            </button>
+              {!dailyMixCompleted && currentDailyMixStep && (
+                <>
+                  <div className="w-full h-2 rounded-full bg-stone-100 overflow-hidden">
+                    <div
+                      className="h-full bg-amber-500 rounded-full transition-all"
+                      style={{ width: `${Math.round(((dailyMixIndex + 1) / dailyMixItems.length) * 100)}%` }}
+                    />
+                  </div>
 
-            <button
-              type="button"
-              onClick={() => setCourseSection('grammar')}
-              className={`py-3 px-4 rounded-xl font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 transition ${
-                courseSection === 'grammar'
-                  ? 'bg-slate-900 text-white shadow-sm'
-                  : 'bg-slate-50 text-slate-600 hover:bg-slate-100 hover:text-slate-900'
-              }`}
-            >
-              <Puzzle className="w-4 h-4 text-emerald-400" />
-              <span>Граматика ({completedGrammarIds.length}/{GRAMMAR_LESSONS.length})</span>
-            </button>
-          </section>
-        )}
+                  {currentDailyMixStep.kind === 'review_quiz' && (
+                    <div className="space-y-5">
+                      <div className="text-center space-y-1">
+                        <span className="text-[11px] font-extrabold uppercase tracking-wider text-amber-700">
+                          {currentDailyMixStep.badge}
+                        </span>
+                        <h3 className="text-3xl sm:text-4xl font-extrabold text-stone-900">
+                          {currentDailyMixStep.wordObj.article && (
+                            <span className="text-stone-400 font-semibold mr-2">{currentDailyMixStep.wordObj.article}</span>
+                          )}
+                          {currentDailyMixStep.wordObj.word}
+                        </h3>
+                      </div>
 
-        {dailyMixItems.length === 0 && courseSection === 'grammar' && (
-          <div className="space-y-5">
-            {!activeGrammarLesson ? (
-              <>
-                <section className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        {currentDailyMixStep.options.map((opt) => {
+                          const isChosen = dailyMixAnswer?.userAnswer === opt.translation;
+                          const isRight = opt.id === currentDailyMixStep.wordObj.id;
+                          let style = 'bg-stone-50 border-stone-200 hover:border-stone-400 text-stone-800';
+                          if (dailyMixAnswer) {
+                            if (isRight) style = 'bg-emerald-50 border-emerald-500 text-emerald-950 font-bold';
+                            else if (isChosen) style = 'bg-rose-50 border-rose-500 text-rose-950';
+                            else style = 'bg-stone-50 border-stone-200 opacity-50';
+                          }
+                          return (
+                            <button
+                              key={opt.id}
+                              type="button"
+                              disabled={Boolean(dailyMixAnswer)}
+                              onClick={() => handleCheckDailyMixAnswer(opt)}
+                              className={`p-4 rounded-2xl border-2 text-left text-sm transition flex items-center justify-between ${style}`}
+                            >
+                              <span>{opt.translation}</span>
+                              {dailyMixAnswer && isRight && <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />}
+                              {dailyMixAnswer && isChosen && !isRight && <XCircle className="w-5 h-5 text-rose-600 shrink-0" />}
+                            </button>
+                          );
+                        })}
+                      </div>
+
+                      {dailyMixAnswer && (
+                        <div className="flex justify-end pt-1">
+                          <button
+                            type="button"
+                            onClick={handleNextDailyMixStep}
+                            className="px-5 py-2.5 rounded-xl bg-[#0F2922] hover:bg-emerald-950 text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2"
+                          >
+                            <span>{dailyMixIndex + 1 < dailyMixItems.length ? 'Далі' : 'Завершити мікс (+30 🪙)'}</span>
+                            <ArrowRight className="w-4 h-4" />
+                          </button>
+                        </div>
+                      )}
+                    </div>
+                  )}
+
+                  {currentDailyMixStep.kind === 'new_card' && (
+                    <div className="space-y-4">
+                      <div
+                        onClick={() => setDailyMixFlipped((prev) => !prev)}
+                        className="bg-[#F5F3EE] border-2 border-[#E6E2D8] hover:border-amber-400 rounded-2xl p-6 min-h-[220px] flex flex-col justify-between cursor-pointer transition"
+                      >
+                        <div className="flex items-center justify-between">
+                          <span className="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900 text-[11px] font-extrabold">
+                            {currentDailyMixStep.badge} • {currentDailyMixStep.wordObj.level}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              speakGerman(currentDailyMixStep.wordObj.word, currentDailyMixStep.wordObj.article);
+                            }}
+                            className="p-2.5 rounded-full bg-amber-100 hover:bg-amber-200 text-amber-900"
+                          >
+                            <Volume2 className="w-4 h-4" />
+                          </button>
+                        </div>
+
+                        <div className="text-center my-4 space-y-2">
+                          {currentDailyMixStep.wordObj.article && (
+                            <span className={`inline-block px-2.5 py-0.5 rounded-lg text-xs font-bold border ${getArticleColor(currentDailyMixStep.wordObj.article)}`}>
+                              {currentDailyMixStep.wordObj.article}
+                            </span>
+                          )}
+                          <h3 className="text-3xl sm:text-4xl font-extrabold text-stone-900">
+                            {currentDailyMixStep.wordObj.word}
+                          </h3>
+                          {dailyMixFlipped ? (
+                            <div className="pt-3 mt-3 border-t border-stone-200 space-y-1">
+                              <p className="text-xl font-bold text-amber-700">{currentDailyMixStep.wordObj.translation}</p>
+                              {currentDailyMixStep.wordObj.example && (
+                                <p className="text-xs text-stone-600 italic">«{currentDailyMixStep.wordObj.example}»</p>
+                              )}
+                            </div>
+                          ) : (
+                            <p className="text-xs text-stone-400 pt-2">Натисни на картку, щоб відкрити переклад</p>
+                          )}
+                        </div>
+                        <div />
+                      </div>
+
+                      <div className="flex justify-end">
+                        <button
+                          type="button"
+                          onClick={handleNextDailyMixStep}
+                          className="px-5 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2"
+                        >
+                          <span>Запам’ятав (+10 🪙)</span>
+                          <ArrowRight className="w-4 h-4" />
+                        </button>
+                      </div>
+                    </div>
+                  )}
+
+                  {currentDailyMixStep.kind === 'grammar' && currentDailyMixStep.exercise && (
+                    <div className="space-y-4">
+                      <div className="bg-[#F5F3EE] border border-[#E6E2D8] rounded-2xl p-4">
+                        <span className="text-[10px] font-extrabold uppercase text-emerald-800">
+                          {currentDailyMixStep.badge}
+                        </span>
+                        <h3 className="text-base sm:text-lg font-extrabold text-stone-900 mt-1">
+                          {currentDailyMixStep.exercise.prompt}
+                        </h3>
+                      </div>
+
+                      {currentDailyMixStep.exercise.type === 'choice' && (
+                        <div className="space-y-2">
+                          {currentDailyMixStep.exercise.options.map((opt, i) => {
+                            const isChosen = dailyMixAnswer?.userAnswer === opt;
+                            const isRight = opt === currentDailyMixStep.exercise.answer;
+                            let style = 'bg-white border-stone-200 hover:border-stone-400 text-stone-800';
+                            if (dailyMixAnswer) {
+                              if (isRight) style = 'bg-emerald-50 border-emerald-500 text-emerald-950 font-bold';
+                              else if (isChosen) style = 'bg-rose-50 border-rose-500 text-rose-950';
+                              else style = 'bg-stone-50 border-stone-200 opacity-50';
+                            }
+                            return (
+                              <button
+                                key={i}
+                                type="button"
+                                disabled={Boolean(dailyMixAnswer)}
+                                onClick={() => handleCheckDailyMixAnswer(opt)}
+                                className={`w-full p-3.5 rounded-2xl border-2 text-left text-sm transition flex items-center justify-between ${style}`}
+                              >
+                                <span>{opt}</span>
+                                {dailyMixAnswer && isRight && <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />}
+                                {dailyMixAnswer && isChosen && !isRight && <XCircle className="w-5 h-5 text-rose-600 shrink-0" />}
+                              </button>
+                            );
+                          })}
+                        </div>
+                      )}
+
+                      {currentDailyMixStep.exercise.type === 'builder' && (
+                        <div className="space-y-3">
+                          <div className="min-h-[56px] p-3 rounded-2xl border-2 border-dashed border-stone-300 bg-[#F5F3EE] flex flex-wrap gap-2">
+                            {dailyMixBuiltTokens.length === 0 ? (
+                              <span className="text-xs text-stone-400">Обери слова для речення...</span>
+                            ) : (
+                              dailyMixBuiltTokens.map((tok) => (
+                                <button
+                                  key={tok.id}
+                                  type="button"
+                                  disabled={Boolean(dailyMixAnswer)}
+                                  onClick={() => setDailyMixBuiltTokens((prev) => prev.filter((x) => x.id !== tok.id))}
+                                  className="px-3 py-1.5 rounded-xl bg-[#0F2922] text-white text-xs font-bold"
+                                >
+                                  {tok.text}
+                                </button>
+                              ))
+                            )}
+                          </div>
+                          <div className="flex flex-wrap gap-2">
+                            {currentDailyMixStep.exercise.tokens.map((t, idx) => {
+                              const id = `dm_tok_${dailyMixIndex}_${idx}`;
+                              const used = dailyMixBuiltTokens.some((x) => x.id === id);
+                              return (
+                                <button
+                                  key={id}
+                                  type="button"
+                                  disabled={used || Boolean(dailyMixAnswer)}
+                                  onClick={() => setDailyMixBuiltTokens((prev) => [...prev, { id, text: t }])}
+                                  className={`px-3 py-1.5 rounded-xl border-2 text-xs font-bold ${
+                                    used ? 'bg-stone-100 border-stone-200 text-stone-300' : 'bg-white border-stone-300 text-stone-800'
+                                  }`}
+                                >
+                                  {t}
+                                </button>
+                              );
+                            })}
+                          </div>
+                          {!dailyMixAnswer && (
+                            <button
+                              type="button"
+                              disabled={dailyMixBuiltTokens.length === 0}
+                              onClick={() => handleCheckDailyMixAnswer()}
+                              className="w-full py-2.5 rounded-xl bg-[#0F2922] hover:bg-emerald-950 disabled:opacity-40 text-white text-xs sm:text-sm font-bold"
+                            >
+                              Перевірити речення
+                            </button>
+                          )}
+                        </div>
+                      )}
+
+                      {currentDailyMixStep.exercise.type === 'fill' && (
+                        <form
+                          onSubmit={(e) => {
+                            e.preventDefault();
+                            handleCheckDailyMixAnswer();
+                          }}
+                          className="space-y-3"
+                        >
+                          <input
+                            type="text"
+                            disabled={Boolean(dailyMixAnswer)}
+                            value={dailyMixFillInput}
+                            onChange={(e) => setDailyMixFillInput(e.target.value)}
+                            placeholder={currentDailyMixStep.exercise.placeholder || 'Введи відповідь...'}
+                            className="w-full px-4 py-3 rounded-2xl border-2 border-stone-200 focus:border-amber-400 focus:outline-none text-sm font-bold text-stone-900"
+                          />
+                          {!dailyMixAnswer && (
+                            <button
+                              type="submit"
+                              disabled={!dailyMixFillInput.trim()}
+                              className="w-full py-2.5 rounded-xl bg-[#0F2922] hover:bg-emerald-950 disabled:opacity-40 text-white text-xs sm:text-sm font-bold"
+                            >
+                              Перевірити
+                            </button>
+                          )}
+                        </form>
+                      )}
+
+                      {dailyMixAnswer && (
+                        <div
+                          className={`p-3.5 rounded-2xl border space-y-2 ${
+                            dailyMixAnswer.isCorrect
+                              ? 'bg-emerald-50 border-emerald-300 text-emerald-950'
+                              : 'bg-rose-50 border-rose-300 text-rose-950'
+                          }`}
+                        >
+                          <div className="text-xs font-extrabold">
+                            {dailyMixAnswer.isCorrect
+                              ? '✓ Правильно! +10 XP • +10 🪙'
+                              : `✗ Правильно: «${currentDailyMixStep.exercise.answer}»`}
+                          </div>
+                          <p className="text-xs text-stone-700">{currentDailyMixStep.exercise.explanation}</p>
+                          <div className="flex justify-end">
+                            <button
+                              type="button"
+                              onClick={handleNextDailyMixStep}
+                              className="px-5 py-2 rounded-xl bg-[#0F2922] text-white text-xs font-bold inline-flex items-center gap-1.5"
+                            >
+                              <span>{dailyMixIndex + 1 < dailyMixItems.length ? 'Далі' : 'Завершити мікс (+30 🪙)'}</span>
+                              <ArrowRight className="w-3.5 h-3.5" />
+                            </button>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  )}
+                </>
+              )}
+
+              {dailyMixCompleted && (
+                <div className="text-center py-5 space-y-4">
+                  <div className="text-4xl">⚡🏆</div>
+                  <div className="space-y-1">
+                    <h3 className="text-xl font-extrabold text-stone-900">Мікс дня виконано!</h3>
+                    <p className="text-xs sm:text-sm text-stone-600">
+                      Ти отримав <strong>+30 бонусних монет і XP</strong> та підтримав щоденну серію.
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setDailyMixItems([]);
+                      setDailyMixCompleted(false);
+                    }}
+                    className="px-5 py-2.5 rounded-xl bg-[#0F2922] text-white text-xs sm:text-sm font-bold hover:bg-emerald-950 transition"
+                  >
+                    Повернутися до кабінету
+                  </button>
+                </div>
+              )}
+            </section>
+          )}
+
+          {/* ========================================================= */}
+          {/* РОЗДІЛ 1: ГОЛОВНИЙ КАБІНЕТ (DASHBOARD)                    */}
+          {/* ========================================================= */}
+          {dailyMixItems.length === 0 && activeNav === 'dashboard' && (
+            <div className="space-y-6">
+              {/* Вітальний банер кабінету + Кнопка Міксу дня */}
+              <section className="bg-white border border-[#E6E2D8] rounded-3xl p-5 sm:p-6 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+                <div className="flex items-center gap-4 min-w-0">
+                  <div className="relative shrink-0">
+                    {avatarUrl ? (
+                      <img src={avatarUrl} alt={displayUserName} className="w-16 h-16 rounded-2xl object-cover border-2 border-[#E6E2D8] shadow-xs" />
+                    ) : (
+                      <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#0F2922] to-emerald-800 text-amber-400 text-2xl font-black flex items-center justify-center shadow-xs">
+                        {userInitial}
+                      </div>
+                    )}
+                    {user && (
+                      <>
+                        <button
+                          type="button"
+                          onClick={() => avatarInputRef.current?.click()}
+                          disabled={savingProfile}
+                          className="absolute -bottom-1.5 -right-1.5 w-6 h-6 rounded-full bg-amber-400 hover:bg-amber-300 text-stone-950 flex items-center justify-center shadow-sm transition"
+                          title="Змінити фото"
+                        >
+                          <Camera className="w-3 h-3" />
+                        </button>
+                        <input ref={avatarInputRef} type="file" accept="image/*" onChange={handleAvatarFileChange} className="hidden" />
+                      </>
+                    )}
+                  </div>
+
+                  <div className="min-w-0 space-y-1">
+                    {!isEditingName ? (
+                      <div className="flex items-center gap-2">
+                        <h2 className="text-xl sm:text-2xl font-extrabold text-stone-900 truncate">
+                          Вітаю, {displayUserName}!
+                        </h2>
+                        {user && (
+                          <button
+                            type="button"
+                            onClick={() => { setNameDraft(fullName); setIsEditingName(true); }}
+                            className="p-1 rounded-lg text-stone-400 hover:text-amber-700 hover:bg-amber-100/60 transition"
+                            title="Змінити ім’я"
+                          >
+                            <Pencil className="w-3.5 h-3.5" />
+                          </button>
+                        )}
+                      </div>
+                    ) : (
+                      <form onSubmit={handleSaveProfileName} className="flex items-center gap-1.5">
+                        <input
+                          type="text"
+                          maxLength={40}
+                          autoFocus
+                          value={nameDraft}
+                          onChange={(e) => setNameDraft(e.target.value)}
+                          placeholder="Твоє ім’я..."
+                          className="px-2.5 py-1 rounded-lg border border-amber-400 bg-white text-sm font-bold text-stone-900"
+                        />
+                        <button type="submit" disabled={savingProfile} className="p-1.5 rounded-lg bg-emerald-700 text-white">
+                          <Check className="w-3.5 h-3.5" />
+                        </button>
+                        <button type="button" onClick={() => setIsEditingName(false)} className="p-1.5 rounded-lg bg-stone-200 text-stone-600">
+                          <X className="w-3.5 h-3.5" />
+                        </button>
+                      </form>
+                    )}
+
+                    <div className="flex flex-wrap items-center gap-2 text-xs">
+                      <span className="font-bold text-stone-600">{getRank()}</span>
+                      {isPro ? (
+                        <span className="inline-flex items-center gap-1 bg-emerald-100 text-emerald-900 px-2 py-0.5 rounded-full text-[11px] font-extrabold">
+                          <Crown className="w-3 h-3 text-amber-600" /> PRO {formatProUntilDate(proUntil)}
+                        </span>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => { setProCheckMsg(''); setShowPaywall(true); }}
+                          className="inline-flex items-center gap-1 bg-amber-100 hover:bg-amber-200 text-amber-950 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold transition"
+                        >
+                          <Crown className="w-3 h-3 text-amber-600" /> Отримати PRO
+                        </button>
+                      )}
+                      {profileSavedMsg && <span className="text-emerald-700 font-bold">{profileSavedMsg}</span>}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Кнопка Мікс дня */}
+                <div className="bg-gradient-to-r from-amber-50 via-orange-50/80 to-amber-50 border-2 border-amber-300 rounded-2xl p-3.5 sm:px-4 flex items-center justify-between gap-3 shrink-0">
+                  <div>
+                    <div className="flex items-center gap-1.5">
+                      <span className="px-2 py-0.5 rounded-full bg-amber-400 text-stone-950 text-[10px] font-black inline-flex items-center gap-1">
+                        <Zap className="w-3 h-3 fill-stone-950" /> 3 хв
+                      </span>
+                      <span className="text-xs font-extrabold text-stone-900">Мікс дня</span>
+                    </div>
+                    <p className="text-[11px] text-stone-600 mt-0.5">
+                      {isDailyMixDoneToday ? 'Виконано сьогодні ✓ (+30 🪙)' : '7 завдань • +30 бонусних 🪙'}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={handleStartDailyMix}
+                    className="px-3.5 py-2 rounded-xl bg-[#0F2922] hover:bg-emerald-950 text-white text-xs font-extrabold transition shrink-0"
+                  >
+                    {isDailyMixDoneToday ? 'Ще раз' : 'Старт'}
+                  </button>
+                </div>
+              </section>
+
+              {/* Швидкі тренажери у стилі референсу */}
+              <section className="space-y-3">
+                <div className="flex items-center justify-between">
+                  <h3 className="text-sm font-extrabold uppercase tracking-wider text-stone-500 flex items-center gap-1.5">
+                    <Flame className="w-4 h-4 text-emerald-700" /> Тренажери та розділи курсу
+                  </h3>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+                  <button
+                    type="button"
+                    onClick={() => { handleModeChange('cards'); navigateToSection('vocabulary'); }}
+                    className="bg-white border border-[#E6E2D8] hover:border-emerald-500 rounded-3xl p-5 text-left transition shadow-xs hover:shadow-md flex flex-col justify-between space-y-4 group"
+                  >
+                    <div className="flex items-start justify-between">
+                      <div className="w-12 h-12 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-2xl group-hover:scale-105 transition">
+                        🗂️
+                      </div>
+                      <span className="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900 text-[10px] font-black">
+                        БАЗА
+                      </span>
+                    </div>
                     <div>
-                      <h2 className="text-sm font-bold uppercase tracking-wider text-slate-400">Курс граматики німецької</h2>
-                      <p className="text-xs text-slate-600 mt-0.5">
-                        Короткі правила без води + розкривні таблиці + інтерактивна практика
+                      <div className="font-extrabold text-base text-stone-900">Картки слів</div>
+                      <p className="text-xs text-stone-500 mt-1 leading-snug">
+                        Артиклі der/die/das, множина, приклади та озвучення носія.
                       </p>
                     </div>
-                    <span className="text-xs font-bold px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">
-                      Засвоєно: {completedGrammarIds.length} з {GRAMMAR_LESSONS.length}
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => { handleModeChange('quiz'); navigateToSection('vocabulary'); }}
+                    className="bg-white border border-[#E6E2D8] hover:border-amber-500 rounded-3xl p-5 text-left transition shadow-xs hover:shadow-md flex flex-col justify-between space-y-4 group"
+                  >
+                    <div className="flex items-start justify-between">
+                      <div className="w-12 h-12 rounded-2xl bg-amber-50 border border-amber-200 flex items-center justify-center text-2xl group-hover:scale-105 transition">
+                        ⚡
+                      </div>
+                      <span className="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-950 text-[10px] font-black">
+                        +20 🪙
+                      </span>
+                    </div>
+                    <div>
+                      <div className="font-extrabold text-base text-stone-900">Експрес-тест</div>
+                      <p className="text-xs text-stone-500 mt-1 leading-snug">
+                        Швидка перевірка перекладу з розбором усіх помилок після сесії.
+                      </p>
+                    </div>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => { handleModeChange('spelling'); navigateToSection('vocabulary'); }}
+                    className="bg-white border border-[#E6E2D8] hover:border-rose-400 rounded-3xl p-5 text-left transition shadow-xs hover:shadow-md flex flex-col justify-between space-y-4 group"
+                  >
+                    <div className="flex items-start justify-between">
+                      <div className="w-12 h-12 rounded-2xl bg-rose-50 border border-rose-200 flex items-center justify-center text-2xl group-hover:scale-105 transition">
+                        ✍️
+                      </div>
+                      <span className="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-900 text-[10px] font-black">
+                        +25 🪙
+                      </span>
+                    </div>
+                    <div>
+                      <div className="font-extrabold text-base text-stone-900">Артиклі та правопис</div>
+                      <p className="text-xs text-stone-500 mt-1 leading-snug">
+                        Тренажер der/die/das, великих літер та німецьких умлаутів.
+                      </p>
+                    </div>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => navigateToSection('grammar')}
+                    className="bg-white border border-[#E6E2D8] hover:border-[#0F2922] rounded-3xl p-5 text-left transition shadow-xs hover:shadow-md flex flex-col justify-between space-y-4 group"
+                  >
+                    <div className="flex items-start justify-between">
+                      <div className="w-12 h-12 rounded-2xl bg-[#0F2922] text-amber-400 flex items-center justify-center text-2xl group-hover:scale-105 transition">
+                        🧩
+                      </div>
+                      <span className="px-2.5 py-0.5 rounded-full bg-[#0F2922] text-amber-300 text-[10px] font-black">
+                        A1–B2
+                      </span>
+                    </div>
+                    <div>
+                      <div className="font-extrabold text-base text-stone-900">Граматика та іспити</div>
+                      <p className="text-xs text-stone-500 mt-1 leading-snug">
+                        {GRAMMAR_LESSONS.length} модулів із таблицями, конструктором речень та тестами.
+                      </p>
+                    </div>
+                  </button>
+                </div>
+              </section>
+
+              {/* Прогрес за рівнями A1–B2 + Картка Кота */}
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
+                {/* Ліва колонка (2/3): Карта прогресу A1–B2 */}
+                <section className="lg:col-span-2 bg-white border border-[#E6E2D8] rounded-3xl p-5 sm:p-6 shadow-xs space-y-4">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <h3 className="text-base font-extrabold text-stone-900">Твій прогрес за рівнями A1–B2</h3>
+                      <p className="text-xs text-stone-500">Натисни на рівень, щоб перейти до його слів або граматики</p>
+                    </div>
+                    <span className="text-xs font-extrabold px-3 py-1 rounded-full bg-[#F5F3EE] text-stone-800 border border-[#E6E2D8]">
+                      {learnedIds.length} слів • {completedGrammarIds.length} тем
                     </span>
                   </div>
 
-                  <div className="grid grid-cols-4 gap-2.5">
-                    {LEVELS.map((lvl) => {
-                      const active = grammarLevel === lvl;
-                      const theme = LEVEL_STYLES[lvl] || LEVEL_STYLES.A1;
-                      const countInLvl = GRAMMAR_LESSONS.filter((l) => l.level === lvl).length;
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    {levelProgressSummary.map((item) => {
+                      const lvlTheme = LEVEL_STYLES[item.level] || LEVEL_STYLES.A1;
                       return (
-                        <button
-                          key={lvl}
-                          type="button"
-                          onClick={() => setGrammarLevel(lvl)}
-                          className={`relative py-2.5 px-2 rounded-xl transition flex flex-col items-center justify-center border-2 ${
-                            active ? theme.activeBtn : theme.idleBtn
-                          }`}
+                        <div
+                          key={item.level}
+                          className="p-4 rounded-2xl bg-[#F5F3EE]/70 border border-[#E6E2D8] space-y-3"
                         >
-                          <span className="font-extrabold text-base sm:text-lg leading-tight">{lvl}</span>
-                          <span className={`text-[10px] font-semibold ${active ? 'opacity-90' : 'opacity-75'}`}>
-                            {countInLvl > 0 ? `${countInLvl} тем` : 'Скоро'}
-                          </span>
-                        </button>
+                          <div className="flex items-center justify-between">
+                            <div className="flex items-center gap-2">
+                              <span className={`px-2.5 py-0.5 rounded-lg text-xs font-black border ${lvlTheme.badge}`}>
+                                {item.level}
+                              </span>
+                              <span className="text-sm font-extrabold text-stone-900">{lvlTheme.subtitle}</span>
+                            </div>
+                            <span className="text-xs font-bold text-stone-500">{item.percent}%</span>
+                          </div>
+
+                          <div className="space-y-1.5 text-[11px]">
+                            <div className="flex justify-between text-stone-600 font-semibold">
+                              <span>Лексика: {item.learned} / {item.total}</span>
+                              <span>Граматика: {item.doneGrammar} / {item.totalGrammar}</span>
+                            </div>
+                            <div className="w-full h-2 rounded-full bg-stone-200 overflow-hidden">
+                              <div className={`h-full rounded-full transition-all ${lvlTheme.bar}`} style={{ width: `${item.percent}%` }} />
+                            </div>
+                          </div>
+
+                          <div className="grid grid-cols-2 gap-2 pt-1">
+                            <button
+                              type="button"
+                              onClick={() => {
+                                handleSelectModule(item.level, selectedCategory);
+                                navigateToSection('vocabulary');
+                              }}
+                              className="py-1.5 px-2.5 rounded-xl bg-white hover:bg-stone-100 border border-[#E6E2D8] text-[11px] font-extrabold text-stone-800 transition"
+                            >
+                              Слова {item.level}
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setGrammarLevel(item.level);
+                                setActiveGrammarLesson(null);
+                                navigateToSection('grammar');
+                              }}
+                              className="py-1.5 px-2.5 rounded-xl bg-[#0F2922] hover:bg-emerald-950 text-[11px] font-extrabold text-white transition"
+                            >
+                              Граматика {item.level}
+                            </button>
+                          </div>
+                        </div>
                       );
                     })}
                   </div>
                 </section>
 
-                {levelGrammarLessons.length === 0 ? (
-                  <section className="bg-white border border-slate-200 rounded-3xl p-8 text-center space-y-3 shadow-sm">
-                    <div className="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center mx-auto">
-                      <Puzzle className="w-6 h-6" />
+                {/* Права колонка (1/3): Кіт + Найближча ачівка */}
+                <div className="space-y-4">
+                  <section className="bg-white border border-[#E6E2D8] rounded-3xl p-5 shadow-xs space-y-3.5">
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs font-extrabold uppercase tracking-wider text-stone-400">Твій напарник</span>
+                      <span className="px-2 py-0.5 rounded-full bg-amber-100 text-amber-950 text-[10px] font-extrabold">
+                        {catStageInfo.current.badge}
+                      </span>
                     </div>
-                    <h3 className="text-lg font-extrabold text-slate-900">Уроки рівня {grammarLevel} готуються</h3>
-                    <p className="text-xs sm:text-sm text-slate-600 max-w-md mx-auto">
-                      Зараз відкриті уроки рівня <strong>A1</strong>. Перемкнись на <strong>A1</strong>, щоб почати навчання, або скоро додамо теми для {grammarLevel}!
+
+                    <div className="flex items-center gap-3.5">
+                      <div className="relative w-16 h-16 rounded-2xl bg-amber-50 border-2 border-amber-200 flex items-center justify-center text-4xl shrink-0">
+                        <span>{catStageInfo.current.emoji}</span>
+                        {equippedAccessoryObj && (
+                          <span className="absolute -top-2 -right-2 text-xl bg-white rounded-full p-0.5 shadow-xs border border-amber-200">
+                            {equippedAccessoryObj.icon}
+                          </span>
+                        )}
+                      </div>
+                      <div className="min-w-0">
+                        <div className="text-base font-extrabold text-stone-900">{pet.name}</div>
+                        <div className="text-[11px] font-semibold text-stone-500">{catStageInfo.current.title}</div>
+                        <div className="flex items-center gap-2 mt-1 text-xs font-bold text-rose-700">
+                          <Heart className="w-3.5 h-3.5 fill-rose-500 text-rose-500" /> Ситість: {pet.hunger ?? 80}%
+                        </div>
+                      </div>
+                    </div>
+
+                    <p className="text-xs text-stone-600 bg-[#F5F3EE] p-3 rounded-2xl leading-snug">
+                      {catReaction}
                     </p>
+
                     <button
                       type="button"
-                      onClick={() => setGrammarLevel('A1')}
-                      className="px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-bold hover:bg-slate-800 transition"
+                      onClick={() => navigateToSection('pet')}
+                      className="w-full py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-stone-950 font-black text-xs flex items-center justify-center gap-1.5 transition"
                     >
-                      Перейти до уроків A1
+                      <ShoppingBag className="w-3.5 h-3.5" /> Відкрити крамничку ({coins} 🪙)
                     </button>
                   </section>
-                ) : (
+
+                  {nextAchievement && (
+                    <section className="bg-white border border-[#E6E2D8] rounded-3xl p-5 shadow-xs space-y-2.5">
+                      <div className="flex items-center justify-between text-xs">
+                        <span className="font-extrabold text-stone-900">
+                          Наступна ачівка: {nextAchievement.icon} {nextAchievement.title}
+                        </span>
+                        <span className="font-bold text-amber-700">
+                          {nextAchievement.current}/{nextAchievement.target}
+                        </span>
+                      </div>
+                      <div className="w-full h-2 rounded-full bg-stone-100 overflow-hidden">
+                        <div className="h-full bg-amber-500 rounded-full" style={{ width: `${nextAchievement.percent}%` }} />
+                      </div>
+                      <div className="flex items-center justify-between pt-1">
+                        <span className="text-[11px] text-stone-500">{nextAchievement.desc}</span>
+                        <button
+                          type="button"
+                          onClick={() => navigateToSection('achievements')}
+                          className="text-[11px] font-extrabold text-emerald-800 hover:underline shrink-0 ml-2"
+                        >
+                          Усі ({unlockedCount}/{userAchievements.length}) →
+                        </button>
+                      </div>
+                    </section>
+                  )}
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* ========================================================= */}
+          {/* РОЗДІЛ 2: КІТ ТА КРАМНИЧКА (ПОВНА СТОРІНКА)               */}
+          {/* ========================================================= */}
+          {dailyMixItems.length === 0 && activeNav === 'pet' && (
+            <div className="space-y-5">
+              <section className="bg-gradient-to-br from-amber-50 via-orange-50/60 to-white border-2 border-amber-200 rounded-3xl p-6 text-center space-y-4 shadow-xs">
+                <div className="flex items-center justify-between text-xs">
+                  <span className="px-3 py-1 rounded-full bg-amber-200/80 text-amber-950 font-extrabold">
+                    {catStageInfo.current.badge} • {catStageInfo.current.title}
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-amber-200 font-extrabold text-amber-900">
+                    <Coins className="w-4 h-4 text-amber-500" /> {coins} монет
+                  </span>
+                </div>
+
+                <div className="relative w-28 h-28 mx-auto rounded-3xl bg-white border-2 border-amber-200 shadow-sm flex items-center justify-center text-6xl select-none">
+                  <span>{catStageInfo.current.emoji}</span>
+                  {equippedAccessoryObj && (
+                    <span className="absolute -top-3 -right-3 text-3xl bg-amber-50 border border-amber-200 rounded-2xl p-1 shadow-xs">
+                      {equippedAccessoryObj.icon}
+                    </span>
+                  )}
+                </div>
+
+                <div>
+                  {!isEditingPetName ? (
+                    <div className="inline-flex items-center gap-2">
+                      <h2 className="text-2xl font-extrabold text-stone-900">{pet.name}</h2>
+                      <button
+                        type="button"
+                        onClick={() => { setPetNameDraft(pet.name); setIsEditingPetName(true); }}
+                        className="p-1.5 rounded-lg text-stone-400 hover:text-amber-700 hover:bg-amber-100"
+                        title="Перейменувати кота"
+                      >
+                        <Pencil className="w-4 h-4" />
+                      </button>
+                    </div>
+                  ) : (
+                    <form onSubmit={handleSavePetName} className="inline-flex items-center gap-1.5">
+                      <input
+                        type="text"
+                        maxLength={25}
+                        autoFocus
+                        value={petNameDraft}
+                        onChange={(e) => setPetNameDraft(e.target.value)}
+                        className="px-3 py-1.5 rounded-xl border border-amber-400 bg-white text-sm font-bold text-stone-900"
+                      />
+                      <button type="submit" className="p-2 rounded-xl bg-emerald-700 text-white">
+                        <Check className="w-4 h-4" />
+                      </button>
+                      <button type="button" onClick={() => setIsEditingPetName(false)} className="p-2 rounded-xl bg-stone-200 text-stone-600">
+                        <X className="w-4 h-4" />
+                      </button>
+                    </form>
+                  )}
+                  <p className="text-xs sm:text-sm text-stone-600 mt-1 max-w-md mx-auto">{catReaction}</p>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-xl mx-auto text-left pt-1">
+                  <div className="bg-white p-3.5 rounded-2xl border border-rose-100 space-y-1.5">
+                    <div className="flex items-center justify-between text-xs font-bold">
+                      <span className="text-rose-700 flex items-center gap-1">
+                        <Heart className="w-3.5 h-3.5 fill-rose-500 text-rose-500" /> Ситість
+                      </span>
+                      <span className="text-stone-800">{pet.hunger ?? 80}%</span>
+                    </div>
+                    <div className="w-full h-2.5 rounded-full bg-rose-100 overflow-hidden">
+                      <div className="h-full bg-rose-500 rounded-full transition-all" style={{ width: `${pet.hunger ?? 80}%` }} />
+                    </div>
+                    <p className="text-[11px] text-stone-500">
+                      {(pet.hunger ?? 80) >= 70
+                        ? 'Від 70% — 1-ша підказка в тестах безкоштовно!'
+                        : 'Погодуй до 70%, щоб відкрити безкоштовну підказку 💡'}
+                    </p>
+                  </div>
+
+                  <div className="bg-white p-3.5 rounded-2xl border border-amber-100 space-y-1.5">
+                    <div className="flex items-center justify-between text-xs font-bold">
+                      <span className="text-amber-800">Ріст кота</span>
+                      <span className="text-stone-800">
+                        {catStageInfo.next ? `${pet.xp || 0} / ${catStageInfo.next.minXp} XP` : 'MAX'}
+                      </span>
+                    </div>
+                    <div className="w-full h-2.5 rounded-full bg-amber-100 overflow-hidden">
+                      <div className="h-full bg-amber-500 rounded-full transition-all" style={{ width: `${catStageInfo.progressPercent}%` }} />
+                    </div>
+                    <p className="text-[11px] text-stone-500">
+                      {catStageInfo.next ? `Наступний етап: «${catStageInfo.next.title}»` : 'Максимальний рівень!'}
+                    </p>
+                  </div>
+                </div>
+              </section>
+
+              <section className="bg-white border border-[#E6E2D8] rounded-3xl p-5 sm:p-6 shadow-xs space-y-4">
+                <div className="flex items-center justify-between">
+                  <h3 className="text-sm font-extrabold uppercase tracking-wider text-stone-500">
+                    Крамничка смаколиків та VIP-аксесуарів
+                  </h3>
+                  <span className="text-xs font-extrabold text-amber-800 bg-amber-50 px-3 py-1 rounded-full border border-amber-200">
+                    Баланс: {coins} 🪙
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                  {SHOP_ITEMS.map((item) => {
+                    const isAccessory = item.type === 'accessory';
+                    const isOwned = isAccessory && (pet.ownedItems || []).includes(item.id);
+                    const isEquipped = isAccessory && pet.equippedAccessory === item.id;
+                    const canAfford = coins >= item.price;
+
+                    return (
+                      <div
+                        key={item.id}
+                        className="flex items-center justify-between gap-3 p-3.5 rounded-2xl border border-[#E6E2D8] bg-[#F5F3EE]/60"
+                      >
+                        <div className="flex items-center gap-3 min-w-0">
+                          <span className="text-3xl shrink-0">{item.icon}</span>
+                          <div className="min-w-0">
+                            <div className="text-xs sm:text-sm font-extrabold text-stone-900 truncate flex items-center gap-1.5">
+                              <span>{item.name}</span>
+                              {item.price >= 1000 && (
+                                <span className="px-1.5 py-0.2 rounded bg-[#0F2922] text-amber-300 text-[9px] font-black">
+                                  VIP
+                                </span>
+                              )}
+                            </div>
+                            <div className="text-[11px] text-stone-500 leading-snug">{item.desc}</div>
+                          </div>
+                        </div>
+
+                        <button
+                          type="button"
+                          onClick={() => handleBuyShopItem(item)}
+                          disabled={!isOwned && !canAfford}
+                          className={`shrink-0 px-3.5 py-2 rounded-xl text-xs font-extrabold transition ${
+                            isEquipped
+                              ? 'bg-emerald-700 text-white'
+                              : isOwned
+                                ? 'bg-stone-200 hover:bg-stone-300 text-stone-800'
+                                : canAfford
+                                  ? 'bg-amber-400 hover:bg-amber-300 text-stone-950 shadow-xs'
+                                  : 'bg-stone-200 text-stone-400 cursor-not-allowed'
+                          }`}
+                        >
+                          {isEquipped ? 'Одягнено ✓' : isOwned ? 'Одягнути' : `${item.price} 🪙`}
+                        </button>
+                      </div>
+                    );
+                  })}
+                </div>
+              </section>
+            </div>
+          )}
+
+          {/* ========================================================= */}
+          {/* РОЗДІЛ 3: СЛОВНИК (БАЗА + ПРИВАТНИЙ СЛОВНИК)              */}
+          {/* ========================================================= */}
+          {dailyMixItems.length === 0 && activeNav === 'dictionary' && (
+            <section className="bg-white border border-[#E6E2D8] rounded-3xl p-5 sm:p-6 shadow-xs space-y-4">
+              <div className="grid grid-cols-2 gap-2 bg-[#F5F3EE] p-1.5 rounded-2xl">
+                <button
+                  type="button"
+                  onClick={() => setDictSubTab('base')}
+                  className={`py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold transition ${
+                    dictSubTab === 'base' ? 'bg-[#0F2922] text-white shadow-xs' : 'text-stone-600 hover:text-stone-900'
+                  }`}
+                >
+                  Вивчені з бази ({learnedWordsList.length})
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setDictSubTab('custom')}
+                  className={`py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold transition ${
+                    dictSubTab === 'custom' ? 'bg-[#0F2922] text-white shadow-xs' : 'text-stone-600 hover:text-stone-900'
+                  }`}
+                >
+                  Мій власний словник ({customWords.length})
+                </button>
+              </div>
+
+              {dictSubTab === 'custom' ? (
+                <div className="space-y-4">
+                  <div className="bg-amber-50/80 border border-amber-200 rounded-2xl p-3.5 text-xs text-amber-950 leading-relaxed">
+                    <strong>Твій особистий словник.</strong> Додавай сюди будь-які слова із занять чи книг — вони збережені приватно для тебе, і ти можеш тренувати їх на картках, у тесті та правописі.
+                  </div>
+
+                  <form onSubmit={handleAddCustomWord} className="bg-[#F5F3EE] border border-[#E6E2D8] rounded-2xl p-4 space-y-3">
+                    <div className="text-xs font-extrabold text-stone-800">Додати нове слово:</div>
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                      <select
+                        value={newCustomArticle}
+                        onChange={(e) => setNewCustomArticle(e.target.value)}
+                        className="px-3 py-2.5 rounded-xl border border-stone-300 bg-white text-xs font-bold text-stone-800 focus:outline-none focus:border-amber-400"
+                      >
+                        <option value="">Без артикля</option>
+                        <option value="der">der</option>
+                        <option value="die">die</option>
+                        <option value="das">das</option>
+                      </select>
+                      <input
+                        type="text"
+                        required
+                        maxLength={60}
+                        value={newCustomWord}
+                        onChange={(e) => setNewCustomWord(e.target.value)}
+                        placeholder="Німецьке слово..."
+                        className="sm:col-span-2 px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-xs font-bold text-stone-900 focus:outline-none focus:border-amber-400"
+                      />
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                      <input
+                        type="text"
+                        required
+                        maxLength={100}
+                        value={newCustomTranslation}
+                        onChange={(e) => setNewCustomTranslation(e.target.value)}
+                        placeholder="Переклад українською..."
+                        className="px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-xs text-stone-900 focus:outline-none focus:border-amber-400"
+                      />
+                      <input
+                        type="text"
+                        maxLength={160}
+                        value={newCustomExample}
+                        onChange={(e) => setNewCustomExample(e.target.value)}
+                        placeholder="Приклад речення (необов’язково)..."
+                        className="px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-xs text-stone-700 focus:outline-none focus:border-amber-400"
+                      />
+                    </div>
+                    <button
+                      type="submit"
+                      disabled={!newCustomWord.trim() || !newCustomTranslation.trim()}
+                      className="w-full py-3 rounded-xl bg-[#0F2922] hover:bg-emerald-950 disabled:opacity-40 text-white font-extrabold text-xs flex items-center justify-center gap-1.5 transition"
+                    >
+                      <Plus className="w-4 h-4 text-amber-400" /> Зберегти у мій словник
+                    </button>
+                  </form>
+
+                  {customWords.length > 0 && (
+                    <div className="grid grid-cols-3 gap-2">
+                      <button
+                        type="button"
+                        onClick={() => handleStartCustomPractice('cards')}
+                        className="py-2.5 px-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-stone-950 font-black text-xs transition"
+                      >
+                        Картки ({customWords.length})
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleStartCustomPractice('quiz')}
+                        className="py-2.5 px-3 rounded-xl bg-[#0F2922] hover:bg-emerald-950 text-white font-bold text-xs transition"
+                      >
+                        Тест
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleStartCustomPractice('spelling')}
+                        className="py-2.5 px-3 rounded-xl bg-[#0F2922] hover:bg-emerald-950 text-white font-bold text-xs transition"
+                      >
+                        Правопис
+                      </button>
+                    </div>
+                  )}
+
+                  {customWords.length === 0 ? (
+                    <p className="text-xs text-stone-400 bg-[#F5F3EE] border border-[#E6E2D8] rounded-2xl p-8 text-center">
+                      У твоєму приватному словнику поки немає слів. Додай перше слово у формі вище!
+                    </p>
+                  ) : (
+                    <div className="divide-y divide-stone-100 border border-[#E6E2D8] rounded-2xl bg-[#F5F3EE]/50">
+                      {customWords.map((cw) => (
+                        <div key={cw.id} className="flex items-center justify-between gap-2 px-4 py-3 text-xs">
+                          <div className="min-w-0">
+                            <div className="font-extrabold text-stone-900 truncate">
+                              {cw.article ? `${cw.article} ` : ''}{cw.word}
+                              <span className="font-normal text-stone-500 ml-1.5">— {cw.translation}</span>
+                            </div>
+                            {cw.example && <div className="text-[11px] text-stone-400 truncate">«{cw.example}»</div>}
+                          </div>
+                          <div className="flex items-center gap-1.5 shrink-0">
+                            <button
+                              type="button"
+                              onClick={() => speakGerman(cw.word, cw.article)}
+                              className="p-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 transition"
+                              title="Прослухати"
+                            >
+                              <Volume2 className="w-3.5 h-3.5" />
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => handleDeleteCustomWord(cw.id)}
+                              className="p-1.5 rounded-lg bg-white hover:bg-rose-50 text-stone-400 hover:text-rose-600 border border-stone-200 transition"
+                              title="Видалити слово"
+                            >
+                              <Trash2 className="w-3.5 h-3.5" />
+                            </button>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              ) : (
+                <>
+                  {learnedWordsList.length > 0 && (
+                    <button
+                      type="button"
+                      onClick={handleStartLearnedQuizFromProfile}
+                      className="w-full py-3 px-4 rounded-xl bg-amber-400 hover:bg-amber-300 text-stone-950 font-black text-xs sm:text-sm flex items-center justify-center gap-2 transition shadow-xs"
+                    >
+                      <BrainCircuit className="w-4 h-4" />
+                      <span>
+                        Тренувати лише вивчені (Тест{dictLevelFilter !== 'ALL' ? ` • ${dictLevelFilter}` : ''})
+                      </span>
+                    </button>
+                  )}
+
+                  <div className="flex flex-col sm:flex-row gap-2.5">
+                    <div className="relative flex-1">
+                      <Search className="w-4 h-4 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                      <input
+                        type="text"
+                        value={dictSearch}
+                        onChange={(e) => setDictSearch(e.target.value)}
+                        placeholder="Пошук слова або перекладу..."
+                        className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-stone-200 text-xs focus:outline-none focus:border-amber-400"
+                      />
+                    </div>
+                    <div className="flex items-center gap-1 overflow-x-auto">
+                      {['ALL', ...LEVELS].map((lvl) => (
+                        <button
+                          key={lvl}
+                          type="button"
+                          onClick={() => setDictLevelFilter(lvl)}
+                          className={`px-3 py-2 rounded-xl text-xs font-extrabold transition shrink-0 ${
+                            dictLevelFilter === lvl
+                              ? 'bg-[#0F2922] text-white'
+                              : 'bg-stone-100 text-stone-600 hover:bg-stone-200'
+                          }`}
+                        >
+                          {lvl === 'ALL' ? 'Усі' : lvl}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  {learnedWordsList.length === 0 ? (
+                    <p className="text-xs text-stone-400 bg-[#F5F3EE] border border-[#E6E2D8] rounded-2xl p-8 text-center">
+                      Ти ще не додав вивчених слів. Натискай «Знаю» або проходь тести у розділі «Лексика».
+                    </p>
+                  ) : filteredDictionaryWords.length === 0 ? (
+                    <p className="text-xs text-stone-400 bg-[#F5F3EE] border border-[#E6E2D8] rounded-2xl p-8 text-center">
+                      За твоїм запитом слів не знайдено.
+                    </p>
+                  ) : (
+                    <div className="divide-y divide-stone-100 border border-[#E6E2D8] rounded-2xl bg-[#F5F3EE]/50">
+                      {filteredDictionaryWords.map((w) => (
+                        <div key={w.id} className="flex items-center justify-between gap-2 px-4 py-3 text-xs">
+                          <div className="min-w-0">
+                            <span className="font-extrabold text-stone-900">
+                              {w.article ? `${w.article} ` : ''}{w.word}
+                            </span>
+                            <span className="text-stone-500 ml-1.5">— {w.translation}</span>
+                          </div>
+                          <div className="flex items-center gap-1.5 shrink-0">
+                            <button
+                              type="button"
+                              onClick={() => speakGerman(w.word, w.article)}
+                              className="p-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 transition"
+                              title="Повторити вимову"
+                            >
+                              <Volume2 className="w-3.5 h-3.5" />
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setDailyMixItems([]);
+                                setActiveNav('vocabulary');
+                                setPracticeAllLearnedMode(false);
+                                setPracticeCustomMode(false);
+                                setSelectedLevel(w.level);
+                                setSelectedCategory(w.category);
+                                setReviewLearnedInModule(true);
+                                setMode('cards');
+                                setCurrentIndex(0);
+                                setIsFlipped(false);
+                              }}
+                              className="px-2.5 py-1 rounded-lg bg-white hover:bg-stone-100 border border-stone-200 text-[10px] font-bold text-stone-700 transition"
+                            >
+                              Повторити
+                            </button>
+                            <span className={`px-2 py-0.5 rounded-md border text-[10px] font-extrabold ${(LEVEL_STYLES[w.level] || LEVEL_STYLES.A1).badge}`}>
+                              {w.level}
+                            </span>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </>
+              )}
+            </section>
+          )}
+
+          {/* ========================================================= */}
+          {/* РОЗДІЛ 4: ДОСЯГНЕННЯ (46 АЧІВОК)                          */}
+          {/* ========================================================= */}
+          {dailyMixItems.length === 0 && activeNav === 'achievements' && (
+            <section className="bg-white border border-[#E6E2D8] rounded-3xl p-5 sm:p-6 shadow-xs space-y-5">
+              {nextAchievement ? (
+                <div className="bg-amber-50 border border-amber-200 rounded-2xl p-4 space-y-2">
+                  <div className="flex items-center justify-between text-xs sm:text-sm">
+                    <span className="font-extrabold text-amber-950">
+                      Найближча ачівка: {nextAchievement.icon} {nextAchievement.title}
+                    </span>
+                    <span className="font-extrabold text-amber-800">
+                      {nextAchievement.current} / {nextAchievement.target} ({nextAchievement.percent}%)
+                    </span>
+                  </div>
+                  <div className="w-full h-2.5 rounded-full bg-amber-200 overflow-hidden">
+                    <div className="h-full bg-amber-500 rounded-full transition-all" style={{ width: `${nextAchievement.percent}%` }} />
+                  </div>
+                  <p className="text-xs text-amber-900">{nextAchievement.desc}</p>
+                </div>
+              ) : (
+                <div className="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 text-center text-xs sm:text-sm font-extrabold text-emerald-900">
+                  Усі {userAchievements.length} досягнень відкрито!
+                </div>
+              )}
+
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  {[
+                    { id: 'all', label: `Усі (${userAchievements.length})` },
+                    { id: 'unlocked', label: `Відкриті (${unlockedCount})` },
+                    { id: 'locked', label: `Закриті (${userAchievements.length - unlockedCount})` },
+                  ].map((tab) => (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      onClick={() => setAchFilter(tab.id)}
+                      className={`px-3.5 py-1.5 rounded-full text-xs font-extrabold transition ${
+                        achFilter === tab.id
+                          ? 'bg-[#0F2922] text-white'
+                          : 'bg-stone-100 text-stone-600 hover:bg-stone-200'
+                      }`}
+                    >
+                      {tab.label}
+                    </button>
+                  ))}
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setShowShareModal(true)}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs font-extrabold transition"
+                >
+                  <Share2 className="w-3.5 h-3.5" /> Поділитися
+                </button>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                {filteredAchievements.map((ach) => (
+                  <div
+                    key={ach.id}
+                    className={`flex items-center gap-3.5 p-3.5 rounded-2xl border text-left ${
+                      ach.unlocked
+                        ? 'bg-amber-50/80 border-amber-200 text-stone-900'
+                        : 'bg-[#F5F3EE]/70 border-[#E6E2D8] text-stone-400 opacity-75'
+                    }`}
+                  >
+                    <span className="text-2xl shrink-0">{ach.unlocked ? ach.icon : '🔒'}</span>
+                    <div className="min-w-0 flex-1">
+                      <div className="text-xs sm:text-sm font-extrabold truncate">{ach.title}</div>
+                      <div className="text-[11px] leading-snug">{ach.desc}</div>
+                      {!ach.unlocked && ach.target > 1 && (
+                        <div className="text-[10px] font-bold text-stone-500 mt-1">
+                          Прогрес: {ach.current} / {ach.target}
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {/* ========================================================= */}
+          {/* РОЗДІЛ 5: ГРАМАТИКА A1–B2                                 */}
+          {/* ========================================================= */}
+          {dailyMixItems.length === 0 && activeNav === 'grammar' && (
+            <div className="space-y-5">
+              {!activeGrammarLesson ? (
+                <>
+                  <section className="bg-white p-5 rounded-3xl border border-[#E6E2D8] shadow-xs space-y-4">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div>
+                        <h2 className="text-sm font-extrabold uppercase tracking-wider text-stone-400">Курс граматики німецької</h2>
+                        <p className="text-xs text-stone-600 mt-0.5">
+                          Структуровані правила + розкривні таблиці + інтерактивна практика та фінальні іспити
+                        </p>
+                      </div>
+                      <span className="text-xs font-extrabold px-3 py-1 rounded-full bg-emerald-50 text-emerald-900 border border-emerald-200">
+                        Засвоєно: {completedGrammarIds.length} з {GRAMMAR_LESSONS.length}
+                      </span>
+                    </div>
+
+                    <div className="grid grid-cols-4 gap-2.5">
+                      {LEVELS.map((lvl) => {
+                        const active = grammarLevel === lvl;
+                        const theme = LEVEL_STYLES[lvl] || LEVEL_STYLES.A1;
+                        const countInLvl = GRAMMAR_LESSONS.filter((l) => l.level === lvl).length;
+                        return (
+                          <button
+                            key={lvl}
+                            type="button"
+                            onClick={() => setGrammarLevel(lvl)}
+                            className={`relative py-2.5 px-2 rounded-2xl transition flex flex-col items-center justify-center border-2 ${
+                              active ? theme.activeBtn : theme.idleBtn
+                            }`}
+                          >
+                            <span className="font-extrabold text-base sm:text-lg leading-tight">{lvl}</span>
+                            <span className={`text-[10px] font-bold ${active ? 'opacity-90' : 'opacity-75'}`}>
+                              {countInLvl > 0 ? `${countInLvl} тем` : 'Скоро'}
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </section>
+
                   <section className="space-y-3">
                     {levelGrammarLessons.map((lesson) => {
                       const isDone = completedGrammarIds.includes(lesson.id);
@@ -2591,22 +3482,22 @@ export default function App() {
                             isDone
                               ? 'border-emerald-300 bg-emerald-50/30 hover:border-emerald-400'
                               : isFinal
-                                ? 'border-amber-400 bg-gradient-to-r from-amber-50/70 to-white hover:border-amber-500 shadow-sm'
+                                ? 'border-amber-400 bg-gradient-to-r from-amber-50/80 to-white hover:border-amber-500 shadow-xs'
                                 : isLocked
-                                  ? 'border-slate-200 opacity-85 hover:border-amber-300'
-                                  : 'border-slate-200 hover:border-slate-900 shadow-xs'
+                                  ? 'border-[#E6E2D8] opacity-85 hover:border-amber-300'
+                                  : 'border-[#E6E2D8] hover:border-[#0F2922] shadow-2xs'
                           }`}
                         >
                           <div className="flex items-start gap-3.5 min-w-0">
                             <div
                               className={`w-10 h-10 rounded-xl font-extrabold text-sm flex items-center justify-center shrink-0 ${
                                 isDone
-                                  ? 'bg-emerald-600 text-white'
+                                  ? 'bg-emerald-700 text-white'
                                   : isFinal
-                                    ? 'bg-amber-500 text-slate-950'
+                                    ? 'bg-amber-400 text-stone-950'
                                     : isLocked
-                                      ? 'bg-slate-100 text-slate-400'
-                                      : 'bg-slate-900 text-amber-400'
+                                      ? 'bg-stone-100 text-stone-400'
+                                      : 'bg-[#0F2922] text-amber-400'
                               }`}
                             >
                               {isDone ? <Check className="w-5 h-5" /> : isFinal ? '🎓' : lesson.order}
@@ -2614,41 +3505,41 @@ export default function App() {
 
                             <div className="min-w-0 space-y-1">
                               <div className="flex items-center gap-2 flex-wrap">
-                                <h3 className="text-sm sm:text-base font-extrabold text-slate-900">
+                                <h3 className="text-sm sm:text-base font-extrabold text-stone-900">
                                   {lesson.title}
                                 </h3>
                                 {lesson.isFree ? (
-                                  <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">
+                                  <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-900 text-[10px] font-extrabold">
                                     Безкоштовно
                                   </span>
                                 ) : (
-                                  <span className="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10px] font-extrabold inline-flex items-center gap-1">
+                                  <span className="px-2 py-0.5 rounded-full bg-amber-100 text-amber-950 text-[10px] font-extrabold inline-flex items-center gap-1">
                                     <Crown className="w-2.5 h-2.5" /> PRO
                                   </span>
                                 )}
                                 {isFinal && (
-                                  <span className="px-2 py-0.5 rounded-full bg-slate-900 text-amber-300 text-[10px] font-extrabold">
+                                  <span className="px-2 py-0.5 rounded-full bg-[#0F2922] text-amber-300 text-[10px] font-extrabold">
                                     Фінальний іспит
                                   </span>
                                 )}
                                 {isDone && (
-                                  <span className="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-bold">
+                                  <span className="px-2 py-0.5 rounded-full bg-emerald-700 text-white text-[10px] font-bold">
                                     Засвоєно ✓
                                   </span>
                                 )}
                               </div>
-                              <p className="text-[11px] font-semibold text-slate-400">{lesson.germanTitle}</p>
-                              <p className="text-xs text-slate-600 leading-snug">{lesson.goal}</p>
+                              <p className="text-[11px] font-semibold text-stone-400">{lesson.germanTitle}</p>
+                              <p className="text-xs text-stone-600 leading-snug">{lesson.goal}</p>
                             </div>
                           </div>
 
                           <div className="shrink-0">
                             {isLocked ? (
-                              <span className="inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-slate-100 text-slate-600 text-xs font-bold">
+                              <span className="inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-stone-100 text-stone-600 text-xs font-bold">
                                 <Lock className="w-3.5 h-3.5" /> PRO
                               </span>
                             ) : (
-                              <span className="inline-flex items-center gap-1 px-3.5 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold">
+                              <span className="inline-flex items-center gap-1 px-3.5 py-2 rounded-xl bg-[#0F2922] text-white text-xs font-bold">
                                 <span>{isDone ? 'Повторити' : isFinal ? 'Скласти іспит' : 'Вчити'}</span>
                                 <ArrowRight className="w-3.5 h-3.5" />
                               </span>
@@ -2658,1234 +3549,1262 @@ export default function App() {
                       );
                     })}
                   </section>
-                )}
-              </>
-            ) : (
-              <section className="bg-white border border-slate-200 rounded-3xl p-5 sm:p-8 shadow-sm space-y-6">
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
-                  <button
-                    type="button"
-                    onClick={() => setActiveGrammarLesson(null)}
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-600 hover:text-slate-900 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 transition"
-                  >
-                    <ArrowLeft className="w-3.5 h-3.5" /> До списку тем
-                  </button>
-
-                  <div className="inline-flex bg-slate-100 p-1 rounded-xl gap-1">
+                </>
+              ) : (
+                <section className="bg-white border border-[#E6E2D8] rounded-3xl p-5 sm:p-8 shadow-xs space-y-6">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-stone-100 pb-4">
                     <button
                       type="button"
-                      onClick={() => setGrammarStep('rule')}
-                      className={`px-3 py-1.5 rounded-lg text-xs font-bold transition ${
-                        grammarStep === 'rule' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600'
-                      }`}
+                      onClick={() => setActiveGrammarLesson(null)}
+                      className="inline-flex items-center gap-1.5 text-xs font-bold text-stone-600 hover:text-stone-900 px-3 py-1.5 rounded-xl bg-stone-100 hover:bg-stone-200 transition"
                     >
-                      1. {activeGrammarLesson.isFinalExam ? 'Інструкція' : 'Правило-шпаргалка'}
+                      <ArrowLeft className="w-3.5 h-3.5" /> До списку тем
                     </button>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setGrammarStep('practice');
-                        setGrammarChecked(null);
-                      }}
-                      className={`px-3 py-1.5 rounded-lg text-xs font-bold transition ${
-                        grammarStep === 'practice' || grammarStep === 'done'
-                          ? 'bg-white text-slate-900 shadow-xs'
-                          : 'text-slate-600'
-                      }`}
-                    >
-                      2. Практика ({grammarQueue.length || activeGrammarLesson.exercises.length})
-                    </button>
-                  </div>
-                </div>
 
-                {grammarStep === 'rule' && (
-                  <div className="space-y-5">
-                    <div>
-                      <span className="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-extrabold">
-                        {activeGrammarLesson.isFinalExam ? `Фінальний іспит • ${activeGrammarLesson.level}` : `Урок ${activeGrammarLesson.order} • ${activeGrammarLesson.level}`}
-                      </span>
-                      <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1.5">
-                        {activeGrammarLesson.title}
-                      </h2>
-                      <p className="text-xs font-semibold text-slate-400">{activeGrammarLesson.germanTitle}</p>
-                    </div>
-
-                    <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-2">
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="text-xs font-extrabold uppercase tracking-wider text-slate-600">
-                          {activeGrammarLesson.isFinalExam ? 'Як працює фінальний іспит' : 'Коротке пояснення правила'}
-                        </span>
-                        <button
-                          type="button"
-                          onClick={() => setShowFullRuleBox((prev) => !prev)}
-                          className="text-xs font-bold text-amber-700 hover:underline"
-                        >
-                          {showFullRuleBox ? 'Згорнути текст' : 'Розгорнути повністю'}
-                        </button>
-                      </div>
-                      <p
-                        className={`text-xs sm:text-sm text-slate-800 leading-relaxed ${
-                          showFullRuleBox ? '' : 'line-clamp-3'
-                        }`}
-                      >
-                        {activeGrammarLesson.ruleSummary}
-                      </p>
-                    </div>
-
-                    {Array.isArray(activeGrammarLesson.tables) && activeGrammarLesson.tables.length > 0 && (
-                      <div className="space-y-2.5">
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="text-xs font-extrabold uppercase tracking-wider text-slate-500">
-                            Таблиці та розбір по пунктах (натисни, щоб відкрити)
-                          </span>
-                          <button
-                            type="button"
-                            onClick={() => {
-                              const allOpen = activeGrammarLesson.tables.every(
-                                (_, i) => openGrammarAccordions[`${activeGrammarLesson.id}_${i}`]
-                              );
-                              const next = {};
-                              activeGrammarLesson.tables.forEach((_, i) => {
-                                next[`${activeGrammarLesson.id}_${i}`] = !allOpen;
-                              });
-                              setOpenGrammarAccordions(next);
-                            }}
-                            className="text-xs font-bold text-slate-600 hover:text-slate-900"
-                          >
-                            Відкрити / закрити всі
-                          </button>
-                        </div>
-
-                        <div className="space-y-2">
-                          {activeGrammarLesson.tables.map((tbl, idx) => {
-                            const accKey = `${activeGrammarLesson.id}_${idx}`;
-                            const isOpen = Boolean(openGrammarAccordions[accKey]);
-
-                            return (
-                              <div
-                                key={accKey}
-                                className="border border-slate-200 rounded-2xl bg-white overflow-hidden shadow-2xs"
-                              >
-                                <button
-                                  type="button"
-                                  onClick={() => toggleGrammarAccordion(accKey)}
-                                  className="w-full px-4 py-3.5 text-left bg-slate-50/80 hover:bg-amber-50/60 transition flex items-center justify-between gap-3"
-                                >
-                                  <div className="min-w-0">
-                                    <div className="text-xs sm:text-sm font-extrabold text-slate-900">
-                                      {tbl.title}
-                                    </div>
-                                    {tbl.subtitle && (
-                                      <div className="text-[11px] text-slate-500 mt-0.5">{tbl.subtitle}</div>
-                                    )}
-                                  </div>
-                                  <span className="text-xs font-extrabold text-amber-800 bg-amber-100 px-2.5 py-1 rounded-lg shrink-0">
-                                    {isOpen ? 'Згорнути −' : 'Відкрити +'}
-                                  </span>
-                                </button>
-
-                                {isOpen && (
-                                  <div className="p-3.5 sm:p-4 space-y-3 border-t border-slate-100">
-                                    {Array.isArray(tbl.headers) && Array.isArray(tbl.rows) && (
-                                      <div className="overflow-x-auto rounded-xl border border-slate-200">
-                                        <table className="w-full text-left border-collapse text-xs">
-                                          <thead>
-                                            <tr className="bg-slate-900 text-white">
-                                              {tbl.headers.map((h, hIdx) => (
-                                                <th key={hIdx} className="px-3 py-2 font-bold whitespace-nowrap">
-                                                  {h}
-                                                </th>
-                                              ))}
-                                            </tr>
-                                          </thead>
-                                          <tbody className="divide-y divide-slate-100">
-                                            {tbl.rows.map((row, rIdx) => (
-                                              <tr key={rIdx} className="odd:bg-white even:bg-slate-50/70">
-                                                {row.map((cell, cIdx) => (
-                                                  <td
-                                                    key={cIdx}
-                                                    className={`px-3 py-2 align-top ${
-                                                      cIdx === 0 ? 'font-bold text-slate-900' : 'text-slate-700'
-                                                    }`}
-                                                  >
-                                                    {cell}
-                                                  </td>
-                                                ))}
-                                              </tr>
-                                            ))}
-                                          </tbody>
-                                        </table>
-                                      </div>
-                                    )}
-
-                                    {tbl.example && (
-                                      <div className="flex items-center justify-between gap-2 bg-amber-50/70 border border-amber-200/80 rounded-xl px-3 py-2">
-                                        <span className="text-xs text-slate-800 italic">«{tbl.example}»</span>
-                                        {!activeGrammarLesson.isFinalExam && (
-                                          <button
-                                            type="button"
-                                            onClick={() => speakGerman(tbl.example)}
-                                            className="p-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 shrink-0"
-                                            title="Прослухати приклад"
-                                          >
-                                            <Volume2 className="w-3.5 h-3.5" />
-                                          </button>
-                                        )}
-                                      </div>
-                                    )}
-                                  </div>
-                                )}
-                              </div>
-                            );
-                          })}
-                        </div>
-                      </div>
-                    )}
-
-                    {Array.isArray(activeGrammarLesson.visualFormula) && activeGrammarLesson.visualFormula.length > 0 && (
-                      <div className="space-y-2.5">
-                        <div className="text-xs font-extrabold uppercase tracking-wider text-slate-500">
-                          {activeGrammarLesson.isFinalExam ? 'Умови зарахування' : 'Візуальні формули та приклади'}
-                        </div>
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                          {activeGrammarLesson.visualFormula.map((item, idx) => (
-                            <div
-                              key={idx}
-                              className="p-3.5 rounded-2xl border border-amber-200 bg-amber-50/50 space-y-1.5"
-                            >
-                              <div className="text-[11px] font-extrabold text-amber-900">{item.label}</div>
-                              <div className="text-xs font-mono font-bold text-slate-900 bg-white px-2.5 py-1.5 rounded-lg border border-amber-100 whitespace-pre-line">
-                                {item.formula}
-                              </div>
-                              <div className="flex items-center justify-between gap-2 pt-0.5">
-                                <span className="text-xs text-slate-700 italic">«{item.example}»</span>
-                                {!activeGrammarLesson.isFinalExam && (
-                                  <button
-                                    type="button"
-                                    onClick={() => speakGerman(item.example)}
-                                    className="p-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 shrink-0"
-                                    title="Прослухати приклад"
-                                  >
-                                    <Volume2 className="w-3.5 h-3.5" />
-                                  </button>
-                                )}
-                              </div>
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-                    )}
-
-                    <div className="bg-rose-50/80 border border-rose-200 rounded-2xl p-4 space-y-1">
-                      <div className="text-xs font-extrabold text-rose-900">
-                        ⚠️ Типова пастка для українців
-                      </div>
-                      <p className="text-xs sm:text-sm text-rose-950 leading-relaxed">
-                        {activeGrammarLesson.ukrainianTrap}
-                      </p>
-                    </div>
-
-                    {activeGrammarLesson.examTip && (
-                      <div className="bg-sky-50/80 border border-sky-200 rounded-2xl p-4 space-y-1">
-                        <div className="text-xs font-extrabold text-sky-900">
-                          🎓 Фокус на іспиті
-                        </div>
-                        <p className="text-xs sm:text-sm text-sky-950 leading-relaxed">
-                          {activeGrammarLesson.examTip}
-                        </p>
-                      </div>
-                    )}
-
-                    <div className="pt-2 flex justify-end">
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setGrammarQueue([...activeGrammarLesson.exercises]);
-                          setGrammarRemedialTopics([]);
-                          setGrammarStep('practice');
-                          setGrammarExIndex(0);
-                          setGrammarChecked(null);
-                          setGrammarBuiltTokens([]);
-                          setGrammarAnswerInput('');
-                          setGrammarCorrectCount(0);
-                        }}
-                        className="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm flex items-center justify-center gap-2 shadow-sm transition"
-                      >
-                        <span>
-                          {activeGrammarLesson.isFinalExam
-                            ? `Почати фінальний іспит (${activeGrammarLesson.exercises.length} завдань)`
-                            : `Зрозуміло, перейти до вправ (${activeGrammarLesson.exercises.length})`}
-                        </span>
-                        <ArrowRight className="w-4 h-4" />
-                      </button>
-                    </div>
-                  </div>
-                )}
-
-                {grammarStep === 'practice' && currentGrammarExercise && (
-                  <div className="space-y-5">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <div className="flex items-center gap-2">
-                        <span className="text-xs font-extrabold text-slate-500">
-                          Завдання <strong className="text-slate-900">{grammarExIndex + 1}</strong> з {grammarQueue.length}
-                        </span>
-                        {currentGrammarExercise.isRemedial && (
-                          <span className="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10px] font-extrabold">
-                            🔄 Додаткове відпрацювання
-                          </span>
-                        )}
-                      </div>
+                    <div className="inline-flex bg-[#F5F3EE] p-1 rounded-xl gap-1">
                       <button
                         type="button"
                         onClick={() => setGrammarStep('rule')}
-                        className="text-xs font-bold text-amber-700 hover:underline"
+                        className={`px-3 py-1.5 rounded-lg text-xs font-bold transition ${
+                          grammarStep === 'rule' ? 'bg-white text-stone-900 shadow-2xs' : 'text-stone-600'
+                        }`}
                       >
-                        📖 Підглянути в правило
+                        1. {activeGrammarLesson.isFinalExam ? 'Інструкція' : 'Правило-шпаргалка'}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setGrammarStep('practice');
+                          setGrammarChecked(null);
+                        }}
+                        className={`px-3 py-1.5 rounded-lg text-xs font-bold transition ${
+                          grammarStep === 'practice' || grammarStep === 'done'
+                            ? 'bg-white text-stone-900 shadow-2xs'
+                            : 'text-stone-600'
+                        }`}
+                      >
+                        2. Практика ({grammarQueue.length || activeGrammarLesson.exercises.length})
                       </button>
                     </div>
+                  </div>
 
-                    <div className="w-full h-2 rounded-full bg-slate-100 overflow-hidden">
-                      <div
-                        className="h-full bg-emerald-500 rounded-full transition-all"
-                        style={{
-                          width: `${Math.round(((grammarExIndex + 1) / Math.max(grammarQueue.length, 1)) * 100)}%`,
-                        }}
-                      />
-                    </div>
-
-                    <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5">
-                      <span className="inline-block px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-700 text-[10px] font-extrabold uppercase mb-2">
-                        {currentGrammarExercise.type === 'builder'
-                          ? 'Конструктор речення'
-                          : currentGrammarExercise.type === 'fill'
-                            ? 'Впиши форму'
-                            : 'Обери варіант'}
-                      </span>
-                      <h3 className="text-base sm:text-lg font-extrabold text-slate-900 leading-snug">
-                        {currentGrammarExercise.prompt}
-                      </h3>
-                    </div>
-
-                    {currentGrammarExercise.type === 'choice' && (
-                      <div className="space-y-2.5">
-                        {currentGrammarExercise.options.map((opt, idx) => {
-                          const isSelected = grammarChecked?.userAnswer === opt;
-                          const isRight = opt === currentGrammarExercise.answer;
-                          let style = 'bg-white border-slate-200 hover:border-slate-400 text-slate-800';
-                          if (grammarChecked) {
-                            if (isRight) style = 'bg-emerald-50 border-emerald-500 text-emerald-950 font-bold';
-                            else if (isSelected) style = 'bg-rose-50 border-rose-500 text-rose-950';
-                            else style = 'bg-slate-50 border-slate-200 opacity-50';
-                          }
-                          return (
-                            <button
-                              key={idx}
-                              type="button"
-                              disabled={Boolean(grammarChecked)}
-                              onClick={() => handleCheckGrammarExercise(opt)}
-                              className={`w-full p-4 rounded-2xl border-2 text-left text-sm transition flex items-center justify-between ${style}`}
-                            >
-                              <span>{opt}</span>
-                              {grammarChecked && isRight && <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />}
-                              {grammarChecked && isSelected && !isRight && <XCircle className="w-5 h-5 text-rose-600 shrink-0" />}
-                            </button>
-                          );
-                        })}
+                  {grammarStep === 'rule' && (
+                    <div className="space-y-5">
+                      <div>
+                        <span className="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900 text-[11px] font-extrabold">
+                          {activeGrammarLesson.isFinalExam ? `Фінальний іспит • ${activeGrammarLesson.level}` : `Урок ${activeGrammarLesson.order} • ${activeGrammarLesson.level}`}
+                        </span>
+                        <h2 className="text-xl sm:text-2xl font-extrabold text-stone-900 mt-1.5">
+                          {activeGrammarLesson.title}
+                        </h2>
+                        <p className="text-xs font-semibold text-stone-400">{activeGrammarLesson.germanTitle}</p>
                       </div>
-                    )}
 
-                    {currentGrammarExercise.type === 'builder' && (
-                      <div className="space-y-4">
-                        <div className="min-h-[64px] p-3.5 rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50/70 flex flex-wrap items-center gap-2">
-                          {grammarBuiltTokens.length === 0 ? (
-                            <span className="text-xs text-slate-400">Натискай на слова нижче, щоб зібрати речення...</span>
-                          ) : (
-                            grammarBuiltTokens.map((tok) => (
-                              <button
-                                key={tok.id}
-                                type="button"
-                                disabled={Boolean(grammarChecked)}
-                                onClick={() =>
-                                  setGrammarBuiltTokens((prev) => prev.filter((item) => item.id !== tok.id))
-                                }
-                                className="px-3.5 py-2 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-bold shadow-xs hover:bg-slate-700 transition"
+                      <div className="bg-[#F5F3EE] border border-[#E6E2D8] rounded-2xl p-4 space-y-2">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="text-xs font-extrabold uppercase tracking-wider text-stone-600">
+                            {activeGrammarLesson.isFinalExam ? 'Як працює фінальний іспит' : 'Пояснення правила'}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => setShowFullRuleBox((prev) => !prev)}
+                            className="text-xs font-bold text-amber-700 hover:underline"
+                          >
+                            {showFullRuleBox ? 'Згорнути текст' : 'Розгорнути повністю'}
+                          </button>
+                        </div>
+                        <p
+                          className={`text-xs sm:text-sm text-stone-800 leading-relaxed ${
+                            showFullRuleBox ? '' : 'line-clamp-3'
+                          }`}
+                        >
+                          {activeGrammarLesson.ruleSummary}
+                        </p>
+                      </div>
+
+                      {Array.isArray(activeGrammarLesson.tables) && activeGrammarLesson.tables.length > 0 && (
+                        <div className="space-y-2.5">
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="text-xs font-extrabold uppercase tracking-wider text-stone-500">
+                              Таблиці та розбір по пунктах (натисни, щоб відкрити)
+                            </span>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                const allOpen = activeGrammarLesson.tables.every(
+                                  (_, i) => openGrammarAccordions[`${activeGrammarLesson.id}_${i}`]
+                                );
+                                const next = {};
+                                activeGrammarLesson.tables.forEach((_, i) => {
+                                  next[`${activeGrammarLesson.id}_${i}`] = !allOpen;
+                                });
+                                setOpenGrammarAccordions(next);
+                              }}
+                              className="text-xs font-bold text-stone-600 hover:text-stone-900"
+                            >
+                              Відкрити / закрити всі
+                            </button>
+                          </div>
+
+                          <div className="space-y-2">
+                            {activeGrammarLesson.tables.map((tbl, idx) => {
+                              const accKey = `${activeGrammarLesson.id}_${idx}`;
+                              const isOpen = Boolean(openGrammarAccordions[accKey]);
+
+                              return (
+                                <div
+                                  key={accKey}
+                                  className="border border-[#E6E2D8] rounded-2xl bg-white overflow-hidden shadow-2xs"
+                                >
+                                  <button
+                                    type="button"
+                                    onClick={() => toggleGrammarAccordion(accKey)}
+                                    className="w-full px-4 py-3.5 text-left bg-[#F5F3EE]/70 hover:bg-amber-50/70 transition flex items-center justify-between gap-3"
+                                  >
+                                    <div className="min-w-0">
+                                      <div className="text-xs sm:text-sm font-extrabold text-stone-900">
+                                        {tbl.title}
+                                      </div>
+                                      {tbl.subtitle && (
+                                        <div className="text-[11px] text-stone-500 mt-0.5">{tbl.subtitle}</div>
+                                      )}
+                                    </div>
+                                    <span className="text-xs font-extrabold text-amber-900 bg-amber-100 px-2.5 py-1 rounded-lg shrink-0">
+                                      {isOpen ? 'Згорнути −' : 'Відкрити +'}
+                                    </span>
+                                  </button>
+
+                                  {isOpen && (
+                                    <div className="p-3.5 sm:p-4 space-y-3 border-t border-stone-100">
+                                      {Array.isArray(tbl.headers) && Array.isArray(tbl.rows) && (
+                                        <div className="overflow-x-auto rounded-xl border border-[#E6E2D8]">
+                                          <table className="w-full text-left border-collapse text-xs">
+                                            <thead>
+                                              <tr className="bg-[#0F2922] text-white">
+                                                {tbl.headers.map((h, hIdx) => (
+                                                  <th key={hIdx} className="px-3 py-2 font-bold whitespace-nowrap">
+                                                    {h}
+                                                  </th>
+                                                ))}
+                                              </tr>
+                                            </thead>
+                                            <tbody className="divide-y divide-stone-100">
+                                              {tbl.rows.map((row, rIdx) => (
+                                                <tr key={rIdx} className="odd:bg-white even:bg-[#F5F3EE]/50">
+                                                  {row.map((cell, cIdx) => (
+                                                    <td
+                                                      key={cIdx}
+                                                      className={`px-3 py-2 align-top ${
+                                                        cIdx === 0 ? 'font-bold text-stone-900' : 'text-stone-700'
+                                                      }`}
+                                                    >
+                                                      {cell}
+                                                    </td>
+                                                  ))}
+                                                </tr>
+                                              ))}
+                                            </tbody>
+                                          </table>
+                                        </div>
+                                      )}
+
+                                      {tbl.example && (
+                                        <div className="flex items-center justify-between gap-2 bg-amber-50/70 border border-amber-200/80 rounded-xl px-3 py-2">
+                                          <span className="text-xs text-stone-800 italic">«{tbl.example}»</span>
+                                          {!activeGrammarLesson.isFinalExam && (
+                                            <button
+                                              type="button"
+                                              onClick={() => speakGerman(tbl.example)}
+                                              className="p-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 shrink-0"
+                                              title="Прослухати приклад"
+                                            >
+                                              <Volume2 className="w-3.5 h-3.5" />
+                                            </button>
+                                          )}
+                                        </div>
+                                      )}
+                                    </div>
+                                  )}
+                                </div>
+                              );
+                            })}
+                          </div>
+                        </div>
+                      )}
+
+                      {Array.isArray(activeGrammarLesson.visualFormula) && activeGrammarLesson.visualFormula.length > 0 && (
+                        <div className="space-y-2.5">
+                          <div className="text-xs font-extrabold uppercase tracking-wider text-stone-500">
+                            {activeGrammarLesson.isFinalExam ? 'Умови зарахування' : 'Візуальні формули та приклади'}
+                          </div>
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            {activeGrammarLesson.visualFormula.map((item, idx) => (
+                              <div
+                                key={idx}
+                                className="p-3.5 rounded-2xl border border-amber-200 bg-amber-50/50 space-y-1.5"
                               >
-                                {tok.text}
-                              </button>
-                            ))
+                                <div className="text-[11px] font-extrabold text-amber-900">{item.label}</div>
+                                <div className="text-xs font-mono font-bold text-stone-900 bg-white px-2.5 py-1.5 rounded-lg border border-amber-100 whitespace-pre-line">
+                                  {item.formula}
+                                </div>
+                                <div className="flex items-center justify-between gap-2 pt-0.5">
+                                  <span className="text-xs text-stone-700 italic">«{item.example}»</span>
+                                  {!activeGrammarLesson.isFinalExam && (
+                                    <button
+                                      type="button"
+                                      onClick={() => speakGerman(item.example)}
+                                      className="p-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 shrink-0"
+                                      title="Прослухати приклад"
+                                    >
+                                      <Volume2 className="w-3.5 h-3.5" />
+                                    </button>
+                                  )}
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+
+                      <div className="bg-rose-50/80 border border-rose-200 rounded-2xl p-4 space-y-1">
+                        <div className="text-xs font-extrabold text-rose-900">
+                          ⚠️ Типова пастка для українців
+                        </div>
+                        <p className="text-xs sm:text-sm text-rose-950 leading-relaxed">
+                          {activeGrammarLesson.ukrainianTrap}
+                        </p>
+                      </div>
+
+                      {activeGrammarLesson.examTip && (
+                        <div className="bg-sky-50/80 border border-sky-200 rounded-2xl p-4 space-y-1">
+                          <div className="text-xs font-extrabold text-sky-900">
+                            🎓 Фокус на іспиті
+                          </div>
+                          <p className="text-xs sm:text-sm text-sky-950 leading-relaxed">
+                            {activeGrammarLesson.examTip}
+                          </p>
+                        </div>
+                      )}
+
+                      <div className="pt-2 flex justify-end">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setGrammarQueue([...activeGrammarLesson.exercises]);
+                            setGrammarRemedialTopics([]);
+                            setGrammarStep('practice');
+                            setGrammarExIndex(0);
+                            setGrammarChecked(null);
+                            setGrammarBuiltTokens([]);
+                            setGrammarAnswerInput('');
+                            setGrammarCorrectCount(0);
+                          }}
+                          className="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-sm flex items-center justify-center gap-2 shadow-sm transition"
+                        >
+                          <span>
+                            {activeGrammarLesson.isFinalExam
+                              ? `Почати фінальний іспит (${activeGrammarLesson.exercises.length} завдань)`
+                              : `Зрозуміло, перейти до вправ (${activeGrammarLesson.exercises.length})`}
+                          </span>
+                          <ArrowRight className="w-4 h-4" />
+                        </button>
+                      </div>
+                    </div>
+                  )}
+
+                  {grammarStep === 'practice' && currentGrammarExercise && (
+                    <div className="space-y-5">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div className="flex items-center gap-2">
+                          <span className="text-xs font-extrabold text-stone-500">
+                            Завдання <strong className="text-stone-900">{grammarExIndex + 1}</strong> з {grammarQueue.length}
+                          </span>
+                          {currentGrammarExercise.isRemedial && (
+                            <span className="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10px] font-extrabold">
+                              🔄 Додаткове відпрацювання
+                            </span>
                           )}
                         </div>
+                        <button
+                          type="button"
+                          onClick={() => setGrammarStep('rule')}
+                          className="text-xs font-bold text-amber-700 hover:underline"
+                        >
+                          📖 Підглянути в правило
+                        </button>
+                      </div>
 
-                        <div className="flex flex-wrap items-center gap-2">
-                          {shuffledBuilderTokens.map((tok) => {
-                            const used = grammarBuiltTokens.some((item) => item.id === tok.id);
+                      <div className="w-full h-2 rounded-full bg-stone-100 overflow-hidden">
+                        <div
+                          className="h-full bg-emerald-600 rounded-full transition-all"
+                          style={{
+                            width: `${Math.round(((grammarExIndex + 1) / Math.max(grammarQueue.length, 1)) * 100)}%`,
+                          }}
+                        />
+                      </div>
+
+                      <div className="bg-[#F5F3EE] border border-[#E6E2D8] rounded-2xl p-4 sm:p-5">
+                        <span className="inline-block px-2.5 py-0.5 rounded-full bg-stone-200 text-stone-700 text-[10px] font-extrabold uppercase mb-2">
+                          {currentGrammarExercise.type === 'builder'
+                            ? 'Конструктор речення'
+                            : currentGrammarExercise.type === 'fill'
+                              ? 'Впиши форму'
+                              : 'Обери варіант'}
+                        </span>
+                        <h3 className="text-base sm:text-lg font-extrabold text-stone-900 leading-snug">
+                          {currentGrammarExercise.prompt}
+                        </h3>
+                      </div>
+
+                      {currentGrammarExercise.type === 'choice' && (
+                        <div className="space-y-2.5">
+                          {currentGrammarExercise.options.map((opt, idx) => {
+                            const isSelected = grammarChecked?.userAnswer === opt;
+                            const isRight = opt === currentGrammarExercise.answer;
+                            let style = 'bg-white border-stone-200 hover:border-stone-400 text-stone-800';
+                            if (grammarChecked) {
+                              if (isRight) style = 'bg-emerald-50 border-emerald-500 text-emerald-950 font-bold';
+                              else if (isSelected) style = 'bg-rose-50 border-rose-500 text-rose-950';
+                              else style = 'bg-stone-50 border-stone-200 opacity-50';
+                            }
                             return (
                               <button
-                                key={tok.id}
+                                key={idx}
                                 type="button"
-                                disabled={used || Boolean(grammarChecked)}
-                                onClick={() => setGrammarBuiltTokens((prev) => [...prev, tok])}
-                                className={`px-3.5 py-2 rounded-xl border-2 text-xs sm:text-sm font-bold transition ${
-                                  used
-                                    ? 'bg-slate-100 border-slate-200 text-slate-300 cursor-not-allowed'
-                                    : 'bg-white border-slate-300 hover:border-amber-400 text-slate-800 shadow-2xs'
-                                }`}
+                                disabled={Boolean(grammarChecked)}
+                                onClick={() => handleCheckGrammarExercise(opt)}
+                                className={`w-full p-4 rounded-2xl border-2 text-left text-sm transition flex items-center justify-between ${style}`}
                               >
-                                {tok.text}
+                                <span>{opt}</span>
+                                {grammarChecked && isRight && <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />}
+                                {grammarChecked && isSelected && !isRight && <XCircle className="w-5 h-5 text-rose-600 shrink-0" />}
                               </button>
                             );
                           })}
                         </div>
+                      )}
 
-                        {!grammarChecked && (
-                          <div className="flex items-center gap-2.5 pt-1">
+                      {currentGrammarExercise.type === 'builder' && (
+                        <div className="space-y-4">
+                          <div className="min-h-[64px] p-3.5 rounded-2xl border-2 border-dashed border-stone-300 bg-[#F5F3EE] flex flex-wrap items-center gap-2">
+                            {grammarBuiltTokens.length === 0 ? (
+                              <span className="text-xs text-stone-400">Натискай на слова нижче, щоб зібрати речення...</span>
+                            ) : (
+                              grammarBuiltTokens.map((tok) => (
+                                <button
+                                  key={tok.id}
+                                  type="button"
+                                  disabled={Boolean(grammarChecked)}
+                                  onClick={() =>
+                                    setGrammarBuiltTokens((prev) => prev.filter((item) => item.id !== tok.id))
+                                  }
+                                  className="px-3.5 py-2 rounded-xl bg-[#0F2922] text-white text-xs sm:text-sm font-bold shadow-xs hover:bg-emerald-950 transition"
+                                >
+                                  {tok.text}
+                                </button>
+                              ))
+                            )}
+                          </div>
+
+                          <div className="flex flex-wrap items-center gap-2">
+                            {shuffledBuilderTokens.map((tok) => {
+                              const used = grammarBuiltTokens.some((item) => item.id === tok.id);
+                              return (
+                                <button
+                                  key={tok.id}
+                                  type="button"
+                                  disabled={used || Boolean(grammarChecked)}
+                                  onClick={() => setGrammarBuiltTokens((prev) => [...prev, tok])}
+                                  className={`px-3.5 py-2 rounded-xl border-2 text-xs sm:text-sm font-bold transition ${
+                                    used
+                                      ? 'bg-stone-100 border-stone-200 text-stone-300 cursor-not-allowed'
+                                      : 'bg-white border-stone-300 hover:border-amber-400 text-stone-800 shadow-2xs'
+                                  }`}
+                                >
+                                  {tok.text}
+                                </button>
+                              );
+                            })}
+                          </div>
+
+                          {!grammarChecked && (
+                            <div className="flex items-center gap-2.5 pt-1">
+                              <button
+                                type="button"
+                                onClick={() => setGrammarBuiltTokens([])}
+                                disabled={grammarBuiltTokens.length === 0}
+                                className="px-4 py-2.5 rounded-xl border border-stone-300 text-xs font-bold text-stone-600 disabled:opacity-40"
+                              >
+                                Очистити
+                              </button>
+                              <button
+                                type="button"
+                                disabled={grammarBuiltTokens.length === 0}
+                                onClick={() => handleCheckGrammarExercise()}
+                                className="flex-1 py-3 px-5 rounded-xl bg-[#0F2922] hover:bg-emerald-950 disabled:opacity-40 text-white font-bold text-sm transition"
+                              >
+                                Перевірити речення
+                              </button>
+                            </div>
+                          )}
+                        </div>
+                      )}
+
+                      {currentGrammarExercise.type === 'fill' && (
+                        <form
+                          onSubmit={(e) => {
+                            e.preventDefault();
+                            handleCheckGrammarExercise();
+                          }}
+                          className="space-y-3"
+                        >
+                          <input
+                            ref={grammarInputRef}
+                            type="text"
+                            autoComplete="off"
+                            autoCorrect="off"
+                            spellCheck="false"
+                            disabled={Boolean(grammarChecked)}
+                            value={grammarAnswerInput}
+                            onChange={(e) => setGrammarAnswerInput(e.target.value)}
+                            placeholder={currentGrammarExercise.placeholder || 'Введи відповідь...'}
+                            className="w-full px-4 py-3.5 rounded-2xl border-2 border-stone-200 focus:border-amber-400 focus:outline-none text-base font-bold text-stone-900 bg-[#F5F3EE]"
+                          />
+
+                          {!grammarChecked && (
+                            <>
+                              <div className="flex flex-wrap items-center gap-1.5">
+                                <span className="text-[11px] text-stone-400 mr-1">Умлаути:</span>
+                                {UMLAUT_CHARS.map((char) => (
+                                  <button
+                                    key={char}
+                                    type="button"
+                                    onClick={() => handleInsertGrammarUmlaut(char)}
+                                    className="w-8 h-8 rounded-lg bg-stone-100 hover:bg-amber-100 border border-stone-200 text-sm font-bold text-stone-700"
+                                  >
+                                    {char}
+                                  </button>
+                                ))}
+                              </div>
+                              <button
+                                type="submit"
+                                disabled={!grammarAnswerInput.trim()}
+                                className="w-full py-3 px-5 rounded-xl bg-[#0F2922] hover:bg-emerald-950 disabled:opacity-40 text-white font-bold text-sm transition"
+                              >
+                                Перевірити відповідь
+                              </button>
+                            </>
+                          )}
+                        </form>
+                      )}
+
+                      {grammarChecked && (
+                        <div
+                          className={`p-4 rounded-2xl border-2 space-y-2.5 ${
+                            grammarChecked.isCorrect
+                              ? 'bg-emerald-50 border-emerald-400 text-emerald-950'
+                              : 'bg-rose-50 border-rose-400 text-rose-950'
+                          }`}
+                        >
+                          <div className="flex items-center justify-between gap-2">
+                            <div className="flex items-center gap-2 font-extrabold text-sm">
+                              {grammarChecked.isCorrect ? (
+                                <>
+                                  <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
+                                  <span>Правильно! +10 XP • +10 🪙</span>
+                                </>
+                              ) : (
+                                <>
+                                  <XCircle className="w-5 h-5 text-rose-600 shrink-0" />
+                                  <span>Правильна відповідь: «{currentGrammarExercise.answer}»</span>
+                                </>
+                              )}
+                            </div>
                             <button
                               type="button"
-                              onClick={() => setGrammarBuiltTokens([])}
-                              disabled={grammarBuiltTokens.length === 0}
-                              className="px-4 py-2.5 rounded-xl border border-slate-300 text-xs font-bold text-slate-600 disabled:opacity-40"
+                              onClick={() => speakGerman(currentGrammarExercise.answer)}
+                              className="p-1.5 rounded-lg bg-white/80 hover:bg-white text-stone-700"
                             >
-                              Очистити
-                            </button>
-                            <button
-                              type="button"
-                              disabled={grammarBuiltTokens.length === 0}
-                              onClick={() => handleCheckGrammarExercise()}
-                              className="flex-1 py-3 px-5 rounded-xl bg-slate-900 hover:bg-slate-800 disabled:opacity-40 text-white font-bold text-sm transition"
-                            >
-                              Перевірити речення
+                              <Volume2 className="w-4 h-4" />
                             </button>
                           </div>
-                        )}
+
+                          {!grammarChecked.isCorrect && currentGrammarExercise.sourceLessonId && !currentGrammarExercise.isRemedial && (
+                            <div className="text-xs font-bold text-amber-900 bg-amber-100/90 px-3 py-2 rounded-xl">
+                              🔄 Додано 2 додаткові вправи з теми «{currentGrammarExercise.topicTag}» у кінець цього іспиту!
+                            </div>
+                          )}
+
+                          <p className="text-xs leading-relaxed bg-white/80 p-3 rounded-xl text-stone-800">
+                            💡 <strong>Пояснення:</strong> {currentGrammarExercise.explanation}
+                          </p>
+
+                          <div className="flex justify-end pt-1">
+                            <button
+                              type="button"
+                              onClick={handleNextGrammarExercise}
+                              className="bg-[#0F2922] hover:bg-emerald-950 text-white px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2"
+                            >
+                              <span>
+                                {grammarExIndex + 1 < grammarQueue.length
+                                  ? 'Наступне завдання'
+                                  : 'Завершити урок'}
+                              </span>
+                              <ArrowRight className="w-4 h-4" />
+                            </button>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  )}
+
+                  {grammarStep === 'done' && (
+                    <div className="text-center py-6 space-y-4">
+                      <div className="w-16 h-16 rounded-3xl bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto text-3xl">
+                        🏆
+                      </div>
+                      <div className="space-y-1.5">
+                        <h3 className="text-2xl font-extrabold text-stone-900">
+                          {activeGrammarLesson.isFinalExam ? 'Фінальний іспит завершено' : 'Урок завершено'}: {grammarCorrectCount} з {grammarQueue.length}
+                        </h3>
+                        <p className="text-xs sm:text-sm text-stone-600 max-w-md mx-auto">
+                          {Math.round((grammarCorrectCount / Math.max(grammarQueue.length, 1)) * 100) >= 70
+                            ? 'Тему зараховано як засвоєну! Рухайся до наступної теми або закріпи слова у розділі «Лексика».'
+                            : 'Щоб отримати позначку «Засвоєно ✓», потрібно набрати від 70% правильних відповідей. Переглянь правило ще раз і спробуй знову!'}
+                        </p>
+                      </div>
+
+                      {grammarRemedialTopics.length > 0 && (
+                        <div className="max-w-md mx-auto bg-amber-50 border border-amber-200 rounded-2xl p-4 text-left space-y-1.5">
+                          <div className="text-xs font-extrabold text-amber-950">
+                            🔄 Теми, які ти додатково закріпив під час іспиту ({grammarRemedialTopics.length}):
+                          </div>
+                          <ul className="text-xs text-amber-900 list-disc pl-4 space-y-0.5">
+                            {grammarRemedialTopics.map((topic, idx) => (
+                              <li key={idx}>{topic}</li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
+
+                      <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setGrammarQueue([...activeGrammarLesson.exercises]);
+                            setGrammarRemedialTopics([]);
+                            setGrammarStep('practice');
+                            setGrammarExIndex(0);
+                            setGrammarChecked(null);
+                            setGrammarBuiltTokens([]);
+                            setGrammarAnswerInput('');
+                            setGrammarCorrectCount(0);
+                          }}
+                          className="px-4 py-2.5 rounded-xl border border-stone-300 text-xs font-bold text-stone-700 hover:bg-stone-50"
+                        >
+                          Пройти вправи ще раз
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setActiveGrammarLesson(null)}
+                          className="px-5 py-2.5 rounded-xl bg-[#0F2922] hover:bg-emerald-950 text-white text-xs sm:text-sm font-bold"
+                        >
+                          До списку тем граматики
+                        </button>
+                      </div>
+                    </div>
+                  )}
+                </section>
+              )}
+            </div>
+          )}
+
+          {/* ========================================================= */}
+          {/* РОЗДІЛ 6: ЛЕКСИКА (КАРТКИ, ТЕСТ, ПРАВОПИС)                */}
+          {/* ========================================================= */}
+          {dailyMixItems.length === 0 && activeNav === 'vocabulary' && (
+            <div className="space-y-5">
+              <section className="bg-white p-4 sm:p-5 rounded-3xl border border-[#E6E2D8] shadow-xs space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-2.5">
+                    <h2 className="text-sm font-extrabold uppercase tracking-wider text-stone-400">1. Обери свій рівень</h2>
+                    <a
+                      href={LEVEL_TEST_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 bg-amber-100 hover:bg-amber-200 text-amber-950 px-3 py-1 rounded-full text-xs font-extrabold transition"
+                    >
+                      <Compass className="w-3.5 h-3.5" />
+                      <span>Визначити рівень</span>
+                      <ExternalLink className="w-3 h-3" />
+                    </a>
+                  </div>
+                  <span className="text-xs text-stone-500 font-medium">Статус: <strong className="text-stone-900">{getRank()}</strong></span>
+                </div>
+
+                <div className="grid grid-cols-4 gap-2.5">
+                  {LEVELS.map((lvl) => {
+                    const active = !practiceAllLearnedMode && !practiceCustomMode && !mistakeOnlyWords && selectedLevel === lvl;
+                    const theme = LEVEL_STYLES[lvl] || LEVEL_STYLES.A1;
+                    return (
+                      <button
+                        key={lvl}
+                        onClick={() => handleSelectModule(lvl, selectedCategory)}
+                        className={`relative py-2.5 px-2 rounded-2xl transition flex flex-col items-center justify-center border-2 ${
+                          active ? theme.activeBtn : theme.idleBtn
+                        }`}
+                      >
+                        <span className="font-extrabold text-base sm:text-lg leading-tight">{lvl}</span>
+                        <span className={`text-[10px] font-bold ${active ? 'opacity-90' : 'opacity-75'}`}>
+                          {theme.subtitle}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <div className="pt-2">
+                  <h2 className="text-sm font-extrabold uppercase tracking-wider text-stone-400 mb-2.5">2. Обери ціль та категорію</h2>
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                    {CATEGORIES.map((cat) => {
+                      const active = !practiceAllLearnedMode && !practiceCustomMode && !mistakeOnlyWords && selectedCategory === cat.id;
+                      const catWordsCount = vocabulary.filter((w) => w.level === selectedLevel && w.category === cat.id).length;
+                      return (
+                        <button
+                          key={cat.id}
+                          onClick={() => handleSelectModule(selectedLevel, cat.id)}
+                          className={`p-3 rounded-2xl border-2 text-left transition flex items-center justify-between ${
+                            active ? activeLevelTheme.activeCat : 'bg-white border-[#E6E2D8] text-stone-600 hover:bg-[#F5F3EE]/60'
+                          }`}
+                        >
+                          <div className="flex items-center gap-2.5">
+                            <span className="text-xl">{cat.icon}</span>
+                            <div>
+                              <div className="font-extrabold text-sm">{cat.label}</div>
+                              <div className="text-[11px] text-stone-400">
+                                {!isPro
+                                  ? `Перші ${FREE_WORDS_LIMIT} слів безкоштовно`
+                                  : `Рівень ${selectedLevel} (${catWordsCount} сл.)`}
+                              </div>
+                            </div>
+                          </div>
+                          {active && <CheckCircle2 className={`w-4 h-4 shrink-0 ${activeLevelTheme.checkColor}`} />}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              </section>
+
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="flex flex-wrap items-center gap-2">
+                  <div className="inline-flex flex-wrap bg-white border border-[#E6E2D8] p-1 rounded-2xl gap-1 shadow-2xs">
+                    <button
+                      onClick={() => handleModeChange('cards')}
+                      className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition ${
+                        mode === 'cards' ? 'bg-[#0F2922] text-white shadow-xs' : 'text-stone-600 hover:text-stone-900'
+                      }`}
+                    >
+                      <BookOpen className="w-4 h-4" /> Картки
+                    </button>
+                    <button
+                      onClick={() => handleModeChange('quiz')}
+                      className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition ${
+                        mode === 'quiz' ? 'bg-[#0F2922] text-white shadow-xs' : 'text-stone-600 hover:text-stone-900'
+                      }`}
+                    >
+                      <BrainCircuit className="w-4 h-4" /> Тест (+20)
+                    </button>
+                    <button
+                      onClick={() => handleModeChange('spelling')}
+                      className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition ${
+                        mode === 'spelling' ? 'bg-[#0F2922] text-white shadow-xs' : 'text-stone-600 hover:text-stone-900'
+                      }`}
+                    >
+                      <Keyboard className="w-4 h-4" /> Правопис (+25)
+                    </button>
+                  </div>
+
+                  {(reviewLearnedInModule || practiceAllLearnedMode || practiceCustomMode || mistakeOnlyWords) && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setReviewLearnedInModule(false);
+                        setPracticeAllLearnedMode(false);
+                        setPracticeCustomMode(false);
+                        setMistakeOnlyWords(null);
+                        setSessionResults([]);
+                        setShowSessionSummary(false);
+                        setCurrentIndex(0);
+                        setIsFlipped(false);
+                      }}
+                      className="px-3 py-2 rounded-xl bg-amber-100 text-amber-950 text-xs font-extrabold hover:bg-amber-200 transition"
+                    >
+                      Повернутися до нових слів
+                    </button>
+                  )}
+                </div>
+
+                <div className="flex items-center gap-2 text-xs sm:text-sm font-medium text-stone-500">
+                  {loading && <Loader2 className="w-4 h-4 animate-spin text-amber-600" />}
+                  {filteredWords.length > 0 ? (
+                    <span>
+                      {mistakeOnlyWords
+                        ? 'Робота над помилками: '
+                        : practiceCustomMode
+                          ? 'Мій словник: '
+                          : practiceAllLearnedMode
+                            ? `Тренування словника${practiceLevelFilter !== 'ALL' ? ` (${practiceLevelFilter})` : ''}: `
+                            : reviewLearnedInModule
+                              ? 'Повторення: слово '
+                              : 'Слово '}
+                      <strong className="text-stone-900">{currentIndex + 1}</strong> з {filteredWords.length}
+                      {hasMoreWordsInPro && (
+                        <button onClick={() => setShowPaywall(true)} className="ml-1.5 text-amber-700 font-extrabold hover:underline">
+                          (усього {allCategoryWords.length} у PRO)
+                        </button>
+                      )}
+                    </span>
+                  ) : (
+                    <span>Нових слів у доступі: <strong className="text-stone-900">0</strong></span>
+                  )}
+
+                  {(mode === 'quiz' || mode === 'spelling') && sessionResults.length > 0 && !showSessionSummary && (
+                    <button
+                      type="button"
+                      onClick={() => setShowSessionSummary(true)}
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#0F2922] hover:bg-emerald-950 text-white text-xs font-bold transition"
+                    >
+                      <ClipboardList className="w-3.5 h-3.5 text-amber-400" />
+                      <span>Розбір ({sessionResults.length})</span>
+                    </button>
+                  )}
+                </div>
+              </div>
+
+              {showSessionSummary && (mode === 'quiz' || mode === 'spelling') && (
+                <section className="bg-white border-2 border-[#0F2922] rounded-3xl p-6 sm:p-8 shadow-md space-y-5">
+                  <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-100 pb-4">
+                    <div>
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-950 text-xs font-extrabold">
+                        <ClipboardList className="w-3.5 h-3.5" /> Підсумок тренування
+                      </span>
+                      <h3 className="text-xl sm:text-2xl font-extrabold text-stone-900 mt-1">
+                        Результат: {sessionCorrectCount} з {sessionResults.length} ({sessionAccuracy}%)
+                      </h3>
+                    </div>
+
+                    <div className="flex items-center gap-2 text-center">
+                      <div className="px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200">
+                        <div className="text-sm font-extrabold text-emerald-700">{sessionCorrectCount}</div>
+                        <div className="text-[10px] font-bold text-emerald-600 uppercase">Вірно</div>
+                      </div>
+                      <div className="px-3 py-1.5 rounded-xl bg-rose-50 border border-rose-200">
+                        <div className="text-sm font-extrabold text-rose-700">{sessionWrongList.length}</div>
+                        <div className="text-[10px] font-bold text-rose-600 uppercase">Помилки</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="bg-amber-50/90 border border-amber-200 rounded-2xl p-4 space-y-1">
+                    <div className="text-xs font-extrabold text-amber-950 uppercase tracking-wider">💡 На що звернути увагу далі</div>
+                    <p className="text-xs sm:text-sm text-amber-900 leading-relaxed">{buildSessionAdvice(sessionResults)}</p>
+                  </div>
+
+                  {sessionWrongList.length > 0 && (
+                    <div className="space-y-2.5">
+                      <h4 className="text-xs font-extrabold uppercase tracking-wider text-stone-500">
+                        Слова, де були помилки ({sessionWrongList.length}):
+                      </h4>
+                      <div className="divide-y divide-stone-100 border border-[#E6E2D8] rounded-2xl bg-[#F5F3EE]/60">
+                        {sessionWrongList.map((item, idx) => (
+                          <div key={idx} className="p-3.5 flex items-center justify-between gap-3 text-xs">
+                            <div className="space-y-0.5 min-w-0">
+                              <div className="font-extrabold text-stone-900">
+                                {item.wordObj.article ? `${item.wordObj.article} ` : ''}{item.wordObj.word}
+                                <span className="font-normal text-stone-500 ml-1.5">— {item.wordObj.translation}</span>
+                              </div>
+                              <div className="text-[11px] text-rose-600">
+                                Твоя відповідь: <strong>«{item.userAnswerText}»</strong>
+                              </div>
+                            </div>
+                            <button
+                              type="button"
+                              onClick={() => speakGerman(item.wordObj.word, item.wordObj.article)}
+                              className="p-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 shrink-0 transition"
+                              title="Прослухати правильну вимову"
+                            >
+                              <Volume2 className="w-4 h-4" />
+                            </button>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  <div className="flex flex-wrap items-center justify-end gap-2.5 pt-2">
+                    {sessionWrongList.length > 0 && (
+                      <button
+                        type="button"
+                        onClick={handlePracticeMistakesOnly}
+                        className="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs sm:text-sm transition"
+                      >
+                        Відпрацювати лише помилки ({sessionWrongList.length})
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setMistakeOnlyWords(null);
+                        setSessionResults([]);
+                        setShowSessionSummary(false);
+                        setCurrentIndex(0);
+                      }}
+                      className="px-5 py-2.5 rounded-xl bg-[#0F2922] hover:bg-emerald-950 text-white font-bold text-xs sm:text-sm transition"
+                    >
+                      Продовжити навчання
+                    </button>
+                  </div>
+                </section>
+              )}
+
+              {!showSessionSummary && !currentWord && (
+                <section className="bg-white border border-[#E6E2D8] rounded-3xl p-8 text-center space-y-4 shadow-xs">
+                  <div className="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto">
+                    <CheckCircle2 className="w-6 h-6" />
+                  </div>
+                  <div className="space-y-1">
+                    <h3 className="text-xl font-extrabold text-stone-900">
+                      {hasMoreWordsInPro
+                        ? 'Ознайомчі 5 слів цієї категорії пройдено!'
+                        : 'Усі слова цієї категорії вже вивчені!'}
+                    </h3>
+                    <p className="text-sm text-stone-600 max-w-md mx-auto">
+                      {hasMoreWordsInPro
+                        ? `Ти вже вивчив усі 5 безкоштовних слів у цій категорії (загалом доступно 60 безкоштовних слів по всіх рівнях і категоріях). Відкрий PRO, щоб отримати доступ до всіх ${allCategoryWords.length} слів категорії.`
+                        : 'Вивчені слова вже збережені у твоєму кабінеті. Можеш повторити їх тут або перейти до граматики.'}
+                    </p>
+                  </div>
+                  <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
+                    {hasMoreWordsInPro && (
+                      <button
+                        type="button"
+                        onClick={() => { setProCheckMsg(''); setShowPaywall(true); }}
+                        className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#0F2922] hover:bg-emerald-950 text-white font-bold text-xs sm:text-sm transition"
+                      >
+                        <Crown className="w-4 h-4 text-amber-400" /> Відкрити всі слова PRO
+                      </button>
+                    )}
+                    {learnedCategoryWords.length > 0 && (
+                      <button
+                        type="button"
+                        onClick={() => { setReviewLearnedInModule(true); setCurrentIndex(0); setIsFlipped(false); }}
+                        className="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-stone-950 font-black text-xs sm:text-sm transition"
+                      >
+                        Повторити вивчені ({learnedCategoryWords.length})
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => navigateToSection('grammar')}
+                      className="px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs sm:text-sm transition"
+                    >
+                      Перейти до граматики →
+                    </button>
+                  </div>
+                </section>
+              )}
+
+              {!showSessionSummary && currentWord && mode === 'cards' && (
+                <section className="space-y-4">
+                  <div
+                    onClick={() => setIsFlipped(!isFlipped)}
+                    className="bg-white border-2 border-[#E6E2D8] hover:border-amber-400 rounded-3xl p-6 sm:p-10 min-h-[300px] flex flex-col justify-between cursor-pointer transition shadow-xs relative"
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className={`px-3 py-1 rounded-full text-xs font-extrabold border ${(LEVEL_STYLES[currentWord.level] || LEVEL_STYLES.A1).badge}`}>
+                        {currentWord.level === 'OWN' ? 'Мій словник' : `${currentWord.level} • ${CATEGORIES.find((c) => c.id === currentWord.category)?.label}`}
+                      </span>
+                      <button
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          speakGerman(currentWord.word, currentWord.article);
+                        }}
+                        className={`p-3 rounded-full transition ${
+                          isSpeaking ? 'bg-amber-500 text-white scale-105' : 'bg-amber-100 hover:bg-amber-200 text-amber-900'
+                        }`}
+                        title="Прослухати вимову"
+                      >
+                        <Volume2 className="w-5 h-5" />
+                      </button>
+                    </div>
+
+                    <div className="text-center my-6 space-y-3">
+                      {currentWord.article && (
+                        <span className={`inline-block px-3 py-0.5 rounded-lg text-sm font-bold border ${getArticleColor(currentWord.article)}`}>
+                          {currentWord.article}
+                        </span>
+                      )}
+                      <h3 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-stone-900">{currentWord.word}</h3>
+                      {currentWord.plural && <p className="text-sm text-stone-400">Множина: {currentWord.plural}</p>}
+
+                      {isFlipped ? (
+                        <div className="pt-6 mt-6 border-t border-stone-100 space-y-3">
+                          <p className="text-2xl font-bold text-amber-700">{currentWord.translation}</p>
+                          {currentWord.example && (
+                            <div className="bg-[#F5F3EE] p-4 rounded-2xl max-w-lg mx-auto text-left space-y-1">
+                              <div className="flex items-center justify-between gap-2">
+                                <p className="text-sm font-semibold text-stone-800">«{currentWord.example}»</p>
+                                <button
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    speakGerman(currentWord.example);
+                                  }}
+                                  className="text-stone-400 hover:text-amber-700 p-1"
+                                >
+                                  <Volume2 className="w-4 h-4" />
+                                </button>
+                              </div>
+                              {currentWord.exampleUa && <p className="text-xs text-stone-500">{currentWord.exampleUa}</p>}
+                            </div>
+                          )}
+                        </div>
+                      ) : (
+                        <p className="text-xs text-stone-400 pt-6">Натисни на картку, щоб побачити переклад і приклад</p>
+                      )}
+                    </div>
+
+                    <div className="flex justify-center">
+                      {isCurrentLearned && !practiceCustomMode && (
+                        <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700">
+                          <CheckCircle2 className="w-3.5 h-3.5" /> Вивчено
+                        </span>
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-3">
+                    <button onClick={goToNextWord} className="flex-1 py-3.5 px-4 rounded-2xl border border-stone-300 bg-white hover:bg-stone-50 font-bold text-stone-700 transition flex items-center justify-center gap-2">
+                      <RotateCcw className="w-4 h-4" /> Повторити пізніше
+                    </button>
+                    <button onClick={handleMarkLearned} className="flex-1 py-3.5 px-4 rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold transition flex items-center justify-center gap-2 shadow-xs">
+                      <span>{isCurrentLearned || practiceCustomMode ? 'Закріпити (+5 🪙)' : 'Знаю (+15 🪙)'}</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </button>
+                  </div>
+                </section>
+              )}
+
+              {!showSessionSummary && currentWord && mode === 'quiz' && (
+                <section className="bg-white border border-[#E6E2D8] rounded-3xl p-6 sm:p-8 shadow-xs space-y-6">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-extrabold border ${(LEVEL_STYLES[currentWord.level] || LEVEL_STYLES.A1).badge}`}>
+                      {currentWord.level === 'OWN' ? 'Мій словник' : currentWord.level} • Обери переклад
+                    </span>
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={handleRequestCatHint}
+                        disabled={Boolean(activeHint)}
+                        className="flex items-center gap-1 text-xs font-bold text-amber-900 bg-amber-100 px-3 py-1.5 rounded-full hover:bg-amber-200 disabled:opacity-50"
+                      >
+                        <Lightbulb className="w-3.5 h-3.5" /> {hintCost === 0 ? 'Підказка (0 🪙)' : `Підказка (${hintCost} 🪙)`}
+                      </button>
+                      <button onClick={() => speakGerman(currentWord.word, currentWord.article)} className="flex items-center gap-1.5 text-xs font-bold text-amber-800 bg-amber-50 px-3 py-1.5 rounded-full hover:bg-amber-100">
+                        <Volume2 className="w-4 h-4" /> Озвучити
+                      </button>
+                    </div>
+                  </div>
+
+                  {activeHint && (
+                    <div className="bg-amber-50 border border-amber-200 rounded-2xl px-4 py-2.5 text-xs text-amber-950 font-medium flex items-center gap-2">
+                      <span>{catStageInfo.current.emoji}</span>
+                      <span>{activeHint}</span>
+                    </div>
+                  )}
+
+                  <div className="text-center py-4">
+                    <h3 className="text-3xl sm:text-4xl font-extrabold text-stone-900">
+                      {currentWord.article && <span className="text-stone-400 font-semibold mr-2">{currentWord.article}</span>}
+                      {currentWord.word}
+                    </h3>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    {quizOptions.map((option) => {
+                      const isSelected = quizAnswer === option.id;
+                      const isCorrect = option.id === currentWord.id;
+                      let btnStyle = 'bg-[#F5F3EE]/70 border-[#E6E2D8] hover:border-stone-400 text-stone-800';
+                      if (quizAnswer) {
+                        if (isCorrect) btnStyle = 'bg-emerald-50 border-emerald-500 text-emerald-950 font-bold';
+                        else if (isSelected) btnStyle = 'bg-rose-50 border-rose-500 text-rose-950';
+                        else btnStyle = 'bg-stone-50 border-stone-200 opacity-50';
+                      }
+                      return (
+                        <button key={option.id} onClick={() => handleQuizChoice(option)} className={`p-4 rounded-2xl border-2 text-left transition flex items-center justify-between ${btnStyle}`}>
+                          <span>{option.translation}</span>
+                          {quizAnswer && isCorrect && <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />}
+                          {quizAnswer && isSelected && !isCorrect && <XCircle className="w-5 h-5 text-rose-600 shrink-0" />}
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  {quizAnswer && (
+                    <div className="pt-2 flex flex-wrap items-center justify-between gap-2">
+                      <button
+                        type="button"
+                        onClick={() => setShowSessionSummary(true)}
+                        className="text-xs font-bold text-stone-600 hover:text-stone-900 underline"
+                      >
+                        Завершити й переглянути розбір
+                      </button>
+                      <button onClick={goToNextWord} className="bg-[#0F2922] hover:bg-emerald-950 text-white px-6 py-3 rounded-xl font-bold flex items-center gap-2">
+                        {currentIndex + 1 >= filteredWords.length ? 'Завершити і розібрати' : 'Наступне слово'} <ArrowRight className="w-4 h-4" />
+                      </button>
+                    </div>
+                  )}
+                </section>
+              )}
+
+              {!showSessionSummary && currentWord && mode === 'spelling' && (
+                <section className="bg-white border border-[#E6E2D8] rounded-3xl p-6 sm:p-8 shadow-xs space-y-6">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-extrabold uppercase tracking-wider text-stone-400">
+                      {currentNeedsArticle ? 'Обери артикль і напиши слово німецькою' : 'Напиши слово німецькою'}
+                    </span>
+                    <div className="flex items-center gap-2 shrink-0">
+                      <button
+                        type="button"
+                        onClick={handleRequestCatHint}
+                        disabled={Boolean(activeHint) || Boolean(spellingResult)}
+                        className="flex items-center gap-1 text-xs font-bold text-amber-900 bg-amber-100 px-3 py-1.5 rounded-full hover:bg-amber-200 disabled:opacity-50"
+                      >
+                        <Lightbulb className="w-3.5 h-3.5" /> {hintCost === 0 ? 'Підказка (0 🪙)' : `Підказка (${hintCost} 🪙)`}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => speakGerman(currentWord.word, currentWord.article)}
+                        className="flex items-center gap-1.5 text-xs font-bold text-amber-800 bg-amber-50 px-3 py-1.5 rounded-full hover:bg-amber-100"
+                      >
+                        <Volume2 className="w-4 h-4" /> Озвучити
+                      </button>
+                    </div>
+                  </div>
+
+                  {activeHint && (
+                    <div className="bg-amber-50 border border-amber-200 rounded-2xl px-4 py-2.5 text-xs text-amber-950 font-medium flex items-center gap-2 max-w-lg mx-auto">
+                      <span>{catStageInfo.current.emoji}</span>
+                      <span>{activeHint}</span>
+                    </div>
+                  )}
+
+                  <div className="text-center py-3 space-y-1.5">
+                    <span className={`inline-block px-2.5 py-0.5 rounded-full text-[11px] font-extrabold border ${(LEVEL_STYLES[currentWord.level] || LEVEL_STYLES.A1).badge}`}>
+                      {currentWord.level === 'OWN' ? 'Мій словник' : `${currentWord.level} • ${CATEGORIES.find((c) => c.id === currentWord.category)?.label}`}
+                    </span>
+                    <h3 className="text-2xl sm:text-4xl font-extrabold text-stone-900">{currentWord.translation}</h3>
+                    <p className="text-xs text-stone-400">Іменники пиши з великої літери (напр. Kumpel)</p>
+                  </div>
+
+                  <form onSubmit={handleSpellingSubmit} className="space-y-4 max-w-lg mx-auto">
+                    {currentNeedsArticle && (
+                      <div className="space-y-1.5">
+                        <label className="block text-xs font-extrabold text-stone-500 uppercase tracking-wider">1. Артикль</label>
+                        <div className="grid grid-cols-3 gap-2.5">
+                          {ARTICLES.map((art) => {
+                            const isSelected = selectedArticle === art;
+                            return (
+                              <button
+                                key={art}
+                                type="button"
+                                disabled={Boolean(spellingResult)}
+                                onClick={() => setSelectedArticle(art)}
+                                className={`py-2.5 rounded-xl border-2 font-extrabold text-sm transition ${getArticleSelectStyle(art, isSelected)}`}
+                              >
+                                {art}
+                              </button>
+                            );
+                          })}
+                        </div>
                       </div>
                     )}
 
-                    {currentGrammarExercise.type === 'fill' && (
-                      <form
-                        onSubmit={(e) => {
-                          e.preventDefault();
-                          handleCheckGrammarExercise();
-                        }}
-                        className="space-y-3"
-                      >
-                        <input
-                          ref={grammarInputRef}
-                          type="text"
-                          autoComplete="off"
-                          autoCorrect="off"
-                          spellCheck="false"
-                          disabled={Boolean(grammarChecked)}
-                          value={grammarAnswerInput}
-                          onChange={(e) => setGrammarAnswerInput(e.target.value)}
-                          placeholder={currentGrammarExercise.placeholder || 'Введи відповідь...'}
-                          className="w-full px-4 py-3.5 rounded-2xl border-2 border-slate-200 focus:border-amber-400 focus:outline-none text-base font-bold text-slate-900 bg-slate-50/60"
-                        />
+                    <div className="space-y-2">
+                      <label className="block text-xs font-extrabold text-stone-500 uppercase tracking-wider">
+                        {currentNeedsArticle ? '2. Німецьке слово' : 'Німецьке слово'}
+                      </label>
+                      <input
+                        ref={spellingInputRef}
+                        type="text"
+                        autoComplete="off"
+                        autoCorrect="off"
+                        spellCheck="false"
+                        disabled={Boolean(spellingResult)}
+                        value={spellingInput}
+                        onChange={(e) => setSpellingInput(e.target.value)}
+                        placeholder="Введи слово німецькою..."
+                        className="w-full px-4 py-3.5 rounded-2xl border-2 border-stone-200 focus:border-amber-400 focus:outline-none text-base sm:text-lg font-bold text-stone-900 bg-[#F5F3EE]/60"
+                      />
 
-                        {!grammarChecked && (
-                          <>
-                            <div className="flex flex-wrap items-center gap-1.5">
-                              <span className="text-[11px] text-slate-400 mr-1">Умлаути:</span>
-                              {UMLAUT_CHARS.map((char) => (
-                                <button
-                                  key={char}
-                                  type="button"
-                                  onClick={() => handleInsertGrammarUmlaut(char)}
-                                  className="w-8 h-8 rounded-lg bg-slate-100 hover:bg-amber-100 border border-slate-200 text-sm font-bold text-slate-700"
-                                >
-                                  {char}
-                                </button>
-                              ))}
-                            </div>
+                      {!spellingResult && (
+                        <div className="flex flex-wrap items-center gap-1.5 pt-1">
+                          <span className="text-[11px] text-stone-400 mr-1">Умлаути:</span>
+                          {UMLAUT_CHARS.map((char) => (
                             <button
-                              type="submit"
-                              disabled={!grammarAnswerInput.trim()}
-                              className="w-full py-3 px-5 rounded-xl bg-slate-900 hover:bg-slate-800 disabled:opacity-40 text-white font-bold text-sm transition"
+                              key={char}
+                              type="button"
+                              onClick={() => handleInsertUmlaut(char)}
+                              className="w-8 h-8 rounded-lg bg-stone-100 hover:bg-amber-100 hover:text-amber-900 border border-stone-200 text-sm font-bold text-stone-700 transition"
                             >
-                              Перевірити відповідь
+                              {char}
                             </button>
-                          </>
-                        )}
-                      </form>
-                    )}
+                          ))}
+                        </div>
+                      )}
+                    </div>
 
-                    {grammarChecked && (
+                    {!spellingResult ? (
+                      <div className="flex items-center gap-2.5 pt-1">
+                        <button
+                          type="button"
+                          onClick={goToNextWord}
+                          className="py-3 px-4 rounded-xl border border-stone-300 bg-white hover:bg-stone-50 text-xs sm:text-sm font-bold text-stone-600 transition"
+                        >
+                          Пропустити
+                        </button>
+                        <button
+                          type="submit"
+                          disabled={(currentNeedsArticle && !selectedArticle) || !spellingInput.trim()}
+                          className="flex-1 py-3 px-5 rounded-xl bg-[#0F2922] hover:bg-emerald-950 disabled:opacity-40 text-white font-extrabold text-sm transition shadow-xs"
+                        >
+                          Перевірити відповідь
+                        </button>
+                      </div>
+                    ) : (
                       <div
                         className={`p-4 rounded-2xl border-2 space-y-2.5 ${
-                          grammarChecked.isCorrect
+                          spellingResult.allOk
                             ? 'bg-emerald-50 border-emerald-400 text-emerald-950'
                             : 'bg-rose-50 border-rose-400 text-rose-950'
                         }`}
                       >
                         <div className="flex items-center justify-between gap-2">
-                          <div className="flex items-center gap-2 font-extrabold text-sm">
-                            {grammarChecked.isCorrect ? (
+                          <div className="flex items-center gap-2 font-extrabold text-sm sm:text-base">
+                            {spellingResult.allOk ? (
                               <>
                                 <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
-                                <span>Правильно! +10 XP • +10 🪙</span>
+                                <span>Ідеально! +25 XP • +25 🪙</span>
                               </>
                             ) : (
                               <>
                                 <XCircle className="w-5 h-5 text-rose-600 shrink-0" />
-                                <span>Правильна відповідь: «{currentGrammarExercise.answer}»</span>
+                                <span>Є помилка — перевір написання</span>
                               </>
                             )}
                           </div>
                           <button
                             type="button"
-                            onClick={() => speakGerman(currentGrammarExercise.answer)}
-                            className="p-1.5 rounded-lg bg-white/80 hover:bg-white text-slate-700"
+                            onClick={() => speakGerman(currentWord.word, currentWord.article)}
+                            className="p-1.5 rounded-lg bg-white/80 hover:bg-white text-stone-700"
                           >
                             <Volume2 className="w-4 h-4" />
                           </button>
                         </div>
 
-                        {!grammarChecked.isCorrect && currentGrammarExercise.sourceLessonId && !currentGrammarExercise.isRemedial && (
-                          <div className="text-xs font-bold text-amber-900 bg-amber-100/90 px-3 py-2 rounded-xl">
-                            🔄 Додано 2 додаткові вправи з теми «{currentGrammarExercise.topicTag}» у кінець цього іспиту!
+                        {!spellingResult.allOk && (
+                          <div className="text-xs space-y-1">
+                            {currentNeedsArticle && !spellingResult.articleOk && (
+                              <p>
+                                Артикль: ти обрав <strong>{selectedArticle}</strong>, правильно — <strong>{currentWord.article}</strong>.
+                              </p>
+                            )}
+                            {!spellingResult.wordOk && (
+                              <p>
+                                Слово: ти написав <strong>«{spellingInput.trim()}»</strong>, правильно — <strong>«{currentWord.word}»</strong> (зверни увагу на велику літеру).
+                              </p>
+                            )}
                           </div>
                         )}
 
-                        <p className="text-xs leading-relaxed bg-white/80 p-3 rounded-xl text-slate-800">
-                          💡 <strong>Пояснення:</strong> {currentGrammarExercise.explanation}
-                        </p>
+                        <div className="bg-white/80 p-3 rounded-xl text-xs space-y-1">
+                          <div className="font-bold text-stone-900">
+                            {currentWord.article ? `${currentWord.article} ` : ''}{currentWord.word}
+                            {currentWord.plural ? ` (${currentWord.plural})` : ''} — {currentWord.translation}
+                          </div>
+                          {currentWord.example && (
+                            <div className="text-stone-600 pt-0.5">
+                              «{currentWord.example}» — <span className="text-stone-500">{currentWord.exampleUa}</span>
+                            </div>
+                          )}
+                        </div>
 
-                        <div className="flex justify-end pt-1">
+                        <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
                           <button
                             type="button"
-                            onClick={handleNextGrammarExercise}
-                            className="bg-slate-900 hover:bg-slate-800 text-white px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2"
+                            onClick={() => setShowSessionSummary(true)}
+                            className="text-xs font-bold text-stone-700 hover:text-stone-900 underline"
                           >
-                            <span>
-                              {grammarExIndex + 1 < grammarQueue.length
-                                ? 'Наступне завдання'
-                                : 'Завершити урок'}
-                            </span>
-                            <ArrowRight className="w-4 h-4" />
+                            Розбір помилок ({sessionResults.length})
+                          </button>
+                          <button
+                            type="button"
+                            onClick={goToNextWord}
+                            className="bg-[#0F2922] hover:bg-emerald-950 text-white px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2"
+                          >
+                            {currentIndex + 1 >= filteredWords.length ? 'Завершити і розібрати' : 'Наступне слово'} <ArrowRight className="w-4 h-4" />
                           </button>
                         </div>
                       </div>
                     )}
-                  </div>
-                )}
-
-                {grammarStep === 'done' && (
-                  <div className="text-center py-6 space-y-4">
-                    <div className="w-16 h-16 rounded-3xl bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto text-3xl">
-                      🏆
-                    </div>
-                    <div className="space-y-1.5">
-                      <h3 className="text-2xl font-extrabold text-slate-900">
-                        {activeGrammarLesson.isFinalExam ? 'Фінальний іспит завершено' : 'Урок завершено'}: {grammarCorrectCount} з {grammarQueue.length}
-                      </h3>
-                      <p className="text-xs sm:text-sm text-slate-600 max-w-md mx-auto">
-                        {Math.round((grammarCorrectCount / Math.max(grammarQueue.length, 1)) * 100) >= 70
-                          ? 'Тему зараховано як засвоєну! Рухайся до наступної теми або закріпи слова у розділі «Лексика».'
-                          : 'Щоб отримати позначку «Засвоєно ✓», потрібно набрати від 70% правильних відповідей. Переглянь правило ще раз і спробуй знову!'}
-                      </p>
-                    </div>
-
-                    {grammarRemedialTopics.length > 0 && (
-                      <div className="max-w-md mx-auto bg-amber-50 border border-amber-200 rounded-2xl p-4 text-left space-y-1.5">
-                        <div className="text-xs font-extrabold text-amber-950">
-                          🔄 Теми, які ти додатково закріпив під час іспиту ({grammarRemedialTopics.length}):
-                        </div>
-                        <ul className="text-xs text-amber-900 list-disc pl-4 space-y-0.5">
-                          {grammarRemedialTopics.map((topic, idx) => (
-                            <li key={idx}>{topic}</li>
-                          ))}
-                        </ul>
-                      </div>
-                    )}
-
-                    <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setGrammarQueue([...activeGrammarLesson.exercises]);
-                          setGrammarRemedialTopics([]);
-                          setGrammarStep('practice');
-                          setGrammarExIndex(0);
-                          setGrammarChecked(null);
-                          setGrammarBuiltTokens([]);
-                          setGrammarAnswerInput('');
-                          setGrammarCorrectCount(0);
-                        }}
-                        className="px-4 py-2.5 rounded-xl border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-50"
-                      >
-                        Пройти вправи ще раз
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setActiveGrammarLesson(null)}
-                        className="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold"
-                      >
-                        До списку тем граматики
-                      </button>
-                    </div>
-                  </div>
-                )}
-              </section>
-            )}
-          </div>
-        )}
-
-        {dailyMixItems.length === 0 && courseSection === 'vocabulary' && (
-          <>
-            <section className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex items-center gap-2.5">
-                  <h2 className="text-sm font-bold uppercase tracking-wider text-slate-400">1. Обери свій рівень</h2>
-                  <a
-                    href={LEVEL_TEST_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 bg-amber-100 hover:bg-amber-200 text-amber-900 px-3 py-1 rounded-full text-xs font-bold transition"
-                  >
-                    <Compass className="w-3.5 h-3.5" />
-                    <span>Визначити рівень</span>
-                    <ExternalLink className="w-3 h-3" />
-                  </a>
-                </div>
-                <span className="text-xs text-slate-500 font-medium">Статус: <strong className="text-slate-800">{getRank()}</strong></span>
-              </div>
-
-              <div className="grid grid-cols-4 gap-2.5">
-                {LEVELS.map((lvl) => {
-                  const active = !practiceAllLearnedMode && !practiceCustomMode && !mistakeOnlyWords && selectedLevel === lvl;
-                  const theme = LEVEL_STYLES[lvl] || LEVEL_STYLES.A1;
-                  return (
-                    <button
-                      key={lvl}
-                      onClick={() => handleSelectModule(lvl, selectedCategory)}
-                      className={`relative py-2.5 px-2 rounded-xl transition flex flex-col items-center justify-center border-2 ${
-                        active ? theme.activeBtn : theme.idleBtn
-                      }`}
-                    >
-                      <span className="font-extrabold text-base sm:text-lg leading-tight">{lvl}</span>
-                      <span className={`text-[10px] font-semibold ${active ? 'opacity-90' : 'opacity-75'}`}>
-                        {theme.subtitle}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-
-              <div className="pt-2">
-                <h2 className="text-sm font-bold uppercase tracking-wider text-slate-400 mb-2.5">2. Обери ціль та категорію</h2>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                  {CATEGORIES.map((cat) => {
-                    const active = !practiceAllLearnedMode && !practiceCustomMode && !mistakeOnlyWords && selectedCategory === cat.id;
-                    const catWordsCount = vocabulary.filter((w) => w.level === selectedLevel && w.category === cat.id).length;
-                    return (
-                      <button
-                        key={cat.id}
-                        onClick={() => handleSelectModule(selectedLevel, cat.id)}
-                        className={`p-3 rounded-xl border-2 text-left transition flex items-center justify-between ${
-                          active ? activeLevelTheme.activeCat : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50'
-                        }`}
-                      >
-                        <div className="flex items-center gap-2.5">
-                          <span className="text-xl">{cat.icon}</span>
-                          <div>
-                            <div className="font-semibold text-sm">{cat.label}</div>
-                            <div className="text-[11px] text-slate-400">
-                              {!isPro
-                                ? `Перші ${FREE_WORDS_LIMIT} слів безкоштовно`
-                                : `Рівень ${selectedLevel} (${catWordsCount} сл.)`}
-                            </div>
-                          </div>
-                        </div>
-                        {active && <CheckCircle2 className={`w-4 h-4 shrink-0 ${activeLevelTheme.checkColor}`} />}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-            </section>
-
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="flex flex-wrap items-center gap-2">
-                <div className="inline-flex flex-wrap bg-slate-200/70 p-1 rounded-xl gap-1">
-                  <button
-                    onClick={() => handleModeChange('cards')}
-                    className={`flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold transition ${
-                      mode === 'cards' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'
-                    }`}
-                  >
-                    <BookOpen className="w-4 h-4" /> Картки
-                  </button>
-                  <button
-                    onClick={() => handleModeChange('quiz')}
-                    className={`flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold transition ${
-                      mode === 'quiz' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'
-                    }`}
-                  >
-                    <BrainCircuit className="w-4 h-4" /> Тест (+20)
-                  </button>
-                  <button
-                    onClick={() => handleModeChange('spelling')}
-                    className={`flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold transition ${
-                      mode === 'spelling' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'
-                    }`}
-                  >
-                    <Keyboard className="w-4 h-4" /> Правопис (+25)
-                  </button>
-                </div>
-
-                {(reviewLearnedInModule || practiceAllLearnedMode || practiceCustomMode || mistakeOnlyWords) && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setReviewLearnedInModule(false);
-                      setPracticeAllLearnedMode(false);
-                      setPracticeCustomMode(false);
-                      setMistakeOnlyWords(null);
-                      setSessionResults([]);
-                      setShowSessionSummary(false);
-                      setCurrentIndex(0);
-                      setIsFlipped(false);
-                    }}
-                    className="px-3 py-2 rounded-xl bg-amber-100 text-amber-900 text-xs font-bold hover:bg-amber-200 transition"
-                  >
-                    Повернутися до нових слів
-                  </button>
-                )}
-              </div>
-
-              <div className="flex items-center gap-2 text-xs sm:text-sm font-medium text-slate-500">
-                {loading && <Loader2 className="w-4 h-4 animate-spin text-amber-600" />}
-                {filteredWords.length > 0 ? (
-                  <span>
-                    {mistakeOnlyWords
-                      ? 'Робота над помилками: '
-                      : practiceCustomMode
-                        ? 'Мій словник: '
-                        : practiceAllLearnedMode
-                          ? `Тренування словника${practiceLevelFilter !== 'ALL' ? ` (${practiceLevelFilter})` : ''}: `
-                          : reviewLearnedInModule
-                            ? 'Повторення: слово '
-                            : 'Слово '}
-                    <strong className="text-slate-900">{currentIndex + 1}</strong> з {filteredWords.length}
-                    {hasMoreWordsInPro && (
-                      <button onClick={() => setShowPaywall(true)} className="ml-1.5 text-amber-700 font-semibold hover:underline">
-                        (усього {allCategoryWords.length} у PRO)
-                      </button>
-                    )}
-                  </span>
-                ) : (
-                  <span>Нових слів у доступі: <strong className="text-slate-900">0</strong></span>
-                )}
-
-                {(mode === 'quiz' || mode === 'spelling') && sessionResults.length > 0 && !showSessionSummary && (
-                  <button
-                    type="button"
-                    onClick={() => setShowSessionSummary(true)}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition"
-                  >
-                    <ClipboardList className="w-3.5 h-3.5 text-amber-400" />
-                    <span>Розбір ({sessionResults.length})</span>
-                  </button>
-                )}
-              </div>
+                  </form>
+                </section>
+              )}
             </div>
+          )}
 
-            {showSessionSummary && (mode === 'quiz' || mode === 'spelling') && (
-              <section className="bg-white border-2 border-slate-900 rounded-3xl p-6 sm:p-8 shadow-lg space-y-5">
-                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
-                  <div>
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 text-xs font-extrabold">
-                      <ClipboardList className="w-3.5 h-3.5" /> Підсумок тренування
-                    </span>
-                    <h3 className="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">
-                      Результат: {sessionCorrectCount} з {sessionResults.length} ({sessionAccuracy}%)
-                    </h3>
-                  </div>
+          {/* Футер всередині робочої зони */}
+          <footer className="pt-8 border-t border-[#E6E2D8] text-xs text-stone-500 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div>© {new Date().getFullYear()} <strong>deutsch mit Dmytro</strong></div>
+            <div className="flex flex-wrap items-center justify-center gap-4">
+              <button onClick={() => setLegalModal('privacy')} className="hover:text-stone-900 underline">Політика конфіденційності</button>
+              <button onClick={() => setLegalModal('offer')} className="hover:text-stone-900 underline">Публічна оферта</button>
+              <a href="mailto:sirobabadima9@gmail.com" className="hover:text-stone-900">Підтримка</a>
+            </div>
+          </footer>
+        </main>
+      </div>
 
-                  <div className="flex items-center gap-2 text-center">
-                    <div className="px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200">
-                      <div className="text-sm font-extrabold text-emerald-700">{sessionCorrectCount}</div>
-                      <div className="text-[10px] font-bold text-emerald-600 uppercase">Вірно</div>
-                    </div>
-                    <div className="px-3 py-1.5 rounded-xl bg-rose-50 border border-rose-200">
-                      <div className="text-sm font-extrabold text-rose-700">{sessionWrongList.length}</div>
-                      <div className="text-[10px] font-bold text-rose-600 uppercase">Помилки</div>
-                    </div>
-                  </div>
-                </div>
+      {/* НИЖНЯ НАВІГАЦІЯ ДЛЯ МОБІЛЬНОГО / ПЛАНШЕТА */}
+      <nav className="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white border-t border-[#E6E2D8] px-1 py-1.5 grid grid-cols-6 gap-0.5 shadow-lg">
+        {NAV_ITEMS.map((item) => {
+          const Icon = item.icon;
+          const isActive = activeNav === item.id;
+          return (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => navigateToSection(item.id)}
+              className={`py-1.5 px-1 rounded-xl flex flex-col items-center justify-center gap-0.5 transition ${
+                isActive ? 'bg-[#0F2922] text-white' : 'text-stone-500 hover:text-stone-900'
+              }`}
+            >
+              {item.emoji ? (
+                <span className="text-base leading-none">{item.emoji}</span>
+              ) : (
+                <Icon className={`w-4 h-4 ${isActive ? 'text-amber-400' : ''}`} />
+              )}
+              <span className="text-[10px] font-extrabold truncate max-w-full">{item.label.split(' ')[0]}</span>
+            </button>
+          );
+        })}
+      </nav>
 
-                <div className="bg-amber-50/90 border border-amber-200 rounded-2xl p-4 space-y-1">
-                  <div className="text-xs font-extrabold text-amber-950 uppercase tracking-wider">💡 На що звернути увагу далі</div>
-                  <p className="text-xs sm:text-sm text-amber-900 leading-relaxed">{buildSessionAdvice(sessionResults)}</p>
-                </div>
-
-                {sessionWrongList.length > 0 && (
-                  <div className="space-y-2.5">
-                    <h4 className="text-xs font-extrabold uppercase tracking-wider text-slate-500">
-                      Слова, де були помилки ({sessionWrongList.length}):
-                    </h4>
-                    <div className="divide-y divide-slate-100 border border-slate-200 rounded-2xl bg-slate-50/70">
-                      {sessionWrongList.map((item, idx) => (
-                        <div key={idx} className="p-3.5 flex items-center justify-between gap-3 text-xs">
-                          <div className="space-y-0.5 min-w-0">
-                            <div className="font-extrabold text-slate-900">
-                              {item.wordObj.article ? `${item.wordObj.article} ` : ''}{item.wordObj.word}
-                              <span className="font-normal text-slate-500 ml-1.5">— {item.wordObj.translation}</span>
-                            </div>
-                            <div className="text-[11px] text-rose-600">
-                              Твоя відповідь: <strong>«{item.userAnswerText}»</strong>
-                            </div>
-                          </div>
-                          <button
-                            type="button"
-                            onClick={() => speakGerman(item.wordObj.word, item.wordObj.article)}
-                            className="p-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 shrink-0 transition"
-                            title="Прослухати правильну вимову"
-                          >
-                            <Volume2 className="w-4 h-4" />
-                          </button>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                )}
-
-                <div className="flex flex-wrap items-center justify-end gap-2.5 pt-2">
-                  {sessionWrongList.length > 0 && (
-                    <button
-                      type="button"
-                      onClick={handlePracticeMistakesOnly}
-                      className="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs sm:text-sm transition"
-                    >
-                      Відпрацювати лише помилки ({sessionWrongList.length})
-                    </button>
-                  )}
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setMistakeOnlyWords(null);
-                      setSessionResults([]);
-                      setShowSessionSummary(false);
-                      setCurrentIndex(0);
-                    }}
-                    className="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs sm:text-sm transition"
-                  >
-                    Продовжити навчання
-                  </button>
-                </div>
-              </section>
-            )}
-
-            {!showSessionSummary && !currentWord && (
-              <section className="bg-white border border-slate-200 rounded-3xl p-8 text-center space-y-4 shadow-sm">
-                <div className="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto">
-                  <CheckCircle2 className="w-6 h-6" />
-                </div>
-                <div className="space-y-1">
-                  <h3 className="text-xl font-extrabold text-slate-900">
-                    {hasMoreWordsInPro
-                      ? 'Ознайомчі 5 слів цієї категорії пройдено!'
-                      : 'Усі слова цієї категорії вже вивчені!'}
-                  </h3>
-                  <p className="text-sm text-slate-600 max-w-md mx-auto">
-                    {hasMoreWordsInPro
-                      ? `Ти вже вивчив усі 5 безкоштовних слів у цій категорії (загалом доступно 60 безкоштовних слів по всіх рівнях і категоріях). Відкрий PRO, щоб отримати доступ до всіх ${allCategoryWords.length} слів категорії.`
-                      : 'Вивчені слова вже збережені у твоєму кабінеті. Можеш повторити їх тут або перейти до граматики.'}
-                  </p>
-                </div>
-                <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
-                  {hasMoreWordsInPro && (
-                    <button
-                      type="button"
-                      onClick={() => { setProCheckMsg(''); setShowPaywall(true); }}
-                      className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs sm:text-sm transition"
-                    >
-                      <Crown className="w-4 h-4 text-amber-400" /> Відкрити всі слова PRO
-                    </button>
-                  )}
-                  {learnedCategoryWords.length > 0 && (
-                    <button
-                      type="button"
-                      onClick={() => { setReviewLearnedInModule(true); setCurrentIndex(0); setIsFlipped(false); }}
-                      className="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs sm:text-sm transition"
-                    >
-                      Повторити вивчені ({learnedCategoryWords.length})
-                    </button>
-                  )}
-                  <button
-                    type="button"
-                    onClick={() => setCourseSection('grammar')}
-                    className="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm transition"
-                  >
-                    Перейти до граматики →
-                  </button>
-                </div>
-              </section>
-            )}
-
-            {!showSessionSummary && currentWord && mode === 'cards' && (
-              <section className="space-y-4">
-                <div
-                  onClick={() => setIsFlipped(!isFlipped)}
-                  className="bg-white border-2 border-slate-200 hover:border-amber-300 rounded-3xl p-6 sm:p-10 min-h-[300px] flex flex-col justify-between cursor-pointer transition shadow-sm relative"
-                >
-                  <div className="flex items-center justify-between">
-                    <span className={`px-3 py-1 rounded-full text-xs font-extrabold border ${(LEVEL_STYLES[currentWord.level] || LEVEL_STYLES.A1).badge}`}>
-                      {currentWord.level === 'OWN' ? 'Мій словник' : `${currentWord.level} • ${CATEGORIES.find((c) => c.id === currentWord.category)?.label}`}
-                    </span>
-                    <button
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        speakGerman(currentWord.word, currentWord.article);
-                      }}
-                      className={`p-3 rounded-full transition ${
-                        isSpeaking ? 'bg-amber-500 text-white scale-105' : 'bg-amber-100 hover:bg-amber-200 text-amber-800'
-                      }`}
-                      title="Прослухати вимову"
-                    >
-                      <Volume2 className="w-5 h-5" />
-                    </button>
-                  </div>
-
-                  <div className="text-center my-6 space-y-3">
-                    {currentWord.article && (
-                      <span className={`inline-block px-3 py-0.5 rounded-lg text-sm font-bold border ${getArticleColor(currentWord.article)}`}>
-                        {currentWord.article}
-                      </span>
-                    )}
-                    <h3 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900">{currentWord.word}</h3>
-                    {currentWord.plural && <p className="text-sm text-slate-400">Множина: {currentWord.plural}</p>}
-
-                    {isFlipped ? (
-                      <div className="pt-6 mt-6 border-t border-slate-100 space-y-3">
-                        <p className="text-2xl font-bold text-amber-600">{currentWord.translation}</p>
-                        {currentWord.example && (
-                          <div className="bg-slate-50 p-4 rounded-2xl max-w-lg mx-auto text-left space-y-1">
-                            <div className="flex items-center justify-between gap-2">
-                              <p className="text-sm font-semibold text-slate-800">«{currentWord.example}»</p>
-                              <button
-                                onClick={(e) => {
-                                  e.stopPropagation();
-                                  speakGerman(currentWord.example);
-                                }}
-                                className="text-slate-400 hover:text-amber-600 p-1"
-                              >
-                                <Volume2 className="w-4 h-4" />
-                              </button>
-                            </div>
-                            {currentWord.exampleUa && <p className="text-xs text-slate-500">{currentWord.exampleUa}</p>}
-                          </div>
-                        )}
-                      </div>
-                    ) : (
-                      <p className="text-xs text-slate-400 pt-6">Натисни на картку, щоб побачити переклад і приклад</p>
-                    )}
-                  </div>
-
-                  <div className="flex justify-center">
-                    {isCurrentLearned && !practiceCustomMode && (
-                      <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-600">
-                        <CheckCircle2 className="w-3.5 h-3.5" /> Вивчено
-                      </span>
-                    )}
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-3">
-                  <button onClick={goToNextWord} className="flex-1 py-3.5 px-4 rounded-2xl border border-slate-300 bg-white hover:bg-slate-50 font-semibold text-slate-700 transition flex items-center justify-center gap-2">
-                    <RotateCcw className="w-4 h-4" /> Повторити пізніше
-                  </button>
-                  <button onClick={handleMarkLearned} className="flex-1 py-3.5 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold transition flex items-center justify-center gap-2 shadow-sm">
-                    <span>{isCurrentLearned || practiceCustomMode ? 'Закріпити (+5 🪙)' : 'Знаю (+15 🪙)'}</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </button>
-                </div>
-              </section>
-            )}
-
-            {!showSessionSummary && currentWord && mode === 'quiz' && (
-              <section className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-sm space-y-6">
-                <div className="flex items-center justify-between gap-2">
-                  <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-extrabold border ${(LEVEL_STYLES[currentWord.level] || LEVEL_STYLES.A1).badge}`}>
-                    {currentWord.level === 'OWN' ? 'Мій словник' : currentWord.level} • Обери переклад
-                  </span>
-                  <div className="flex items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={handleRequestCatHint}
-                      disabled={Boolean(activeHint)}
-                      className="flex items-center gap-1 text-xs font-bold text-amber-800 bg-amber-100 px-3 py-1.5 rounded-full hover:bg-amber-200 disabled:opacity-50"
-                    >
-                      <Lightbulb className="w-3.5 h-3.5" /> {hintCost === 0 ? 'Підказка (0 🪙)' : `Підказка (${hintCost} 🪙)`}
-                    </button>
-                    <button onClick={() => speakGerman(currentWord.word, currentWord.article)} className="flex items-center gap-1.5 text-xs font-semibold text-amber-700 bg-amber-50 px-3 py-1.5 rounded-full hover:bg-amber-100">
-                      <Volume2 className="w-4 h-4" /> Озвучити
-                    </button>
-                  </div>
-                </div>
-
-                {activeHint && (
-                  <div className="bg-amber-50 border border-amber-200 rounded-2xl px-4 py-2.5 text-xs text-amber-950 font-medium flex items-center gap-2">
-                    <span>{catStageInfo.current.emoji}</span>
-                    <span>{activeHint}</span>
-                  </div>
-                )}
-
-                <div className="text-center py-4">
-                  <h3 className="text-3xl sm:text-4xl font-extrabold text-slate-900">
-                    {currentWord.article && <span className="text-slate-400 font-semibold mr-2">{currentWord.article}</span>}
-                    {currentWord.word}
-                  </h3>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {quizOptions.map((option) => {
-                    const isSelected = quizAnswer === option.id;
-                    const isCorrect = option.id === currentWord.id;
-                    let btnStyle = 'bg-slate-50 border-slate-200 hover:border-slate-400 text-slate-800';
-                    if (quizAnswer) {
-                      if (isCorrect) btnStyle = 'bg-emerald-50 border-emerald-500 text-emerald-900 font-bold';
-                      else if (isSelected) btnStyle = 'bg-rose-50 border-rose-500 text-rose-900';
-                      else btnStyle = 'bg-slate-50 border-slate-200 opacity-50';
-                    }
-                    return (
-                      <button key={option.id} onClick={() => handleQuizChoice(option)} className={`p-4 rounded-2xl border-2 text-left transition flex items-center justify-between ${btnStyle}`}>
-                        <span>{option.translation}</span>
-                        {quizAnswer && isCorrect && <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />}
-                        {quizAnswer && isSelected && !isCorrect && <XCircle className="w-5 h-5 text-rose-600 shrink-0" />}
-                      </button>
-                    );
-                  })}
-                </div>
-
-                {quizAnswer && (
-                  <div className="pt-2 flex flex-wrap items-center justify-between gap-2">
-                    <button
-                      type="button"
-                      onClick={() => setShowSessionSummary(true)}
-                      className="text-xs font-bold text-slate-600 hover:text-slate-900 underline"
-                    >
-                      Завершити й переглянути розбір
-                    </button>
-                    <button onClick={goToNextWord} className="bg-slate-900 hover:bg-slate-800 text-white px-6 py-3 rounded-xl font-semibold flex items-center gap-2">
-                      {currentIndex + 1 >= filteredWords.length ? 'Завершити і розібрати' : 'Наступне слово'} <ArrowRight className="w-4 h-4" />
-                    </button>
-                  </div>
-                )}
-              </section>
-            )}
-
-            {!showSessionSummary && currentWord && mode === 'spelling' && (
-              <section className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-sm space-y-6">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
-                    {currentNeedsArticle ? 'Обери артикль і напиши слово німецькою' : 'Напиши слово німецькою'}
-                  </span>
-                  <div className="flex items-center gap-2 shrink-0">
-                    <button
-                      type="button"
-                      onClick={handleRequestCatHint}
-                      disabled={Boolean(activeHint) || Boolean(spellingResult)}
-                      className="flex items-center gap-1 text-xs font-bold text-amber-800 bg-amber-100 px-3 py-1.5 rounded-full hover:bg-amber-200 disabled:opacity-50"
-                    >
-                      <Lightbulb className="w-3.5 h-3.5" /> {hintCost === 0 ? 'Підказка (0 🪙)' : `Підказка (${hintCost} 🪙)`}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => speakGerman(currentWord.word, currentWord.article)}
-                      className="flex items-center gap-1.5 text-xs font-semibold text-amber-700 bg-amber-50 px-3 py-1.5 rounded-full hover:bg-amber-100"
-                    >
-                      <Volume2 className="w-4 h-4" /> Озвучити
-                    </button>
-                  </div>
-                </div>
-
-                {activeHint && (
-                  <div className="bg-amber-50 border border-amber-200 rounded-2xl px-4 py-2.5 text-xs text-amber-950 font-medium flex items-center gap-2 max-w-lg mx-auto">
-                    <span>{catStageInfo.current.emoji}</span>
-                    <span>{activeHint}</span>
-                  </div>
-                )}
-
-                <div className="text-center py-3 space-y-1.5">
-                  <span className={`inline-block px-2.5 py-0.5 rounded-full text-[11px] font-extrabold border ${(LEVEL_STYLES[currentWord.level] || LEVEL_STYLES.A1).badge}`}>
-                    {currentWord.level === 'OWN' ? 'Мій словник' : `${currentWord.level} • ${CATEGORIES.find((c) => c.id === currentWord.category)?.label}`}
-                  </span>
-                  <h3 className="text-2xl sm:text-4xl font-extrabold text-slate-900">{currentWord.translation}</h3>
-                  <p className="text-xs text-slate-400">Іменники пиши з великої літери (напр. Kumpel)</p>
-                </div>
-
-                <form onSubmit={handleSpellingSubmit} className="space-y-4 max-w-lg mx-auto">
-                  {currentNeedsArticle && (
-                    <div className="space-y-1.5">
-                      <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider">1. Артикль</label>
-                      <div className="grid grid-cols-3 gap-2.5">
-                        {ARTICLES.map((art) => {
-                          const isSelected = selectedArticle === art;
-                          return (
-                            <button
-                              key={art}
-                              type="button"
-                              disabled={Boolean(spellingResult)}
-                              onClick={() => setSelectedArticle(art)}
-                              className={`py-2.5 rounded-xl border-2 font-bold text-sm transition ${getArticleSelectStyle(art, isSelected)}`}
-                            >
-                              {art}
-                            </button>
-                          );
-                        })}
-                      </div>
-                    </div>
-                  )}
-
-                  <div className="space-y-2">
-                    <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider">
-                      {currentNeedsArticle ? '2. Німецьке слово' : 'Німецьке слово'}
-                    </label>
-                    <input
-                      ref={spellingInputRef}
-                      type="text"
-                      autoComplete="off"
-                      autoCorrect="off"
-                      spellCheck="false"
-                      disabled={Boolean(spellingResult)}
-                      value={spellingInput}
-                      onChange={(e) => setSpellingInput(e.target.value)}
-                      placeholder="Введи слово німецькою..."
-                      className="w-full px-4 py-3.5 rounded-2xl border-2 border-slate-200 focus:border-amber-400 focus:outline-none text-base sm:text-lg font-bold text-slate-900 bg-slate-50/60"
-                    />
-
-                    {!spellingResult && (
-                      <div className="flex flex-wrap items-center gap-1.5 pt-1">
-                        <span className="text-[11px] text-slate-400 mr-1">Умлаути:</span>
-                        {UMLAUT_CHARS.map((char) => (
-                          <button
-                            key={char}
-                            type="button"
-                            onClick={() => handleInsertUmlaut(char)}
-                            className="w-8 h-8 rounded-lg bg-slate-100 hover:bg-amber-100 hover:text-amber-900 border border-slate-200 text-sm font-bold text-slate-700 transition"
-                          >
-                            {char}
-                          </button>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-
-                  {!spellingResult ? (
-                    <div className="flex items-center gap-2.5 pt-1">
-                      <button
-                        type="button"
-                        onClick={goToNextWord}
-                        className="py-3 px-4 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-xs sm:text-sm font-semibold text-slate-600 transition"
-                      >
-                        Пропустити
-                      </button>
-                      <button
-                        type="submit"
-                        disabled={(currentNeedsArticle && !selectedArticle) || !spellingInput.trim()}
-                        className="flex-1 py-3 px-5 rounded-xl bg-slate-900 hover:bg-slate-800 disabled:opacity-40 text-white font-bold text-sm transition shadow-sm"
-                      >
-                        Перевірити відповідь
-                      </button>
-                    </div>
-                  ) : (
-                    <div
-                      className={`p-4 rounded-2xl border-2 space-y-2.5 ${
-                        spellingResult.allOk
-                          ? 'bg-emerald-50 border-emerald-400 text-emerald-950'
-                          : 'bg-rose-50 border-rose-400 text-rose-950'
-                      }`}
-                    >
-                      <div className="flex items-center justify-between gap-2">
-                        <div className="flex items-center gap-2 font-extrabold text-sm sm:text-base">
-                          {spellingResult.allOk ? (
-                            <>
-                              <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
-                              <span>Ідеально! +25 XP • +25 🪙</span>
-                            </>
-                          ) : (
-                            <>
-                              <XCircle className="w-5 h-5 text-rose-600 shrink-0" />
-                              <span>Є помилка — перевір написання</span>
-                            </>
-                          )}
-                        </div>
-                        <button
-                          type="button"
-                          onClick={() => speakGerman(currentWord.word, currentWord.article)}
-                          className="p-1.5 rounded-lg bg-white/80 hover:bg-white text-slate-700"
-                        >
-                          <Volume2 className="w-4 h-4" />
-                        </button>
-                      </div>
-
-                      {!spellingResult.allOk && (
-                        <div className="text-xs space-y-1">
-                          {currentNeedsArticle && !spellingResult.articleOk && (
-                            <p>
-                              Артикль: ти обрав <strong>{selectedArticle}</strong>, правильно — <strong>{currentWord.article}</strong>.
-                            </p>
-                          )}
-                          {!spellingResult.wordOk && (
-                            <p>
-                              Слово: ти написав <strong>«{spellingInput.trim()}»</strong>, правильно — <strong>«{currentWord.word}»</strong> (зверни увагу на велику літеру).
-                            </p>
-                          )}
-                        </div>
-                      )}
-
-                      <div className="bg-white/80 p-3 rounded-xl text-xs space-y-1">
-                        <div className="font-bold text-slate-900">
-                          {currentWord.article ? `${currentWord.article} ` : ''}{currentWord.word}
-                          {currentWord.plural ? ` (${currentWord.plural})` : ''} — {currentWord.translation}
-                        </div>
-                        {currentWord.example && (
-                          <div className="text-slate-600 pt-0.5">
-                            «{currentWord.example}» — <span className="text-slate-500">{currentWord.exampleUa}</span>
-                          </div>
-                        )}
-                      </div>
-
-                      <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
-                        <button
-                          type="button"
-                          onClick={() => setShowSessionSummary(true)}
-                          className="text-xs font-bold text-slate-700 hover:text-slate-900 underline"
-                        >
-                          Розбір помилок ({sessionResults.length})
-                        </button>
-                        <button
-                          type="button"
-                          onClick={goToNextWord}
-                          className="bg-slate-900 hover:bg-slate-800 text-white px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2"
-                        >
-                          {currentIndex + 1 >= filteredWords.length ? 'Завершити і розібрати' : 'Наступне слово'} <ArrowRight className="w-4 h-4" />
-                        </button>
-                      </div>
-                    </div>
-                  )}
-                </form>
-              </section>
-            )}
-          </>
-        )}
-      </main>
-
-      <footer className="bg-white border-t border-slate-200 py-6 px-4 text-xs text-slate-500">
-        <div className="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
-          <div>© {new Date().getFullYear()} <strong>deutsch mit Dmytro</strong></div>
-          <div className="flex flex-wrap items-center justify-center gap-4">
-            <button onClick={() => setLegalModal('privacy')} className="hover:text-slate-900 underline">Політика конфіденційності</button>
-            <button onClick={() => setLegalModal('offer')} className="hover:text-slate-900 underline">Публічна оферта</button>
-            <a href="mailto:sirobabadima9@gmail.com" className="hover:text-slate-900">Підтримка</a>
-          </div>
-        </div>
-      </footer>
-
-      <div className="fixed bottom-4 right-4 z-40 flex flex-col items-end">
+      {/* ПЛАВАЮЧИЙ ШІ-ПОМІЧНИК */}
+      <div className="fixed bottom-20 lg:bottom-5 right-4 z-40 flex flex-col items-end">
         {showAiChat && (
-          <div className="mb-3 w-[calc(100vw-2rem)] sm:w-96 bg-white rounded-3xl border border-slate-200 shadow-2xl overflow-hidden flex flex-col max-h-[72vh]">
-            <div className="px-4 py-3 bg-slate-900 text-white flex items-center justify-between gap-2 shrink-0">
+          <div className="mb-3 w-[calc(100vw-2rem)] sm:w-96 bg-white rounded-3xl border border-[#E6E2D8] shadow-2xl overflow-hidden flex flex-col max-h-[68vh]">
+            <div className="px-4 py-3 bg-[#0F2922] text-white flex items-center justify-between gap-2 shrink-0">
               <div className="flex items-center gap-2.5 min-w-0">
                 <div className="w-8 h-8 rounded-xl bg-amber-400/20 border border-amber-400/40 flex items-center justify-center text-base shrink-0">
                   {catStageInfo.current.emoji}
@@ -3893,9 +4812,9 @@ export default function App() {
                 <div className="min-w-0">
                   <div className="text-xs font-extrabold truncate flex items-center gap-1.5">
                     <span>ШІ-помічник курсу</span>
-                    <span className="px-1.5 py-0.2 rounded bg-amber-400 text-slate-950 text-[9px] font-black">AI</span>
+                    <span className="px-1.5 py-0.2 rounded bg-amber-400 text-stone-950 text-[9px] font-black">AI</span>
                   </div>
-                  <div className="text-[10px] text-slate-400 truncate">
+                  <div className="text-[10px] text-emerald-200/80 truncate">
                     {isTestActiveNow
                       ? 'Режим тесту: поточне слово захищено'
                       : isPro
@@ -3907,13 +4826,13 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => setShowAiChat(false)}
-                className="p-1.5 rounded-full bg-white/10 hover:bg-white/20 text-slate-300 hover:text-white transition"
+                className="p-1.5 rounded-full bg-white/10 hover:bg-white/20 text-emerald-200 hover:text-white transition"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <div className="p-3.5 overflow-y-auto flex-1 space-y-2.5 bg-slate-50/70 text-xs">
+            <div className="p-3.5 overflow-y-auto flex-1 space-y-2.5 bg-[#F5F3EE]/70 text-xs">
               {aiMessages.map((msg, idx) => (
                 <div
                   key={idx}
@@ -3922,8 +4841,8 @@ export default function App() {
                   <div
                     className={`max-w-[85%] px-3.5 py-2.5 rounded-2xl leading-relaxed whitespace-pre-line ${
                       msg.role === 'user'
-                        ? 'bg-slate-900 text-white rounded-br-sm'
-                        : 'bg-white border border-slate-200 text-slate-800 rounded-bl-sm shadow-2xs'
+                        ? 'bg-[#0F2922] text-white rounded-br-sm'
+                        : 'bg-white border border-[#E6E2D8] text-stone-800 rounded-bl-sm shadow-2xs'
                     }`}
                   >
                     {msg.text}
@@ -3932,7 +4851,7 @@ export default function App() {
               ))}
               {aiLoading && (
                 <div className="flex justify-start">
-                  <div className="bg-white border border-slate-200 text-slate-500 px-3.5 py-2 rounded-2xl rounded-bl-sm inline-flex items-center gap-1.5">
+                  <div className="bg-white border border-[#E6E2D8] text-stone-500 px-3.5 py-2 rounded-2xl rounded-bl-sm inline-flex items-center gap-1.5">
                     <Loader2 className="w-3.5 h-3.5 animate-spin text-amber-500" />
                     <span>Думаю...</span>
                   </div>
@@ -3942,14 +4861,14 @@ export default function App() {
             </div>
 
             {aiMessages.length <= 2 && (
-              <div className="px-3 py-2 bg-white border-t border-slate-100 flex flex-wrap gap-1.5 shrink-0">
+              <div className="px-3 py-2 bg-white border-t border-stone-100 flex flex-wrap gap-1.5 shrink-0">
                 {QUICK_AI_PROMPTS.map((q) => (
                   <button
                     key={q}
                     type="button"
                     onClick={() => handleSendAiQuestion(q)}
                     disabled={aiLoading}
-                    className="text-[11px] px-2.5 py-1 rounded-full bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 font-medium transition text-left"
+                    className="text-[11px] px-2.5 py-1 rounded-full bg-amber-50 hover:bg-amber-100 text-amber-950 border border-amber-200 font-medium transition text-left"
                   >
                     {q}
                   </button>
@@ -3962,7 +4881,7 @@ export default function App() {
                 e.preventDefault();
                 handleSendAiQuestion();
               }}
-              className="p-2.5 bg-white border-t border-slate-200 flex items-center gap-2 shrink-0"
+              className="p-2.5 bg-white border-t border-[#E6E2D8] flex items-center gap-2 shrink-0"
             >
               <input
                 type="text"
@@ -3970,12 +4889,12 @@ export default function App() {
                 value={aiInput}
                 onChange={(e) => setAiInput(e.target.value)}
                 placeholder={isTestActiveNow ? 'Запитай про синоніми чи курс...' : 'Запитай про слово або курс...'}
-                className="flex-1 px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:border-amber-400"
+                className="flex-1 px-3 py-2 rounded-xl border border-stone-200 text-xs focus:outline-none focus:border-amber-400"
               />
               <button
                 type="submit"
                 disabled={aiLoading || !aiInput.trim()}
-                className="p-2 rounded-xl bg-amber-500 hover:bg-amber-600 disabled:opacity-40 text-slate-950 transition shrink-0"
+                className="p-2 rounded-xl bg-amber-400 hover:bg-amber-300 disabled:opacity-40 text-stone-950 transition shrink-0"
                 title="Надіслати"
               >
                 <Send className="w-4 h-4" />
@@ -3987,776 +4906,27 @@ export default function App() {
         <button
           type="button"
           onClick={() => setShowAiChat((prev) => !prev)}
-          className="inline-flex items-center gap-2 px-4 py-3 rounded-full bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold shadow-lg border border-slate-700 transition hover:scale-105"
+          className="inline-flex items-center gap-2 px-4 py-3 rounded-full bg-[#0F2922] hover:bg-emerald-950 text-white text-xs sm:text-sm font-extrabold shadow-lg border border-emerald-800 transition hover:scale-105"
         >
           <MessageCircle className="w-4 h-4 text-amber-400" />
           <span>{showAiChat ? 'Згорнути ШІ' : 'Запитати ШІ'}</span>
         </button>
       </div>
 
-      {user && (
-        <div
-          className={`fixed inset-0 z-50 transition-opacity duration-300 ${
-            showProfileDrawer ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
-          }`}
-        >
-          <div
-            onClick={() => setShowProfileDrawer(false)}
-            className="absolute inset-0 bg-slate-900/50 backdrop-blur-xs"
-          />
-
-          <aside
-            className={`absolute top-0 right-0 h-full w-full max-w-md sm:max-w-lg bg-white shadow-2xl flex flex-col transition-transform duration-300 ease-out ${
-              showProfileDrawer ? 'translate-x-0' : 'translate-x-full'
-            }`}
-          >
-            <div className="p-5 border-b border-slate-100 flex items-start justify-between gap-3 shrink-0 bg-gradient-to-br from-slate-50 to-amber-50/40">
-              <div className="flex items-center gap-3.5 min-w-0 flex-1">
-                <div className="relative shrink-0">
-                  {avatarUrl ? (
-                    <img
-                      src={avatarUrl}
-                      alt={displayUserName}
-                      className="w-14 h-14 rounded-2xl object-cover border-2 border-white shadow-md"
-                    />
-                  ) : (
-                    <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-400 via-red-500 to-slate-900 text-white text-xl font-extrabold flex items-center justify-center shadow-md">
-                      {userInitial}
-                    </div>
-                  )}
-                  <button
-                    type="button"
-                    onClick={() => avatarInputRef.current?.click()}
-                    disabled={savingProfile}
-                    className="absolute -bottom-1.5 -right-1.5 w-6 h-6 rounded-full bg-slate-900 hover:bg-slate-800 text-white flex items-center justify-center shadow-md transition"
-                    title="Змінити фото"
-                  >
-                    <Camera className="w-3 h-3" />
-                  </button>
-                  <input
-                    ref={avatarInputRef}
-                    type="file"
-                    accept="image/*"
-                    onChange={handleAvatarFileChange}
-                    className="hidden"
-                  />
-                </div>
-
-                <div className="min-w-0 flex-1">
-                  {!isEditingName ? (
-                    <div className="flex items-center gap-1.5">
-                      <h3 className="text-base sm:text-lg font-extrabold text-slate-900 truncate">{displayUserName}</h3>
-                      <button
-                        type="button"
-                        onClick={() => { setNameDraft(fullName); setIsEditingName(true); }}
-                        className="p-1 rounded-lg text-slate-400 hover:text-amber-700 hover:bg-amber-100/60 transition shrink-0"
-                        title="Змінити ім’я"
-                      >
-                        <Pencil className="w-3.5 h-3.5" />
-                      </button>
-                    </div>
-                  ) : (
-                    <form onSubmit={handleSaveProfileName} className="flex items-center gap-1.5">
-                      <input
-                        type="text"
-                        maxLength={40}
-                        autoFocus
-                        value={nameDraft}
-                        onChange={(e) => setNameDraft(e.target.value)}
-                        placeholder="Твоє ім’я..."
-                        className="w-full px-2.5 py-1 rounded-lg border border-amber-400 bg-white text-sm font-bold text-slate-900 focus:outline-none"
-                      />
-                      <button
-                        type="submit"
-                        disabled={savingProfile}
-                        className="p-1.5 rounded-lg bg-emerald-600 text-white hover:bg-emerald-700 shrink-0"
-                      >
-                        <Check className="w-3.5 h-3.5" />
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setIsEditingName(false)}
-                        className="p-1.5 rounded-lg bg-slate-200 text-slate-600 hover:bg-slate-300 shrink-0"
-                      >
-                        <X className="w-3.5 h-3.5" />
-                      </button>
-                    </form>
-                  )}
-
-                  <p className="text-xs text-slate-500 truncate">{user.email}</p>
-                  <div className="flex flex-wrap items-center gap-2 mt-1">
-                    {isPro ? (
-                      <span className="inline-flex items-center gap-1 bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full text-[11px] font-bold">
-                        <Crown className="w-3 h-3" /> PRO {formatProUntilDate(proUntil)}
-                      </span>
-                    ) : (
-                      <button
-                        type="button"
-                        onClick={() => { setShowProfileDrawer(false); setProCheckMsg(''); setShowPaywall(true); }}
-                        className="inline-flex items-center gap-1 bg-slate-900 hover:bg-slate-800 text-white px-2.5 py-0.5 rounded-full text-[11px] font-bold transition"
-                      >
-                        <Crown className="w-3 h-3 text-amber-400" /> Активувати PRO
-                      </button>
-                    )}
-                    {avatarUrl && (
-                      <button
-                        type="button"
-                        onClick={handleRemoveAvatar}
-                        className="text-[11px] text-slate-400 hover:text-rose-600 underline"
-                      >
-                        Видалити фото
-                      </button>
-                    )}
-                  </div>
-                  {profileSavedMsg && (
-                    <p className="text-[11px] font-semibold text-emerald-600 mt-0.5">{profileSavedMsg}</p>
-                  )}
-                </div>
-              </div>
-
-              <button
-                type="button"
-                onClick={() => setShowProfileDrawer(false)}
-                className="p-2 rounded-full bg-white border border-slate-200 text-slate-600 hover:bg-slate-100 shrink-0"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-
-            <div className="px-5 pt-3 pb-2 shrink-0">
-              <div className="grid grid-cols-4 gap-1 bg-slate-100 p-1 rounded-xl">
-                <button
-                  type="button"
-                  onClick={() => setProfileTab('pet')}
-                  className={`py-2 px-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition ${
-                    profileTab === 'pet' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'
-                  }`}
-                >
-                  🐱 Кіт
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setProfileTab('overview')}
-                  className={`py-2 px-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition ${
-                    profileTab === 'overview' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'
-                  }`}
-                >
-                  Огляд
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setProfileTab('achievements')}
-                  className={`py-2 px-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition ${
-                    profileTab === 'achievements' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'
-                  }`}
-                >
-                  Ачівки ({unlockedCount}/{userAchievements.length})
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setProfileTab('dictionary')}
-                  className={`py-2 px-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition ${
-                    profileTab === 'dictionary' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'
-                  }`}
-                >
-                  Словник ({learnedWordsList.length + customWords.length})
-                </button>
-              </div>
-            </div>
-
-            <div className="overflow-y-auto flex-1 px-5 py-3 space-y-5">
-              {profileTab === 'pet' && (
-                <div className="space-y-4">
-                  <div className="bg-gradient-to-br from-amber-50 via-orange-50/70 to-white border-2 border-amber-200 rounded-3xl p-5 text-center space-y-3 relative">
-                    <div className="flex items-center justify-between text-xs">
-                      <span className="px-2.5 py-1 rounded-full bg-amber-200/70 text-amber-950 font-extrabold">
-                        {catStageInfo.current.badge} • {catStageInfo.current.title}
-                      </span>
-                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white border border-amber-200 font-extrabold text-amber-900">
-                        <Coins className="w-3.5 h-3.5 text-amber-500" /> {coins}
-                      </span>
-                    </div>
-
-                    <div className="relative w-24 h-24 mx-auto rounded-3xl bg-white border-2 border-amber-200 shadow-sm flex items-center justify-center text-6xl select-none">
-                      <span>{catStageInfo.current.emoji}</span>
-                      {equippedAccessoryObj && (
-                        <span className="absolute -top-3 -right-3 text-3xl bg-amber-50 border border-amber-200 rounded-2xl p-1 shadow-xs">
-                          {equippedAccessoryObj.icon}
-                        </span>
-                      )}
-                    </div>
-
-                    <div>
-                      {!isEditingPetName ? (
-                        <div className="inline-flex items-center gap-1.5">
-                          <h4 className="text-xl font-extrabold text-slate-900">{pet.name}</h4>
-                          <button
-                            type="button"
-                            onClick={() => { setPetNameDraft(pet.name); setIsEditingPetName(true); }}
-                            className="p-1 rounded-lg text-slate-400 hover:text-amber-700 hover:bg-amber-100"
-                            title="Перейменувати кота"
-                          >
-                            <Pencil className="w-3.5 h-3.5" />
-                          </button>
-                        </div>
-                      ) : (
-                        <form onSubmit={handleSavePetName} className="inline-flex items-center gap-1.5">
-                          <input
-                            type="text"
-                            maxLength={25}
-                            autoFocus
-                            value={petNameDraft}
-                            onChange={(e) => setPetNameDraft(e.target.value)}
-                            className="px-2.5 py-1 rounded-lg border border-amber-400 bg-white text-sm font-bold text-slate-900"
-                          />
-                          <button type="submit" className="p-1.5 rounded-lg bg-emerald-600 text-white">
-                            <Check className="w-3.5 h-3.5" />
-                          </button>
-                          <button type="button" onClick={() => setIsEditingPetName(false)} className="p-1.5 rounded-lg bg-slate-200 text-slate-600">
-                            <X className="w-3.5 h-3.5" />
-                          </button>
-                        </form>
-                      )}
-                      <p className="text-xs text-slate-600 mt-1">{catReaction}</p>
-                    </div>
-
-                    <div className="grid grid-cols-2 gap-3 text-left pt-1">
-                      <div className="bg-white/90 p-3 rounded-2xl border border-rose-100 space-y-1.5">
-                        <div className="flex items-center justify-between text-[11px] font-bold">
-                          <span className="text-rose-700 flex items-center gap-1">
-                            <Heart className="w-3 h-3 fill-rose-500 text-rose-500" /> Ситість
-                          </span>
-                          <span className="text-slate-700">{pet.hunger ?? 80}%</span>
-                        </div>
-                        <div className="w-full h-2 rounded-full bg-rose-100 overflow-hidden">
-                          <div
-                            className="h-full bg-rose-500 rounded-full transition-all"
-                            style={{ width: `${pet.hunger ?? 80}%` }}
-                          />
-                        </div>
-                        <p className="text-[10px] text-slate-400">
-                          {(pet.hunger ?? 80) >= 70
-                            ? 'Від 70% — 1-ша підказка безкоштовно, далі +20 🪙 (-6%/год)'
-                            : 'Погодуй до 70% для бонусу (-6%/год без їжі)'}
-                        </p>
-                      </div>
-
-                      <div className="bg-white/90 p-3 rounded-2xl border border-amber-100 space-y-1.5">
-                        <div className="flex items-center justify-between text-[11px] font-bold">
-                          <span className="text-amber-800">Ріст кота</span>
-                          <span className="text-slate-700">
-                            {catStageInfo.next ? `${pet.xp || 0}/${catStageInfo.next.minXp}` : 'MAX'}
-                          </span>
-                        </div>
-                        <div className="w-full h-2 rounded-full bg-amber-100 overflow-hidden">
-                          <div
-                            className="h-full bg-amber-500 rounded-full transition-all"
-                            style={{ width: `${catStageInfo.progressPercent}%` }}
-                          />
-                        </div>
-                        <p className="text-[10px] text-slate-400">
-                          {catStageInfo.next ? `До «${catStageInfo.next.title}»` : 'Максимальний рівень!'}
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="space-y-2.5">
-                    <div className="flex items-center justify-between">
-                      <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500">Крамничка їжі та преміум-аксесуарів</h4>
-                      <span className="text-xs font-bold text-amber-700">Баланс: {coins} 🪙</span>
-                    </div>
-
-                    <div className="grid grid-cols-1 gap-2">
-                      {SHOP_ITEMS.map((item) => {
-                        const isAccessory = item.type === 'accessory';
-                        const isOwned = isAccessory && (pet.ownedItems || []).includes(item.id);
-                        const isEquipped = isAccessory && pet.equippedAccessory === item.id;
-                        const canAfford = coins >= item.price;
-
-                        return (
-                          <div
-                            key={item.id}
-                            className="flex items-center justify-between gap-3 p-3 rounded-2xl border border-slate-200 bg-slate-50/70"
-                          >
-                            <div className="flex items-center gap-3 min-w-0">
-                              <span className="text-2xl shrink-0">{item.icon}</span>
-                              <div className="min-w-0">
-                                <div className="text-xs font-extrabold text-slate-900 truncate flex items-center gap-1.5">
-                                  <span>{item.name}</span>
-                                  {item.price >= 1000 && (
-                                    <span className="px-1.5 py-0.2 rounded bg-violet-100 text-violet-800 text-[9px] font-black">
-                                      VIP
-                                    </span>
-                                  )}
-                                </div>
-                                <div className="text-[11px] text-slate-500 leading-snug">{item.desc}</div>
-                              </div>
-                            </div>
-
-                            <button
-                              type="button"
-                              onClick={() => handleBuyShopItem(item)}
-                              disabled={!isOwned && !canAfford}
-                              className={`shrink-0 px-3 py-2 rounded-xl text-xs font-extrabold transition ${
-                                isEquipped
-                                  ? 'bg-emerald-600 text-white'
-                                  : isOwned
-                                    ? 'bg-slate-200 hover:bg-slate-300 text-slate-800'
-                                    : canAfford
-                                      ? 'bg-amber-500 hover:bg-amber-600 text-slate-950 shadow-xs'
-                                      : 'bg-slate-200 text-slate-400 cursor-not-allowed'
-                              }`}
-                            >
-                              {isEquipped ? 'Одягнено ✓' : isOwned ? 'Одягнути' : `${item.price} 🪙`}
-                            </button>
-                          </div>
-                        );
-                      })}
-                    </div>
-                  </div>
-                </div>
-              )}
-
-              {profileTab === 'overview' && (
-                <>
-                  <div className="bg-slate-900 text-white rounded-2xl p-4 flex items-center justify-between gap-3">
-                    <div>
-                      <div className="text-[11px] uppercase tracking-wider text-slate-400 font-bold">Поточний ранг</div>
-                      <div className="text-sm sm:text-base font-extrabold text-amber-400 mt-0.5">{getRank()}</div>
-                    </div>
-                    <Trophy className="w-7 h-7 text-amber-400 shrink-0" />
-                  </div>
-
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
-                    <div className="bg-amber-50 border border-amber-200 rounded-2xl p-3">
-                      <div className="text-lg font-extrabold text-amber-900">{xp}</div>
-                      <div className="text-[10px] font-semibold text-amber-700 uppercase">Усього XP</div>
-                    </div>
-                    <div className="bg-yellow-50 border border-yellow-200 rounded-2xl p-3">
-                      <div className="text-lg font-extrabold text-yellow-900">{coins} 🪙</div>
-                      <div className="text-[10px] font-semibold text-yellow-700 uppercase">Монети</div>
-                    </div>
-                    <div className="bg-emerald-50 border border-emerald-200 rounded-2xl p-3">
-                      <div className="text-lg font-extrabold text-emerald-900">{learnedIds.length}</div>
-                      <div className="text-[10px] font-semibold text-emerald-700 uppercase">Слів</div>
-                    </div>
-                    <div className="bg-sky-50 border border-sky-200 rounded-2xl p-3">
-                      <div className="text-lg font-extrabold text-sky-900">{completedGrammarIds.length}</div>
-                      <div className="text-[10px] font-semibold text-sky-700 uppercase">Граматика</div>
-                    </div>
-                  </div>
-
-                  <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3">
-                    <div className="flex items-center justify-between">
-                      <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500">Прогрес за рівнями A1–B2</h4>
-                      <span className="text-xs font-bold text-slate-700">
-                        {learnedWordsList.length} / {vocabulary.length} слів
-                      </span>
-                    </div>
-                    <div className="space-y-2.5">
-                      {levelProgressSummary.map((item) => {
-                        const lvlTheme = LEVEL_STYLES[item.level] || LEVEL_STYLES.A1;
-                        return (
-                          <div key={item.level} className="space-y-1">
-                            <div className="flex items-center justify-between text-xs">
-                              <span className="font-bold text-slate-800 flex items-center gap-1.5">
-                                <span className={`px-1.5 py-0.2 rounded text-[10px] font-extrabold border ${lvlTheme.badge}`}>
-                                  {item.level}
-                                </span>
-                                <span>{lvlTheme.subtitle}</span>
-                              </span>
-                              <span className="text-slate-500 font-medium">
-                                {item.learned} з {item.total} ({item.percent}%)
-                              </span>
-                            </div>
-                            <div className="w-full h-2 rounded-full bg-slate-200 overflow-hidden">
-                              <div
-                                className={`h-full rounded-full transition-all ${lvlTheme.bar}`}
-                                style={{ width: `${item.percent}%` }}
-                              />
-                            </div>
-                          </div>
-                        );
-                      })}
-                    </div>
-                  </div>
-
-                  {nextAchievement && (
-                    <div className="bg-amber-50/70 border border-amber-200 rounded-2xl p-4 space-y-2">
-                      <div className="flex items-center justify-between text-xs">
-                        <span className="font-bold text-amber-900">
-                          Наступна нагорода: {nextAchievement.icon} {nextAchievement.title}
-                        </span>
-                        <span className="font-bold text-amber-800">
-                          {nextAchievement.current} / {nextAchievement.target}
-                        </span>
-                      </div>
-                      <div className="w-full h-2 rounded-full bg-amber-200/70 overflow-hidden">
-                        <div
-                          className="h-full bg-amber-500 rounded-full transition-all"
-                          style={{ width: `${nextAchievement.percent}%` }}
-                        />
-                      </div>
-                      <p className="text-[11px] text-amber-800">{nextAchievement.desc}</p>
-                    </div>
-                  )}
-                </>
-              )}
-
-              {profileTab === 'achievements' && (
-                <div className="space-y-4">
-                  {nextAchievement ? (
-                    <div className="bg-amber-50 border border-amber-200 rounded-2xl p-3.5 space-y-2">
-                      <div className="flex items-center justify-between text-xs">
-                        <span className="font-bold text-amber-950">
-                          Найближча ачівка: {nextAchievement.icon} {nextAchievement.title}
-                        </span>
-                        <span className="font-bold text-amber-800">
-                          {nextAchievement.current} / {nextAchievement.target} ({nextAchievement.percent}%)
-                        </span>
-                      </div>
-                      <div className="w-full h-2 rounded-full bg-amber-200 overflow-hidden">
-                        <div
-                          className="h-full bg-amber-500 rounded-full transition-all"
-                          style={{ width: `${nextAchievement.percent}%` }}
-                        />
-                      </div>
-                    </div>
-                  ) : (
-                    <div className="bg-emerald-50 border border-emerald-200 rounded-2xl p-3 text-center text-xs font-bold text-emerald-800">
-                      Усі {userAchievements.length} досягнень відкрито!
-                    </div>
-                  )}
-
-                  <div className="flex items-center gap-2">
-                    {[
-                      { id: 'all', label: `Усі (${userAchievements.length})` },
-                      { id: 'unlocked', label: `Відкриті (${unlockedCount})` },
-                      { id: 'locked', label: `Закриті (${userAchievements.length - unlockedCount})` },
-                    ].map((tab) => (
-                      <button
-                        key={tab.id}
-                        type="button"
-                        onClick={() => setAchFilter(tab.id)}
-                        className={`px-3 py-1.5 rounded-full text-xs font-bold transition ${
-                          achFilter === tab.id
-                            ? 'bg-slate-900 text-white'
-                            : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-                        }`}
-                      >
-                        {tab.label}
-                      </button>
-                    ))}
-                  </div>
-
-                  <div className="grid grid-cols-1 gap-2.5">
-                    {filteredAchievements.map((ach) => (
-                      <div
-                        key={ach.id}
-                        className={`flex items-center gap-3 p-3 rounded-xl border text-left ${
-                          ach.unlocked
-                            ? 'bg-amber-50/80 border-amber-200 text-slate-900'
-                            : 'bg-slate-50 border-slate-200 text-slate-400 opacity-70'
-                        }`}
-                      >
-                        <span className="text-xl shrink-0">{ach.unlocked ? ach.icon : '🔒'}</span>
-                        <div className="min-w-0 flex-1">
-                          <div className="text-xs font-bold truncate">{ach.title}</div>
-                          <div className="text-[11px] leading-snug">{ach.desc}</div>
-                          {!ach.unlocked && ach.target > 1 && (
-                            <div className="text-[10px] font-semibold text-slate-500 mt-1">
-                              Прогрес: {ach.current} / {ach.target}
-                            </div>
-                          )}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {profileTab === 'dictionary' && (
-                <div className="space-y-3.5">
-                  <div className="grid grid-cols-2 gap-1.5 bg-slate-100 p-1 rounded-xl">
-                    <button
-                      type="button"
-                      onClick={() => setDictSubTab('base')}
-                      className={`py-2 px-2 rounded-lg text-xs font-bold transition ${
-                        dictSubTab === 'base' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600 hover:text-slate-900'
-                      }`}
-                    >
-                      Вивчені з бази ({learnedWordsList.length})
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setDictSubTab('custom')}
-                      className={`py-2 px-2 rounded-lg text-xs font-bold transition ${
-                        dictSubTab === 'custom' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600 hover:text-slate-900'
-                      }`}
-                    >
-                      Мій власний ({customWords.length})
-                    </button>
-                  </div>
-
-                  {dictSubTab === 'custom' ? (
-                    <div className="space-y-4">
-                      <div className="bg-rose-50/70 border border-rose-200 rounded-2xl p-3 text-[11px] text-rose-900 leading-relaxed">
-                        <strong>Твій особистий словник.</strong> Додавай сюди будь-які свої слова зі занять чи книг — вони збережені приватно лише для тебе, і ти можеш тренувати їх на картках, у тесті та правописі.
-                      </div>
-
-                      <form onSubmit={handleAddCustomWord} className="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-2.5">
-                        <div className="text-xs font-extrabold text-slate-800">Додати нове слово:</div>
-                        <div className="grid grid-cols-3 gap-2">
-                          <select
-                            value={newCustomArticle}
-                            onChange={(e) => setNewCustomArticle(e.target.value)}
-                            className="px-2.5 py-2 rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-800 focus:outline-none focus:border-amber-400"
-                          >
-                            <option value="">Без артикля</option>
-                            <option value="der">der</option>
-                            <option value="die">die</option>
-                            <option value="das">das</option>
-                          </select>
-                          <input
-                            type="text"
-                            required
-                            maxLength={60}
-                            value={newCustomWord}
-                            onChange={(e) => setNewCustomWord(e.target.value)}
-                            placeholder="Німецьке слово..."
-                            className="col-span-2 px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-900 focus:outline-none focus:border-amber-400"
-                          />
-                        </div>
-                        <input
-                          type="text"
-                          required
-                          maxLength={100}
-                          value={newCustomTranslation}
-                          onChange={(e) => setNewCustomTranslation(e.target.value)}
-                          placeholder="Переклад українською..."
-                          className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs text-slate-900 focus:outline-none focus:border-amber-400"
-                        />
-                        <input
-                          type="text"
-                          maxLength={160}
-                          value={newCustomExample}
-                          onChange={(e) => setNewCustomExample(e.target.value)}
-                          placeholder="Приклад речення (необов’язково)..."
-                          className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs text-slate-700 focus:outline-none focus:border-amber-400"
-                        />
-                        <button
-                          type="submit"
-                          disabled={!newCustomWord.trim() || !newCustomTranslation.trim()}
-                          className="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 disabled:opacity-40 text-white font-bold text-xs flex items-center justify-center gap-1.5 transition"
-                        >
-                          <Plus className="w-4 h-4 text-amber-400" /> Зберегти у мій словник
-                        </button>
-                      </form>
-
-                      {customWords.length > 0 && (
-                        <div className="grid grid-cols-3 gap-1.5">
-                          <button
-                            type="button"
-                            onClick={() => handleStartCustomPractice('cards')}
-                            className="py-2 px-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-[11px] transition"
-                          >
-                            Картки ({customWords.length})
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => handleStartCustomPractice('quiz')}
-                            className="py-2 px-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-[11px] transition"
-                          >
-                            Тест
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => handleStartCustomPractice('spelling')}
-                            className="py-2 px-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-[11px] transition"
-                          >
-                            Правопис
-                          </button>
-                        </div>
-                      )}
-
-                      {customWords.length === 0 ? (
-                        <p className="text-xs text-slate-400 bg-slate-50 border border-slate-200 rounded-2xl p-6 text-center">
-                          У твоєму приватному словнику поки немає слів. Додай перше слово у формі вище!
-                        </p>
-                      ) : (
-                        <div className="divide-y divide-slate-100 border border-slate-200 rounded-2xl bg-slate-50/60">
-                          {customWords.map((cw) => (
-                            <div key={cw.id} className="flex items-center justify-between gap-2 px-3.5 py-2.5 text-xs">
-                              <div className="min-w-0">
-                                <div className="font-bold text-slate-900 truncate">
-                                  {cw.article ? `${cw.article} ` : ''}{cw.word}
-                                  <span className="font-normal text-slate-500 ml-1.5">— {cw.translation}</span>
-                                </div>
-                                {cw.example && (
-                                  <div className="text-[11px] text-slate-400 truncate">«{cw.example}»</div>
-                                )}
-                              </div>
-                              <div className="flex items-center gap-1 shrink-0">
-                                <button
-                                  type="button"
-                                  onClick={() => speakGerman(cw.word, cw.article)}
-                                  className="p-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-800 transition"
-                                  title="Прослухати"
-                                >
-                                  <Volume2 className="w-3.5 h-3.5" />
-                                </button>
-                                <button
-                                  type="button"
-                                  onClick={() => handleDeleteCustomWord(cw.id)}
-                                  className="p-1.5 rounded-lg bg-white hover:bg-rose-50 text-slate-400 hover:text-rose-600 border border-slate-200 transition"
-                                  title="Видалити слово"
-                                >
-                                  <Trash2 className="w-3.5 h-3.5" />
-                                </button>
-                              </div>
-                            </div>
-                          ))}
-                        </div>
-                      )}
-                    </div>
-                  ) : (
-                    <>
-                      {learnedWordsList.length > 0 && (
-                        <button
-                          type="button"
-                          onClick={handleStartLearnedQuizFromProfile}
-                          className="w-full py-2.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition shadow-xs"
-                        >
-                          <BrainCircuit className="w-4 h-4" />
-                          <span>
-                            Тренувати лише вивчені (Тест{dictLevelFilter !== 'ALL' ? ` • ${dictLevelFilter}` : ''})
-                          </span>
-                        </button>
-                      )}
-
-                      <div className="flex flex-col gap-2">
-                        <div className="relative">
-                          <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
-                          <input
-                            type="text"
-                            value={dictSearch}
-                            onChange={(e) => setDictSearch(e.target.value)}
-                            placeholder="Пошук слова або перекладу..."
-                            className="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:border-amber-400"
-                          />
-                        </div>
-                        <div className="flex items-center gap-1 overflow-x-auto">
-                          {['ALL', ...LEVELS].map((lvl) => (
-                            <button
-                              key={lvl}
-                              type="button"
-                              onClick={() => setDictLevelFilter(lvl)}
-                              className={`px-2.5 py-1.5 rounded-xl text-xs font-bold transition shrink-0 ${
-                                dictLevelFilter === lvl
-                                  ? 'bg-slate-900 text-white'
-                                  : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-                              }`}
-                            >
-                              {lvl === 'ALL' ? 'Усі' : lvl}
-                            </button>
-                          ))}
-                        </div>
-                      </div>
-
-                      {learnedWordsList.length === 0 ? (
-                        <p className="text-xs text-slate-400 bg-slate-50 border border-slate-200 rounded-2xl p-6 text-center">
-                          Ти ще не додав вивчених слів. Натискай «Знаю» або проходь тести, щоб вони з’явилися тут.
-                        </p>
-                      ) : filteredDictionaryWords.length === 0 ? (
-                        <p className="text-xs text-slate-400 bg-slate-50 border border-slate-200 rounded-2xl p-6 text-center">
-                          За твоїм запитом слів не знайдено.
-                        </p>
-                      ) : (
-                        <div className="divide-y divide-slate-100 border border-slate-200 rounded-2xl bg-slate-50/60">
-                          {filteredDictionaryWords.map((w) => (
-                            <div key={w.id} className="flex items-center justify-between gap-2 px-3.5 py-2.5 text-xs">
-                              <div className="min-w-0">
-                                <span className="font-bold text-slate-900">
-                                  {w.article ? `${w.article} ` : ''}{w.word}
-                                </span>
-                                <span className="text-slate-500 ml-1.5">— {w.translation}</span>
-                              </div>
-                              <div className="flex items-center gap-1.5 shrink-0">
-                                <button
-                                  type="button"
-                                  onClick={() => speakGerman(w.word, w.article)}
-                                  className="p-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-800 transition"
-                                  title="Повторити вимову"
-                                >
-                                  <Volume2 className="w-3.5 h-3.5" />
-                                </button>
-                                <button
-                                  type="button"
-                                  onClick={() => {
-                                    setDailyMixItems([]);
-                                    setCourseSection('vocabulary');
-                                    setPracticeAllLearnedMode(false);
-                                    setPracticeCustomMode(false);
-                                    setSelectedLevel(w.level);
-                                    setSelectedCategory(w.category);
-                                    setReviewLearnedInModule(true);
-                                    setMode('cards');
-                                    setCurrentIndex(0);
-                                    setIsFlipped(false);
-                                    setShowProfileDrawer(false);
-                                  }}
-                                  className="px-2 py-1 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-[10px] font-bold text-slate-700 transition"
-                                >
-                                  Повторити
-                                </button>
-                                <span className={`px-1.5 py-0.5 rounded-md border text-[10px] font-extrabold ${(LEVEL_STYLES[w.level] || LEVEL_STYLES.A1).badge}`}>
-                                  {w.level}
-                                </span>
-                              </div>
-                            </div>
-                          ))}
-                        </div>
-                      )}
-                    </>
-                  )}
-                </div>
-              )}
-            </div>
-
-            <div className="p-4 border-t border-slate-100 flex items-center justify-between gap-3 shrink-0 bg-white">
-              <button
-                type="button"
-                onClick={handleLogout}
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-rose-600 hover:text-rose-700 px-3 py-2 rounded-xl hover:bg-rose-50 transition"
-              >
-                <LogOut className="w-3.5 h-3.5" /> Вийти з акаунта
-              </button>
-              <button
-                type="button"
-                onClick={() => setShowProfileDrawer(false)}
-                className="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold hover:bg-slate-800 transition"
-              >
-                Закрити
-              </button>
-            </div>
-          </aside>
-        </div>
-      )}
-
+      {/* МОДАЛКА АВТОРИЗАЦІЇ */}
       {showAuthModal && (
-        <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative space-y-5">
-            <button onClick={() => setShowAuthModal(false)} className="absolute top-5 right-5 p-2 rounded-full bg-slate-100 text-slate-600"><X className="w-4 h-4" /></button>
+        <div className="fixed inset-0 bg-stone-950/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+          <div className="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative space-y-5 border border-[#E6E2D8]">
+            <button onClick={() => setShowAuthModal(false)} className="absolute top-5 right-5 p-2 rounded-full bg-stone-100 text-stone-600"><X className="w-4 h-4" /></button>
 
             {(authMode === 'login' || authMode === 'register') && (
-              <div className="inline-flex bg-slate-100 p-1 rounded-xl w-full">
-                <button type="button" onClick={() => openAuth('login')} className={`flex-1 py-2 rounded-lg text-xs font-bold ${authMode === 'login' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500'}`}>Вхід</button>
-                <button type="button" onClick={() => openAuth('register')} className={`flex-1 py-2 rounded-lg text-xs font-bold ${authMode === 'register' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500'}`}>Реєстрація</button>
+              <div className="inline-flex bg-[#F5F3EE] p-1 rounded-xl w-full">
+                <button type="button" onClick={() => openAuth('login')} className={`flex-1 py-2 rounded-lg text-xs font-extrabold ${authMode === 'login' ? 'bg-[#0F2922] text-white shadow-xs' : 'text-stone-500'}`}>Вхід</button>
+                <button type="button" onClick={() => openAuth('register')} className={`flex-1 py-2 rounded-lg text-xs font-extrabold ${authMode === 'register' ? 'bg-[#0F2922] text-white shadow-xs' : 'text-stone-500'}`}>Реєстрація</button>
               </div>
             )}
 
-            <h3 className="text-2xl font-extrabold text-slate-900">
+            <h3 className="text-2xl font-extrabold text-stone-900">
               {authMode === 'login' && 'З поверненням!'}
               {authMode === 'register' && 'Створити акаунт'}
               {authMode === 'forgot' && 'Відновлення пароля'}
@@ -4771,26 +4941,26 @@ export default function App() {
             ) : (
               <form onSubmit={handleAuthSubmit} className="space-y-3.5">
                 {authMode !== 'update_password' && (
-                  <input type="email" required value={authEmail} onChange={(e) => setAuthEmail(e.target.value)} placeholder="Електронна пошта" className="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm" />
+                  <input type="email" required value={authEmail} onChange={(e) => setAuthEmail(e.target.value)} placeholder="Електронна пошта" className="w-full px-4 py-3 rounded-xl border border-stone-300 text-sm" />
                 )}
 
                 {(authMode === 'login' || authMode === 'register') && (
                   <div className="space-y-1">
-                    <input type="password" required minLength={6} value={authPassword} onChange={(e) => setAuthPassword(e.target.value)} placeholder="Пароль (мінімум 6 символів)" className="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm" />
+                    <input type="password" required minLength={6} value={authPassword} onChange={(e) => setAuthPassword(e.target.value)} placeholder="Пароль (мінімум 6 символів)" className="w-full px-4 py-3 rounded-xl border border-stone-300 text-sm" />
                     {authMode === 'login' && (
                       <div className="text-right">
-                        <button type="button" onClick={() => openAuth('forgot')} className="text-xs font-semibold text-amber-600 hover:underline">Забули пароль?</button>
+                        <button type="button" onClick={() => openAuth('forgot')} className="text-xs font-bold text-amber-700 hover:underline">Забули пароль?</button>
                       </div>
                     )}
                   </div>
                 )}
 
                 {authMode === 'update_password' && (
-                  <input type="password" required minLength={6} value={newPassword} onChange={(e) => setNewPassword(e.target.value)} placeholder="Новий пароль (мінімум 6 символів)" className="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm" />
+                  <input type="password" required minLength={6} value={newPassword} onChange={(e) => setNewPassword(e.target.value)} placeholder="Новий пароль (мінімум 6 символів)" className="w-full px-4 py-3 rounded-xl border border-stone-300 text-sm" />
                 )}
 
                 {authMode === 'register' && (
-                  <label className="flex items-start gap-2.5 text-xs text-slate-600 cursor-pointer">
+                  <label className="flex items-start gap-2.5 text-xs text-stone-600 cursor-pointer">
                     <input type="checkbox" checked={agreedTerms} onChange={(e) => setAgreedTerms(e.target.checked)} className="mt-0.5 rounded" />
                     <span>
                       Погоджуюся з <button type="button" onClick={() => setLegalModal('privacy')} className="text-amber-700 underline font-semibold">Політикою конфіденційності</button> та <button type="button" onClick={() => setLegalModal('offer')} className="text-amber-700 underline font-semibold">Публічною офертою</button>.
@@ -4800,7 +4970,7 @@ export default function App() {
 
                 {authError && <p className="text-xs font-semibold text-rose-600">{authError}</p>}
 
-                <button type="submit" disabled={authLoading} className="w-full py-3.5 rounded-2xl bg-slate-900 text-white font-bold text-sm flex items-center justify-center gap-2">
+                <button type="submit" disabled={authLoading} className="w-full py-3.5 rounded-2xl bg-[#0F2922] hover:bg-emerald-950 text-white font-extrabold text-sm flex items-center justify-center gap-2">
                   {authLoading && <Loader2 className="w-4 h-4 animate-spin" />}
                   <span>
                     {authMode === 'login' && 'Увійти'}
@@ -4815,17 +4985,18 @@ export default function App() {
         </div>
       )}
 
+      {/* ЮРИДИЧНА МОДАЛКА */}
       {legalModal && (
-        <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[60] flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-xl w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
+        <div className="fixed inset-0 bg-stone-950/60 backdrop-blur-xs z-[60] flex items-center justify-center p-4">
+          <div className="bg-white rounded-3xl max-w-xl w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden border border-[#E6E2D8]">
             <div className="p-5 border-b flex items-center justify-between">
               <div className="flex items-center gap-2">
-                {legalModal === 'privacy' ? <ShieldCheck className="w-5 h-5 text-emerald-600" /> : <FileText className="w-5 h-5 text-amber-600" />}
+                {legalModal === 'privacy' ? <ShieldCheck className="w-5 h-5 text-emerald-700" /> : <FileText className="w-5 h-5 text-amber-600" />}
                 <h3 className="font-extrabold text-lg">{legalModal === 'privacy' ? 'Політика конфіденційності' : 'Публічна оферта'}</h3>
               </div>
-              <button onClick={() => setLegalModal(null)} className="p-2 rounded-full bg-slate-100"><X className="w-4 h-4" /></button>
+              <button onClick={() => setLegalModal(null)} className="p-2 rounded-full bg-stone-100"><X className="w-4 h-4" /></button>
             </div>
-            <div className="p-5 overflow-y-auto space-y-3 text-xs sm:text-sm text-slate-700 leading-relaxed">
+            <div className="p-5 overflow-y-auto space-y-3 text-xs sm:text-sm text-stone-700 leading-relaxed">
               {(legalModal === 'privacy' ? PRIVACY_TEXT : OFFER_TEXT).map((item, idx) => (
                 <p key={idx}><strong>{item.title}.</strong> {item.body}</p>
               ))}
@@ -4834,41 +5005,42 @@ export default function App() {
         </div>
       )}
 
+      {/* МОДАЛКА PAYWALL (ОПЛАТА PRO) */}
       {showPaywall && (
-        <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative space-y-5 max-h-[92vh] overflow-y-auto">
-            <button onClick={() => setShowPaywall(false)} className="absolute top-5 right-5 p-2 rounded-full bg-slate-100"><X className="w-4 h-4" /></button>
+        <div className="fixed inset-0 bg-stone-950/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+          <div className="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative space-y-5 max-h-[92vh] overflow-y-auto border border-[#E6E2D8]">
+            <button onClick={() => setShowPaywall(false)} className="absolute top-5 right-5 p-2 rounded-full bg-stone-100"><X className="w-4 h-4" /></button>
             <div className="space-y-1.5">
-              <div className="inline-flex items-center gap-1.5 bg-amber-100 text-amber-800 px-3 py-1 rounded-full text-xs font-bold"><Crown className="w-3.5 h-3.5" /> Повний абонемент PRO</div>
-              <h3 className="text-2xl font-extrabold">Відкрий усі слова та граматику A1–B2</h3>
-              <p className="text-sm text-slate-600">Безкоштовно доступні перші 5 слів у кожній категорії всіх рівнів A1–B2 (усього 60 слів) та стартові уроки граматики. З підпискою відкривається вся база слів, усі уроки граматики та безлімітний ШІ-помічник.</p>
+              <div className="inline-flex items-center gap-1.5 bg-amber-100 text-amber-950 px-3 py-1 rounded-full text-xs font-extrabold"><Crown className="w-3.5 h-3.5 text-amber-600" /> Повний абонемент PRO</div>
+              <h3 className="text-2xl font-extrabold text-stone-900">Відкрий усі слова та граматику A1–B2</h3>
+              <p className="text-sm text-stone-600">Безкоштовно доступні перші 5 слів у кожній категорії всіх рівнів A1–B2 (усього 60 слів) та стартові уроки граматики. З підпискою відкривається вся база слів, усі уроки граматики та безлімітний ШІ-помічник.</p>
             </div>
 
             <div className="grid grid-cols-3 gap-2.5">
               {PLANS.map((plan) => (
-                <button key={plan.id} onClick={() => setSelectedPlan(plan.id)} className={`relative p-3.5 rounded-2xl border-2 text-left ${selectedPlan === plan.id ? 'border-amber-500 bg-amber-50/60' : 'border-slate-200'}`}>
-                  {plan.discount && <span className="absolute -top-2.5 right-2 bg-emerald-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">{plan.discount}</span>}
-                  <div className="text-xs font-bold text-slate-500">{plan.title}</div>
-                  <div className="my-2 text-xl font-extrabold">{plan.price} ₴</div>
-                  <div className="text-[11px] text-slate-600">{plan.perMonth} грн/міс</div>
+                <button key={plan.id} onClick={() => setSelectedPlan(plan.id)} className={`relative p-3.5 rounded-2xl border-2 text-left transition ${selectedPlan === plan.id ? 'border-amber-500 bg-amber-50/70' : 'border-stone-200'}`}>
+                  {plan.discount && <span className="absolute -top-2.5 right-2 bg-emerald-700 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">{plan.discount}</span>}
+                  <div className="text-xs font-bold text-stone-500">{plan.title}</div>
+                  <div className="my-2 text-xl font-extrabold text-stone-900">{plan.price} ₴</div>
+                  <div className="text-[11px] text-stone-600">{plan.perMonth} грн/міс</div>
                 </button>
               ))}
             </div>
 
             {!user ? (
               <div className="bg-amber-50 border border-amber-200 rounded-2xl p-4 flex items-center justify-between gap-3">
-                <p className="text-xs text-amber-900">Спершу увійди в акаунт, щоб система знала, на який e-mail активувати підписку.</p>
-                <button onClick={() => { setShowPaywall(false); openAuth('register'); }} className="shrink-0 bg-amber-500 text-slate-950 font-bold text-xs px-3.5 py-2.5 rounded-xl">Увійти</button>
+                <p className="text-xs text-amber-950">Спершу увійди в акаунт, щоб система знала, на який e-mail активувати підписку.</p>
+                <button onClick={() => { setShowPaywall(false); openAuth('register'); }} className="shrink-0 bg-amber-400 text-stone-950 font-black text-xs px-3.5 py-2.5 rounded-xl">Увійти</button>
               </div>
             ) : (
               <div className="space-y-3 pt-1">
-                <div className="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-2">
-                  <p className="text-xs text-slate-700 leading-relaxed">
+                <div className="bg-[#F5F3EE] border border-[#E6E2D8] rounded-2xl p-3.5 space-y-2">
+                  <p className="text-xs text-stone-700 leading-relaxed">
                     <strong>Крок 1.</strong> Скопіюй свій e-mail та обов’язково встав його в <strong>коментар до платежу</strong> у Monobank (сума: <strong>{currentPlanObj.price} грн</strong>):
                   </p>
-                  <div className="flex items-center justify-between gap-2 bg-white border border-slate-200 rounded-xl px-3 py-2">
-                    <span className="text-xs font-mono font-bold text-slate-800 truncate">{user.email}</span>
-                    <button onClick={handleCopyPayEmail} className="shrink-0 flex items-center gap-1 text-xs font-bold text-amber-700 hover:text-amber-800">
+                  <div className="flex items-center justify-between gap-2 bg-white border border-stone-200 rounded-xl px-3 py-2">
+                    <span className="text-xs font-mono font-bold text-stone-800 truncate">{user.email}</span>
+                    <button onClick={handleCopyPayEmail} className="shrink-0 flex items-center gap-1 text-xs font-extrabold text-amber-800 hover:text-amber-900">
                       {emailCopied ? <><Check className="w-3.5 h-3.5" /> Скопійовано</> : <><Copy className="w-3.5 h-3.5" /> Копіювати</>}
                     </button>
                   </div>
@@ -4878,24 +5050,24 @@ export default function App() {
                   href={MONO_JAR_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full py-3.5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm flex items-center justify-center gap-2 transition shadow-sm"
+                  className="w-full py-3.5 rounded-2xl bg-[#0F2922] hover:bg-emerald-950 text-white font-extrabold text-sm flex items-center justify-center gap-2 transition shadow-sm"
                 >
                   <span>Оплатити {currentPlanObj.price} грн на Монобанку</span>
-                  <ExternalLink className="w-4 h-4" />
+                  <ExternalLink className="w-4 h-4 text-amber-400" />
                 </a>
 
                 <button
                   type="button"
                   onClick={handleCheckProStatus}
                   disabled={checkingPro}
-                  className="w-full py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 font-semibold text-xs flex items-center justify-center gap-1.5 transition"
+                  className="w-full py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200 font-bold text-xs flex items-center justify-center gap-1.5 transition"
                 >
                   {checkingPro && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                   <span>Я вже оплатив — перевірити доступ PRO</span>
                 </button>
 
                 {proCheckMsg && (
-                  <p className="text-xs text-center text-amber-700 font-medium">{proCheckMsg}</p>
+                  <p className="text-xs text-center text-amber-800 font-semibold">{proCheckMsg}</p>
                 )}
               </div>
             )}
@@ -4903,12 +5075,13 @@ export default function App() {
         </div>
       )}
 
+      {/* МОДАЛКА ПОШИРЕННЯ ПРОГРЕСУ */}
       {showShareModal && (
-        <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl relative space-y-5 max-h-[90vh] overflow-y-auto">
-            <button onClick={() => setShowShareModal(false)} className="absolute top-5 right-5 p-2 rounded-full bg-slate-100"><X className="w-4 h-4" /></button>
-            <h3 className="text-xl font-extrabold">Поділитися прогресом</h3>
-            <div className="bg-gradient-to-br from-slate-900 via-slate-800 to-amber-900 text-white p-6 rounded-2xl space-y-4">
+        <div className="fixed inset-0 bg-stone-950/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+          <div className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl relative space-y-5 max-h-[90vh] overflow-y-auto border border-[#E6E2D8]">
+            <button onClick={() => setShowShareModal(false)} className="absolute top-5 right-5 p-2 rounded-full bg-stone-100"><X className="w-4 h-4" /></button>
+            <h3 className="text-xl font-extrabold text-stone-900">Поділитися прогресом</h3>
+            <div className="bg-gradient-to-br from-[#0F2922] via-emerald-950 to-stone-900 text-white p-6 rounded-2xl space-y-4">
               <div className="flex justify-between"><span className="font-bold text-amber-400 text-sm">deutsch mit Dmytro 🇩🇪</span><Sparkles className="w-4 h-4 text-amber-300" /></div>
               <div className="grid grid-cols-3 gap-2 text-center">
                 <div className="bg-white/10 rounded-xl p-2.5"><div className="text-xl font-extrabold">{xp}</div><div className="text-[10px] uppercase">Балів XP</div></div>
@@ -4919,8 +5092,8 @@ export default function App() {
 
             <div className="space-y-2.5">
               <div className="flex items-center justify-between">
-                <h4 className="text-sm font-bold text-slate-900">Досягнення</h4>
-                <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900">
+                <h4 className="text-sm font-bold text-stone-900">Досягнення</h4>
+                <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-950">
                   {unlockedCount} з {userAchievements.length}
                 </span>
               </div>
@@ -4929,7 +5102,7 @@ export default function App() {
                   <div
                     key={ach.id}
                     className={`flex items-center gap-3 p-2.5 rounded-xl border text-left ${
-                      ach.unlocked ? 'bg-amber-50/80 border-amber-200 text-slate-900' : 'bg-slate-50 border-slate-200 text-slate-400 opacity-65'
+                      ach.unlocked ? 'bg-amber-50/80 border-amber-200 text-stone-900' : 'bg-[#F5F3EE] border-[#E6E2D8] text-stone-400 opacity-65'
                     }`}
                   >
                     <span className="text-xl shrink-0">{ach.unlocked ? ach.icon : '🔒'}</span>
@@ -4942,7 +5115,7 @@ export default function App() {
               </div>
             </div>
 
-            <button onClick={handleCopyShare} className="w-full py-3 rounded-xl bg-amber-500 text-slate-950 font-bold text-sm flex items-center justify-center gap-2">
+            <button onClick={handleCopyShare} className="w-full py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-stone-950 font-black text-sm flex items-center justify-center gap-2">
               {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
               {copied ? 'Скопійовано!' : 'Скопіювати результат'}
             </button>
