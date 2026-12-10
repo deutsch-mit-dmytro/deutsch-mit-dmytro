@@ -3,7 +3,7 @@ import { createClient } from '@supabase/supabase-js';
 import {
   Volume2, Flame, Trophy, CheckCircle2, XCircle,
   Share2, Sparkles, BookOpen, BrainCircuit, ArrowRight,
-  RotateCcw, Crown, Check, Copy, X, Loader2, LogOut, User, ShieldCheck, FileText, ExternalLink, Search, Keyboard, Compass, Camera, Pencil, Coins, Lightbulb, ShoppingBag, Heart, HelpCircle, MessageCircle, Send, Plus, Trash2, ClipboardList, Snowflake, Puzzle, Lock, ArrowLeft, Zap, Home, Award, Library, ChevronRight
+  RotateCcw, Crown, Check, Copy, X, Loader2, LogOut, User, ShieldCheck, FileText, ExternalLink, Search, Keyboard, Compass, Camera, Pencil, Coins, Lightbulb, ShoppingBag, Heart, HelpCircle, MessageCircle, Send, Plus, Trash2, ClipboardList, Snowflake, Puzzle, Lock, ArrowLeft, Zap, Home, Award, Library, ChevronRight, AlertTriangle
 } from 'lucide-react';
 import { GRAMMAR_LESSONS as GRAMMAR_LESSONS_A1 } from './grammarData';
 import { GRAMMAR_LESSONS_A2 } from './grammarDataA2';
@@ -165,7 +165,8 @@ const DEFAULT_PET = {
   lastDecayDate: null,
   lastDecayAt: null,
   completedGrammarIds: [],
-  dailyMixDate: null
+  dailyMixDate: null,
+  errorBank: []
 };
 
 const QUICK_AI_PROMPTS = [
@@ -445,8 +446,14 @@ export default function App() {
   const [vocabulary, setVocabulary] = useState(FALLBACK_DATA);
   const [loading, setLoading] = useState(true);
 
-  // Головна навігація кабінету: 'dashboard' | 'vocabulary' | 'grammar' | 'pet' | 'dictionary' | 'achievements'
+  // Головна навігація кабінету: 'dashboard' | 'vocabulary' | 'grammar' | 'errors' | 'pet' | 'dictionary' | 'achievements'
   const [activeNav, setActiveNav] = useState('dashboard');
+  const [errorFilter, setErrorFilter] = useState('all'); // 'all' | 'word' | 'grammar'
+  const [activeErrorTrainItem, setActiveErrorTrainItem] = useState(null);
+  const [errorTrainAnswer, setErrorTrainAnswer] = useState(null);
+  const [errorTrainBuiltTokens, setErrorTrainBuiltTokens] = useState([]);
+  const [errorTrainFillInput, setErrorTrainFillInput] = useState('');
+  const [errorTrainOptions, setErrorTrainOptions] = useState([]);
 
   const [grammarLevel, setGrammarLevel] = useState('A1');
   const [activeGrammarLesson, setActiveGrammarLesson] = useState(null);
@@ -648,6 +655,9 @@ export default function App() {
   const navigateToSection = (sectionId) => {
     setDailyMixItems([]);
     setDailyMixCompleted(false);
+    if (sectionId !== 'errors') {
+      setActiveErrorTrainItem(null);
+    }
     setActiveNav(sectionId);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -758,6 +768,14 @@ export default function App() {
           ? (dbPet.lastDecayAt || localPet.lastDecayAt || null)
           : localPet.lastDecayAt;
 
+      const mergedErrorBank = (() => {
+        const map = new Map();
+        [...(localPet.errorBank || []), ...(dbPet.errorBank || [])].forEach((item) => {
+          if (item && item.uid) map.set(item.uid, item);
+        });
+        return Array.from(map.values());
+      })();
+
       const combinedRawPet = {
         ...DEFAULT_PET,
         ...localPet,
@@ -769,6 +787,7 @@ export default function App() {
         spellingDone: Math.max(dbPet.spellingDone || 0, localPet.spellingDone || 0),
         ownedItems: Array.from(new Set([...(dbPet.ownedItems || []), ...(localPet.ownedItems || [])])),
         completedGrammarIds: Array.from(new Set([...(dbPet.completedGrammarIds || []), ...(localPet.completedGrammarIds || [])])),
+        errorBank: mergedErrorBank,
         dailyMixDate: dbPet.dailyMixDate || localPet.dailyMixDate || null,
         lastDecayAt: latestDecayAt,
       };
@@ -811,7 +830,13 @@ export default function App() {
       const savedName = localStorage.getItem('dmd_full_name') || '';
       const savedAvatar = localStorage.getItem('dmd_avatar_url') || '';
       const savedCustom = JSON.parse(localStorage.getItem('dmd_custom_words') || '[]');
-      const freshPet = { ...DEFAULT_PET, lastDecayDate: getLocalDateStr(), lastDecayAt: nowIso };
+      const localPet = JSON.parse(localStorage.getItem('dmd_pet') || '{}');
+      const freshPet = {
+        ...DEFAULT_PET,
+        errorBank: Array.isArray(localPet.errorBank) ? localPet.errorBank : [],
+        lastDecayDate: getLocalDateStr(),
+        lastDecayAt: nowIso,
+      };
       setStreak(initialStreak);
       setCoins(initialXp);
       setPet(freshPet);
@@ -1185,6 +1210,133 @@ export default function App() {
     [pet.completedGrammarIds]
   );
 
+  // =========================================================================
+  // SMART ERROR BANK («РОБОТА НАД ПОМИЛКАМИ»)
+  // =========================================================================
+  const errorBank = useMemo(
+    () => (Array.isArray(pet.errorBank) ? pet.errorBank : []),
+    [pet.errorBank]
+  );
+
+  const registerWordMistake = (wordObj, userWrongText = '', mistakeType = 'translation') => {
+    if (!wordObj || !wordObj.id) return;
+    const uid = `word_${wordObj.id}`;
+    setPet((prev) => {
+      const list = Array.isArray(prev.errorBank) ? [...prev.errorBank] : [];
+      const existingIdx = list.findIndex((x) => x.uid === uid);
+      const entry = {
+        uid,
+        kind: 'word',
+        level: wordObj.level || 'A1',
+        title: `${wordObj.article ? wordObj.article + ' ' : ''}${wordObj.word}`,
+        subtitle: wordObj.translation,
+        wordObj,
+        lastWrong: userWrongText,
+        mistakeType,
+        mistakesCount: existingIdx >= 0 ? (list[existingIdx].mistakesCount || 1) + 1 : 1,
+        updatedAt: new Date().toISOString(),
+      };
+      if (existingIdx >= 0) list.splice(existingIdx, 1);
+      return { ...prev, errorBank: [entry, ...list] };
+    });
+  };
+
+  const registerGrammarMistake = (exerciseObj, lessonTitle = 'Граматика', userWrongText = '', levelOverride = null) => {
+    if (!exerciseObj || !exerciseObj.prompt) return;
+    const uid = `gram_${exerciseObj.prompt.slice(0, 48)}`;
+    setPet((prev) => {
+      const list = Array.isArray(prev.errorBank) ? [...prev.errorBank] : [];
+      const existingIdx = list.findIndex((x) => x.uid === uid);
+      const entry = {
+        uid,
+        kind: 'grammar',
+        level: levelOverride || grammarLevel || 'A1',
+        title: exerciseObj.prompt,
+        subtitle: exerciseObj.answer,
+        lessonTitle,
+        exercise: { ...exerciseObj, isRemedial: false },
+        lastWrong: userWrongText,
+        mistakesCount: existingIdx >= 0 ? (list[existingIdx].mistakesCount || 1) + 1 : 1,
+        updatedAt: new Date().toISOString(),
+      };
+      if (existingIdx >= 0) list.splice(existingIdx, 1);
+      return { ...prev, errorBank: [entry, ...list] };
+    });
+  };
+
+  const resolveErrorFromBank = (uid) => {
+    setPet((prev) => ({
+      ...prev,
+      errorBank: (prev.errorBank || []).filter((item) => item.uid !== uid),
+    }));
+  };
+
+  const handleStartErrorItemPractice = (item) => {
+    if (!isPro) {
+      setProCheckMsg('');
+      setShowPaywall(true);
+      return;
+    }
+    if (!item) {
+      setActiveErrorTrainItem(null);
+      return;
+    }
+    setActiveErrorTrainItem(item);
+    setErrorTrainAnswer(null);
+    setErrorTrainBuiltTokens([]);
+    setErrorTrainFillInput('');
+
+    if (item.kind === 'word' && item.wordObj) {
+      const others = vocabulary
+        .filter((w) => w.id !== item.wordObj.id)
+        .sort(() => 0.5 - Math.random())
+        .slice(0, 3);
+      setErrorTrainOptions([...others, item.wordObj].sort(() => 0.5 - Math.random()));
+    }
+  };
+
+  const handleCheckErrorTrain = (directChoice = null) => {
+    if (!activeErrorTrainItem || errorTrainAnswer) return;
+
+    if (activeErrorTrainItem.kind === 'word') {
+      if (!directChoice) return;
+      const isCorrect = directChoice.id === activeErrorTrainItem.wordObj.id;
+      setErrorTrainAnswer({ isCorrect, userAnswer: directChoice.translation });
+      if (isCorrect) {
+        touchDailyStreak();
+        addXpAndCoins(15);
+        speakGerman(activeErrorTrainItem.wordObj.word, activeErrorTrainItem.wordObj.article);
+        resolveErrorFromBank(activeErrorTrainItem.uid);
+        setCatReaction('Помилку виправлено і прибрано з банку! +15 🪙 😻');
+      }
+      return;
+    }
+
+    if (activeErrorTrainItem.kind === 'grammar') {
+      const ex = activeErrorTrainItem.exercise;
+      let userAns = '';
+      if (ex.type === 'choice') userAns = directChoice || '';
+      else if (ex.type === 'builder') userAns = errorTrainBuiltTokens.map((t) => t.text).join(' ').trim();
+      else userAns = errorTrainFillInput.trim();
+
+      if (!userAns) return;
+      const norm = (s) => s.replace(/\s+/g, ' ').trim();
+      const isCorrect =
+        ex.type === 'fill'
+          ? norm(userAns).toLowerCase() === norm(ex.answer).toLowerCase()
+          : norm(userAns) === norm(ex.answer);
+
+      setErrorTrainAnswer({ isCorrect, userAnswer: userAns });
+      if (isCorrect) {
+        touchDailyStreak();
+        addXpAndCoins(15);
+        speakGerman(ex.answer);
+        resolveErrorFromBank(activeErrorTrainItem.uid);
+        setCatReaction('Граматичну помилку закрито! +15 🪙 🧩');
+      }
+    }
+  };
+
   const levelGrammarLessons = useMemo(
     () => GRAMMAR_LESSONS.filter((l) => l.level === grammarLevel).sort((a, b) => a.order - b.order),
     [grammarLevel]
@@ -1245,6 +1397,13 @@ export default function App() {
       setCatReaction('Richtig! +10 монет за граматику 🧩');
       speakGerman(currentGrammarExercise.answer);
     } else {
+      registerGrammarMistake(
+        currentGrammarExercise,
+        activeGrammarLesson?.title || 'Граматика',
+        userAnswer,
+        activeGrammarLesson?.level || grammarLevel
+      );
+
       if (currentGrammarExercise.sourceLessonId && !currentGrammarExercise.isRemedial) {
         const sourceLesson = GRAMMAR_LESSONS.find((l) => l.id === currentGrammarExercise.sourceLessonId);
         if (sourceLesson && Array.isArray(sourceLesson.exercises)) {
@@ -1351,7 +1510,7 @@ export default function App() {
     const allEx = [];
     lessonPool.forEach((l) => {
       (l.exercises || []).forEach((ex, exIdx) => {
-        allEx.push({ ...ex, lessonTitle: l.title, exKey: `${l.id}_${exIdx}` });
+        allEx.push({ ...ex, lessonTitle: l.title, lessonLevel: l.level, exKey: `${l.id}_${exIdx}` });
       });
     });
 
@@ -1386,6 +1545,8 @@ export default function App() {
         touchDailyStreak();
         addXpAndCoins(10);
         speakGerman(currentDailyMixStep.wordObj.word);
+      } else {
+        registerWordMistake(currentDailyMixStep.wordObj, directChoice.translation, 'translation');
       }
       return;
     }
@@ -1409,6 +1570,8 @@ export default function App() {
         touchDailyStreak();
         addXpAndCoins(10);
         speakGerman(ex.answer);
+      } else {
+        registerGrammarMistake(ex, currentDailyMixStep.badge, userAns, ex.lessonLevel || 'A1');
       }
     }
   };
@@ -1617,7 +1780,7 @@ export default function App() {
     } catch {
       setAiMessages((prev) => [
         ...prev,
-        { role: 'assistant', text: 'Помилка з’єднання. Перевір інтернет і спрой ще раз.' }
+        { role: 'assistant', text: 'Помилка з’єднання. Перевір інтернет і спробуй ще раз.' }
       ]);
     } finally {
       setAiLoading(false);
@@ -1683,6 +1846,7 @@ export default function App() {
       }
       speakGerman(currentWord.word);
     } else {
+      registerWordMistake(currentWord, option.translation, 'translation');
       setCatReaction('Мяу, нічого страшного! Запам’ятай правильний варіант 🐱');
     }
   };
@@ -1736,6 +1900,7 @@ export default function App() {
         setLearnedIds((prev) => [...prev, currentWord.id]);
       }
     } else {
+      registerWordMistake(currentWord, typedFull, reason);
       setCatReaction('Майже! Зверни увагу на артикль і велику літеру 🐾');
     }
   };
@@ -1904,6 +2069,7 @@ export default function App() {
     { id: 'dashboard', label: 'Кабінет', icon: Home },
     { id: 'vocabulary', label: 'Лексика', icon: BookOpen, badge: `${learnedIds.length}` },
     { id: 'grammar', label: 'Граматика', icon: Puzzle, badge: `${completedGrammarIds.length}/${GRAMMAR_LESSONS.length}` },
+    { id: 'errors', label: 'Помилки', icon: AlertTriangle, errorCount: errorBank.length },
     { id: 'pet', label: 'Кіт і Крамничка', icon: ShoppingBag, emoji: catStageInfo.current.emoji },
     { id: 'dictionary', label: 'Словник', icon: Library, badge: `${learnedWordsList.length + customWords.length}` },
     { id: 'achievements', label: 'Досягнення', icon: Award, badge: `${unlockedCount}/${userAchievements.length}` },
@@ -1942,7 +2108,7 @@ export default function App() {
                   key={item.id}
                   type="button"
                   onClick={() => navigateToSection(item.id)}
-                  className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 ${
+                  className={`px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 ${
                     isActive
                       ? 'bg-amber-400 text-stone-950 shadow-xs'
                       : 'text-emerald-100/80 hover:text-white hover:bg-white/10'
@@ -1950,6 +2116,11 @@ export default function App() {
                 >
                   {item.emoji ? <span>{item.emoji}</span> : <Icon className="w-3.5 h-3.5" />}
                   <span>{item.label}</span>
+                  {item.errorCount > 0 && (
+                    <span className="px-1.5 py-0.2 rounded-full text-[10px] font-black bg-rose-600 text-white">
+                      {item.errorCount}
+                    </span>
+                  )}
                 </button>
               );
             })}
@@ -2111,11 +2282,15 @@ export default function App() {
                       {item.emoji ? (
                         <span className="text-base leading-none">{item.emoji}</span>
                       ) : (
-                        <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-amber-400' : 'text-stone-400'}`} />
+                        <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-amber-400' : item.id === 'errors' && item.errorCount > 0 ? 'text-rose-600' : 'text-stone-400'}`} />
                       )}
                       <span className="truncate">{item.label}</span>
                     </span>
-                    {item.badge && (
+                    {item.errorCount > 0 ? (
+                      <span className="px-2 py-0.5 rounded-full text-[10px] font-black bg-rose-600 text-white shadow-2xs">
+                        {item.errorCount}
+                      </span>
+                    ) : item.badge ? (
                       <span
                         className={`px-2 py-0.5 rounded-full text-[10px] font-extrabold ${
                           isActive ? 'bg-amber-400 text-stone-950' : 'bg-stone-100 text-stone-600'
@@ -2123,7 +2298,7 @@ export default function App() {
                       >
                         {item.badge}
                       </span>
-                    )}
+                    ) : null}
                   </button>
                 );
               })}
@@ -2136,7 +2311,7 @@ export default function App() {
                   <Crown className="w-3 h-3" /> Повний курс A1–B2
                 </div>
                 <div className="text-xs font-extrabold leading-snug">
-                  Відкрий усі слова, уроки граматики та безлімітний ШІ
+                  Відкрий усі слова, уроки граматики, банк помилок та безлімітний ШІ
                 </div>
                 <button
                   type="button"
@@ -2181,8 +2356,8 @@ export default function App() {
           </div>
         </aside>
 
-        {/* ПРАВА РОБОЧА ЗОНА */}
-        <main className="flex-1 min-w-0 px-4 sm:px-6 lg:px-8 pt-6 pb-28 lg:pb-16 space-y-6">
+        {/* ПРАВА РОБОЧА ЗОНА (pb-28 lg:pb-24 щоб кнопка ШІ не перекривала нижні картки) */}
+        <main className="flex-1 min-w-0 px-4 sm:px-6 lg:px-8 pt-6 pb-28 lg:pb-24 space-y-6">
           {/* Хлібні крихти як у сучасному кабінеті */}
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
             <div className="flex items-center gap-1.5 text-stone-500 font-semibold">
@@ -2702,6 +2877,35 @@ export default function App() {
                 </div>
               </section>
 
+              {/* Банер-нагадування про Smart Error Bank, якщо є помилки */}
+              {errorBank.length > 0 && (
+                <section className="bg-gradient-to-r from-rose-50 via-white to-amber-50/60 border-2 border-rose-200 rounded-3xl p-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs">
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-2xl bg-rose-600 text-white font-black text-sm flex items-center justify-center shrink-0 shadow-xs">
+                      {errorBank.length}
+                    </div>
+                    <div>
+                      <div className="text-xs sm:text-sm font-extrabold text-stone-900">
+                        У банку помилок накопичилося <span className="text-rose-600">{errorBank.length} завдань</span>
+                      </div>
+                      <p className="text-xs text-stone-600">
+                        {isPro
+                          ? 'Відпрацюй їх зараз, щоб закрити слабкі місця та отримати +15 🪙 за кожне.'
+                          : 'Відкрий PRO, щоб розібрати всі свої помилки зі слів та граматики.'}
+                      </p>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => navigateToSection('errors')}
+                    className="shrink-0 px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold inline-flex items-center justify-center gap-1.5 transition"
+                  >
+                    <span>Перейти до помилок</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </button>
+                </section>
+              )}
+
               {/* Швидкі тренажери у стилі референсу */}
               <section className="space-y-3">
                 <div className="flex items-center justify-between">
@@ -2940,7 +3144,433 @@ export default function App() {
           )}
 
           {/* ========================================================= */}
-          {/* РОЗДІЛ 2: КІТ ТА КРАМНИЧКА (ПОВНА СТОРІНКА)               */}
+          {/* РОЗДІЛ 2: SMART ERROR BANK («РОБОТА НАД ПОМИЛКАМИ»)      */}
+          {/* ========================================================= */}
+          {dailyMixItems.length === 0 && activeNav === 'errors' && (
+            <div className="space-y-5">
+              {/* Верхній банер Smart Error Bank */}
+              <section className="bg-white border border-[#E6E2D8] rounded-3xl p-5 sm:p-6 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="space-y-1">
+                  <div className="flex items-center gap-2">
+                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 text-[11px] font-black">
+                      <AlertTriangle className="w-3 h-3" /> Smart Error Bank
+                    </span>
+                    {errorBank.length > 0 && (
+                      <span className="px-2.5 py-0.5 rounded-full bg-rose-600 text-white text-[11px] font-black">
+                        Накопичено: {errorBank.length}
+                      </span>
+                    )}
+                  </div>
+                  <h2 className="text-xl sm:text-2xl font-extrabold text-stone-900">
+                    Робота над помилками
+                  </h2>
+                  <p className="text-xs sm:text-sm text-stone-600">
+                    Сюди автоматично потрапляють усі слова та граматичні правила, у яких були помилки. Виправ завдання правильно — і воно зникне зі списку!
+                  </p>
+                </div>
+
+                {errorBank.length > 0 && (
+                  isPro ? (
+                    <button
+                      type="button"
+                      onClick={() => handleStartErrorItemPractice(errorBank[0])}
+                      className="shrink-0 px-5 py-3 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-extrabold inline-flex items-center justify-center gap-2 shadow-xs transition"
+                    >
+                      <Zap className="w-4 h-4" /> Відпрацювати помилки ({errorBank.length})
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => { setProCheckMsg(''); setShowPaywall(true); }}
+                      className="shrink-0 px-5 py-3 rounded-2xl bg-[#0F2922] hover:bg-emerald-950 text-white text-xs sm:text-sm font-extrabold inline-flex items-center justify-center gap-2 shadow-sm transition"
+                    >
+                      <Crown className="w-4 h-4 text-amber-400" /> Розібрати в PRO
+                    </button>
+                  )
+                )}
+              </section>
+
+              {/* Якщо помилок немає */}
+              {errorBank.length === 0 ? (
+                <section className="bg-white border border-[#E6E2D8] rounded-3xl p-8 text-center space-y-3 shadow-xs">
+                  <div className="w-14 h-14 rounded-3xl bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto text-3xl">
+                    ✨
+                  </div>
+                  <h3 className="text-lg sm:text-xl font-extrabold text-stone-900">
+                    Банк помилок порожній!
+                  </h3>
+                  <p className="text-xs sm:text-sm text-stone-600 max-w-md mx-auto">
+                    У тебе зараз немає жодної невиправленої помилки. Проходь тести в «Лексиці» або уроки в «Граматиці» — будь-який промах автоматично збережеться тут для закріплення.
+                  </p>
+                </section>
+              ) : !isPro ? (
+                /* FREE-ВЕРСІЯ: ТРИГЕР КОНВЕРСІЇ У PRO */
+                <section className="bg-white border-2 border-rose-200 rounded-3xl p-6 sm:p-8 shadow-xs space-y-6">
+                  <div className="bg-gradient-to-br from-rose-50 via-amber-50/60 to-white border border-rose-200 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div className="space-y-1.5">
+                      <div className="text-base sm:text-lg font-extrabold text-stone-900">
+                        У тебе накопичилося <span className="text-rose-600">{errorBank.length} помилок</span> — розбери їх у PRO
+                      </div>
+                      <p className="text-xs sm:text-sm text-stone-600 leading-relaxed">
+                        У базі зафіксовано{' '}
+                        <strong>{errorBank.filter((e) => e.kind === 'word').length} слів</strong> та{' '}
+                        <strong>{errorBank.filter((e) => e.kind === 'grammar').length} граматичних завдань</strong>, де ти помилився. Повний тренажер помилок доступний у підписці PRO.
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => { setProCheckMsg(''); setShowPaywall(true); }}
+                      className="shrink-0 px-5 py-3.5 rounded-2xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-stone-950 font-black text-xs sm:text-sm inline-flex items-center justify-center gap-2 shadow-sm transition"
+                    >
+                      <Crown className="w-4 h-4" /> Відкрити розбір у PRO
+                    </button>
+                  </div>
+
+                  {/* Прев’ю заблокованих помилок (видно тему і рівень, відповідь прихована) */}
+                  <div className="space-y-2.5">
+                    <div className="text-xs font-extrabold uppercase tracking-wider text-stone-400">
+                      Зафіксовані промахи ({errorBank.length}):
+                    </div>
+                    <div className="divide-y divide-stone-100 border border-[#E6E2D8] rounded-2xl bg-[#F5F3EE]/60">
+                      {errorBank.slice(0, 10).map((item) => (
+                        <div key={item.uid} className="p-4 flex items-center justify-between gap-3">
+                          <div className="min-w-0 space-y-1">
+                            <div className="flex items-center gap-2">
+                              <span className={`px-2 py-0.5 rounded-md text-[10px] font-black ${
+                                item.kind === 'word' ? 'bg-amber-100 text-amber-900' : 'bg-emerald-100 text-emerald-900'
+                              }`}>
+                                {item.kind === 'word' ? 'Слово' : 'Граматика'} • {item.level}
+                              </span>
+                              <span className="text-[11px] font-bold text-rose-600">
+                                Помилок: {item.mistakesCount}
+                              </span>
+                            </div>
+                            <div className="text-xs sm:text-sm font-extrabold text-stone-900 truncate">
+                              {item.title}
+                            </div>
+                            <div className="text-[11px] text-stone-400 select-none blur-[3px]">
+                              Правильна відповідь прихована у PRO
+                            </div>
+                          </div>
+
+                          <button
+                            type="button"
+                            onClick={() => { setProCheckMsg(''); setShowPaywall(true); }}
+                            className="shrink-0 px-3 py-2 rounded-xl bg-stone-200/80 hover:bg-amber-200 text-stone-700 hover:text-stone-950 text-xs font-bold inline-flex items-center gap-1 transition"
+                          >
+                            <Lock className="w-3.5 h-3.5" /> PRO
+                          </button>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </section>
+              ) : activeErrorTrainItem ? (
+                /* PRO-ВЕРСІЯ: АКТИВНИЙ ТРЕНАЖЕР ВИПРАВЛЕННЯ ПОМИЛКИ */
+                <section className="bg-white border-2 border-[#0F2922] rounded-3xl p-6 sm:p-8 shadow-md space-y-5">
+                  <div className="flex items-center justify-between gap-2 border-b border-stone-100 pb-4">
+                    <button
+                      type="button"
+                      onClick={() => setActiveErrorTrainItem(null)}
+                      className="inline-flex items-center gap-1.5 text-xs font-bold text-stone-600 hover:text-stone-900 px-3 py-1.5 rounded-xl bg-stone-100 hover:bg-stone-200 transition"
+                    >
+                      <ArrowLeft className="w-3.5 h-3.5" /> До списку помилок ({errorBank.length})
+                    </button>
+                    <span className="px-2.5 py-1 rounded-full bg-rose-100 text-rose-800 text-xs font-extrabold">
+                      Виправлення (+15 🪙)
+                    </span>
+                  </div>
+
+                  {activeErrorTrainItem.kind === 'word' && activeErrorTrainItem.wordObj && (
+                    <div className="space-y-5">
+                      <div className="text-center space-y-1">
+                        <span className="text-[11px] font-extrabold uppercase text-amber-700">
+                          Пригадай правильний переклад • {activeErrorTrainItem.level}
+                        </span>
+                        <h3 className="text-3xl sm:text-4xl font-extrabold text-stone-900">
+                          {activeErrorTrainItem.title}
+                        </h3>
+                        {activeErrorTrainItem.lastWrong && (
+                          <p className="text-xs text-rose-600">
+                            Минулого разу ти обрав: <strong>«{activeErrorTrainItem.lastWrong}»</strong>
+                          </p>
+                        )}
+                      </div>
+
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        {errorTrainOptions.map((opt) => {
+                          const isChosen = errorTrainAnswer?.userAnswer === opt.translation;
+                          const isRight = opt.id === activeErrorTrainItem.wordObj.id;
+                          let style = 'bg-[#F5F3EE] border-[#E6E2D8] hover:border-stone-400 text-stone-800';
+                          if (errorTrainAnswer) {
+                            if (isRight) style = 'bg-emerald-50 border-emerald-500 text-emerald-950 font-bold';
+                            else if (isChosen) style = 'bg-rose-50 border-rose-500 text-rose-950';
+                            else style = 'bg-stone-50 border-stone-200 opacity-50';
+                          }
+                          return (
+                            <button
+                              key={opt.id}
+                              type="button"
+                              disabled={Boolean(errorTrainAnswer)}
+                              onClick={() => handleCheckErrorTrain(opt)}
+                              className={`p-4 rounded-2xl border-2 text-left text-sm transition flex items-center justify-between ${style}`}
+                            >
+                              <span>{opt.translation}</span>
+                              {errorTrainAnswer && isRight && <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />}
+                              {errorTrainAnswer && isChosen && !isRight && <XCircle className="w-5 h-5 text-rose-600 shrink-0" />}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
+
+                  {activeErrorTrainItem.kind === 'grammar' && activeErrorTrainItem.exercise && (
+                    <div className="space-y-4">
+                      <div className="bg-[#F5F3EE] border border-[#E6E2D8] rounded-2xl p-4 space-y-1">
+                        <span className="text-[10px] font-extrabold uppercase text-emerald-800">
+                          {activeErrorTrainItem.lessonTitle}
+                        </span>
+                        <h3 className="text-base sm:text-lg font-extrabold text-stone-900">
+                          {activeErrorTrainItem.exercise.prompt}
+                        </h3>
+                        {activeErrorTrainItem.lastWrong && (
+                          <p className="text-xs text-rose-600">
+                            Попередня помилкова відповідь: <strong>«{activeErrorTrainItem.lastWrong}»</strong>
+                          </p>
+                        )}
+                      </div>
+
+                      {activeErrorTrainItem.exercise.type === 'choice' && (
+                        <div className="space-y-2">
+                          {activeErrorTrainItem.exercise.options.map((opt, idx) => {
+                            const isChosen = errorTrainAnswer?.userAnswer === opt;
+                            const isRight = opt === activeErrorTrainItem.exercise.answer;
+                            let style = 'bg-white border-stone-200 hover:border-stone-400 text-stone-800';
+                            if (errorTrainAnswer) {
+                              if (isRight) style = 'bg-emerald-50 border-emerald-500 text-emerald-950 font-bold';
+                              else if (isChosen) style = 'bg-rose-50 border-rose-500 text-rose-950';
+                              else style = 'bg-stone-50 border-stone-200 opacity-50';
+                            }
+                            return (
+                              <button
+                                key={idx}
+                                type="button"
+                                disabled={Boolean(errorTrainAnswer)}
+                                onClick={() => handleCheckErrorTrain(opt)}
+                                className={`w-full p-3.5 rounded-2xl border-2 text-left text-sm transition flex items-center justify-between ${style}`}
+                              >
+                                <span>{opt}</span>
+                                {errorTrainAnswer && isRight && <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />}
+                                {errorTrainAnswer && isChosen && !isRight && <XCircle className="w-5 h-5 text-rose-600 shrink-0" />}
+                              </button>
+                            );
+                          })}
+                        </div>
+                      )}
+
+                      {activeErrorTrainItem.exercise.type === 'builder' && (
+                        <div className="space-y-3">
+                          <div className="min-h-[56px] p-3 rounded-2xl border-2 border-dashed border-stone-300 bg-[#F5F3EE] flex flex-wrap gap-2">
+                            {errorTrainBuiltTokens.length === 0 ? (
+                              <span className="text-xs text-stone-400">Збери правильне речення...</span>
+                            ) : (
+                              errorTrainBuiltTokens.map((tok) => (
+                                <button
+                                  key={tok.id}
+                                  type="button"
+                                  disabled={Boolean(errorTrainAnswer)}
+                                  onClick={() => setErrorTrainBuiltTokens((prev) => prev.filter((x) => x.id !== tok.id))}
+                                  className="px-3 py-1.5 rounded-xl bg-[#0F2922] text-white text-xs font-bold"
+                                >
+                                  {tok.text}
+                                </button>
+                              ))
+                            )}
+                          </div>
+                          <div className="flex flex-wrap gap-2">
+                            {activeErrorTrainItem.exercise.tokens.map((t, idx) => {
+                              const id = `err_tok_${idx}`;
+                              const used = errorTrainBuiltTokens.some((x) => x.id === id);
+                              return (
+                                <button
+                                  key={id}
+                                  type="button"
+                                  disabled={used || Boolean(errorTrainAnswer)}
+                                  onClick={() => setErrorTrainBuiltTokens((prev) => [...prev, { id, text: t }])}
+                                  className={`px-3 py-1.5 rounded-xl border-2 text-xs font-bold ${
+                                    used ? 'bg-stone-100 border-stone-200 text-stone-300' : 'bg-white border-stone-300 text-stone-800'
+                                  }`}
+                                >
+                                  {t}
+                                </button>
+                              );
+                            })}
+                          </div>
+                          {!errorTrainAnswer && (
+                            <button
+                              type="button"
+                              disabled={errorTrainBuiltTokens.length === 0}
+                              onClick={() => handleCheckErrorTrain()}
+                              className="w-full py-2.5 rounded-xl bg-[#0F2922] text-white text-xs sm:text-sm font-bold disabled:opacity-40"
+                            >
+                              Перевірити
+                            </button>
+                          )}
+                        </div>
+                      )}
+
+                      {activeErrorTrainItem.exercise.type === 'fill' && (
+                        <form
+                          onSubmit={(e) => {
+                            e.preventDefault();
+                            handleCheckErrorTrain();
+                          }}
+                          className="space-y-3"
+                        >
+                          <input
+                            type="text"
+                            disabled={Boolean(errorTrainAnswer)}
+                            value={errorTrainFillInput}
+                            onChange={(e) => setErrorTrainFillInput(e.target.value)}
+                            placeholder={activeErrorTrainItem.exercise.placeholder || 'Введи правильну форму...'}
+                            className="w-full px-4 py-3 rounded-2xl border-2 border-stone-200 focus:border-amber-400 focus:outline-none text-sm font-bold"
+                          />
+                          {!errorTrainAnswer && (
+                            <button
+                              type="submit"
+                              disabled={!errorTrainFillInput.trim()}
+                              className="w-full py-2.5 rounded-xl bg-[#0F2922] text-white text-xs sm:text-sm font-bold disabled:opacity-40"
+                            >
+                              Перевірити
+                            </button>
+                          )}
+                        </form>
+                      )}
+                    </div>
+                  )}
+
+                  {errorTrainAnswer && (
+                    <div className={`p-4 rounded-2xl border-2 space-y-2 ${
+                      errorTrainAnswer.isCorrect
+                        ? 'bg-emerald-50 border-emerald-400 text-emerald-950'
+                        : 'bg-rose-50 border-rose-400 text-rose-950'
+                    }`}>
+                      <div className="text-xs sm:text-sm font-extrabold">
+                        {errorTrainAnswer.isCorrect
+                          ? '✓ Помилку виправлено та видалено зі списку! +15 XP • +15 🪙'
+                          : `✗ Поки невірно. Правильно: «${activeErrorTrainItem.subtitle}»`}
+                      </div>
+                      {activeErrorTrainItem.exercise?.explanation && (
+                        <p className="text-xs text-stone-700 bg-white/80 p-2.5 rounded-xl">
+                          💡 {activeErrorTrainItem.exercise.explanation}
+                        </p>
+                      )}
+                      <div className="flex justify-end gap-2 pt-1">
+                        {errorBank.length > 0 ? (
+                          <button
+                            type="button"
+                            onClick={() => handleStartErrorItemPractice(errorBank[0])}
+                            className="px-5 py-2.5 rounded-xl bg-[#0F2922] text-white text-xs font-bold inline-flex items-center gap-1.5"
+                          >
+                            <span>Наступна помилка</span>
+                            <ArrowRight className="w-3.5 h-3.5" />
+                          </button>
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={() => setActiveErrorTrainItem(null)}
+                            className="px-5 py-2.5 rounded-xl bg-emerald-700 text-white text-xs font-bold"
+                          >
+                            Готово! Усі помилки виправлено
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                  )}
+                </section>
+              ) : (
+                /* PRO-ВЕРСІЯ: ПОВНИЙ СПИСОК ПОМИЛОК ІЗ ФІЛЬТРОМ */
+                <section className="bg-white border border-[#E6E2D8] rounded-3xl p-5 sm:p-6 shadow-xs space-y-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex items-center gap-1.5">
+                      {[
+                        { id: 'all', label: `Усі (${errorBank.length})` },
+                        { id: 'word', label: `Слова (${errorBank.filter((e) => e.kind === 'word').length})` },
+                        { id: 'grammar', label: `Граматика (${errorBank.filter((e) => e.kind === 'grammar').length})` },
+                      ].map((f) => (
+                        <button
+                          key={f.id}
+                          type="button"
+                          onClick={() => setErrorFilter(f.id)}
+                          className={`px-3 py-1.5 rounded-full text-xs font-extrabold transition ${
+                            errorFilter === f.id
+                              ? 'bg-[#0F2922] text-white'
+                              : 'bg-stone-100 text-stone-600 hover:bg-stone-200'
+                          }`}
+                        >
+                          {f.label}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="divide-y divide-stone-100 border border-[#E6E2D8] rounded-2xl bg-[#F5F3EE]/50">
+                    {errorBank
+                      .filter((item) => errorFilter === 'all' || item.kind === errorFilter)
+                      .map((item) => (
+                        <div key={item.uid} className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                          <div className="space-y-1 min-w-0">
+                            <div className="flex items-center gap-2 flex-wrap">
+                              <span className={`px-2 py-0.5 rounded-md text-[10px] font-black ${
+                                item.kind === 'word' ? 'bg-amber-100 text-amber-950' : 'bg-emerald-100 text-emerald-950'
+                              }`}>
+                                {item.kind === 'word' ? 'Лексика' : item.lessonTitle || 'Граматика'} • {item.level}
+                              </span>
+                              <span className="text-[11px] font-bold text-rose-600">
+                                Помилок: {item.mistakesCount}
+                              </span>
+                            </div>
+                            <div className="text-xs sm:text-sm font-extrabold text-stone-900">
+                              {item.title}
+                            </div>
+                            <div className="text-xs text-emerald-800 font-semibold">
+                              Правильно: {item.subtitle}
+                            </div>
+                            {item.lastWrong && (
+                              <div className="text-[11px] text-rose-600">
+                                Твоя відповідь: «{item.lastWrong}»
+                              </div>
+                            )}
+                          </div>
+
+                          <div className="flex items-center gap-2 shrink-0">
+                            <button
+                              type="button"
+                              onClick={() => handleStartErrorItemPractice(item)}
+                              className="px-3.5 py-2 rounded-xl bg-[#0F2922] hover:bg-emerald-950 text-white text-xs font-extrabold transition"
+                            >
+                              Виправити (+15 🪙)
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => resolveErrorFromBank(item.uid)}
+                              className="p-2 rounded-xl bg-white hover:bg-stone-100 border border-stone-200 text-stone-400 hover:text-stone-700 transition"
+                              title="Прибрати зі списку"
+                            >
+                              <Trash2 className="w-3.5 h-3.5" />
+                            </button>
+                          </div>
+                        </div>
+                      ))}
+                  </div>
+                </section>
+              )}
+            </div>
+          )}
+
+          {/* ========================================================= */}
+          {/* РОЗДІЛ 3: КІТ ТА КРАМНИЧКА (ПОВНА СТОРІНКА)               */}
           {/* ========================================================= */}
           {dailyMixItems.length === 0 && activeNav === 'pet' && (
             <div className="space-y-5">
@@ -3094,7 +3724,7 @@ export default function App() {
           )}
 
           {/* ========================================================= */}
-          {/* РОЗДІЛ 3: СЛОВНИК (БАЗА + ПРИВАТНИЙ СЛОВНИК)              */}
+          {/* РОЗДІЛ 4: СЛОВНИК (БАЗА + ПРИВАТНИЙ СЛОВНИК)              */}
           {/* ========================================================= */}
           {dailyMixItems.length === 0 && activeNav === 'dictionary' && (
             <section className="bg-white border border-[#E6E2D8] rounded-3xl p-5 sm:p-6 shadow-xs space-y-4">
@@ -3343,7 +3973,7 @@ export default function App() {
           )}
 
           {/* ========================================================= */}
-          {/* РОЗДІЛ 4: ДОСЯГНЕННЯ (46 АЧІВОК)                          */}
+          {/* РОЗДІЛ 5: ДОСЯГНЕННЯ (47 АЧІВОК)                          */}
           {/* ========================================================= */}
           {dailyMixItems.length === 0 && activeNav === 'achievements' && (
             <section className="bg-white border border-[#E6E2D8] rounded-3xl p-5 sm:p-6 shadow-xs space-y-5">
@@ -3425,7 +4055,7 @@ export default function App() {
           )}
 
           {/* ========================================================= */}
-          {/* РОЗДІЛ 5: ГРАМАТИКА A1–B2                                 */}
+          {/* РОЗДІЛ 6: ГРАМАТИКА A1–B2                                 */}
           {/* ========================================================= */}
           {dailyMixItems.length === 0 && activeNav === 'grammar' && (
             <div className="space-y-5">
@@ -4120,7 +4750,7 @@ export default function App() {
           )}
 
           {/* ========================================================= */}
-          {/* РОЗДІЛ 6: ЛЕКСИКА (КАРТКИ, ТЕСТ, ПРАВОПИС)                */}
+          {/* РОЗДІЛ 7: ЛЕКСИКА (КАРТКИ, ТЕСТ, ПРАВОПИС)                */}
           {/* ========================================================= */}
           {dailyMixItems.length === 0 && activeNav === 'vocabulary' && (
             <div className="space-y-5">
@@ -4776,7 +5406,7 @@ export default function App() {
       </div>
 
       {/* НИЖНЯ НАВІГАЦІЯ ДЛЯ МОБІЛЬНОГО / ПЛАНШЕТА */}
-      <nav className="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white border-t border-[#E6E2D8] px-1 py-1.5 grid grid-cols-6 gap-0.5 shadow-lg">
+      <nav className="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white border-t border-[#E6E2D8] px-1 py-1.5 grid grid-cols-7 gap-0.5 shadow-lg">
         {NAV_ITEMS.map((item) => {
           const Icon = item.icon;
           const isActive = activeNav === item.id;
@@ -4785,16 +5415,21 @@ export default function App() {
               key={item.id}
               type="button"
               onClick={() => navigateToSection(item.id)}
-              className={`py-1.5 px-1 rounded-xl flex flex-col items-center justify-center gap-0.5 transition ${
+              className={`relative py-1.5 px-0.5 rounded-xl flex flex-col items-center justify-center gap-0.5 transition ${
                 isActive ? 'bg-[#0F2922] text-white' : 'text-stone-500 hover:text-stone-900'
               }`}
             >
+              {item.errorCount > 0 && (
+                <span className="absolute -top-1 right-1 px-1 min-w-[14px] h-3.5 rounded-full bg-rose-600 text-white text-[9px] font-black flex items-center justify-center">
+                  {item.errorCount}
+                </span>
+              )}
               {item.emoji ? (
                 <span className="text-base leading-none">{item.emoji}</span>
               ) : (
-                <Icon className={`w-4 h-4 ${isActive ? 'text-amber-400' : ''}`} />
+                <Icon className={`w-4 h-4 ${isActive ? 'text-amber-400' : item.id === 'errors' && item.errorCount > 0 ? 'text-rose-600' : ''}`} />
               )}
-              <span className="text-[10px] font-extrabold truncate max-w-full">{item.label.split(' ')[0]}</span>
+              <span className="text-[9px] font-extrabold truncate max-w-full">{item.label.split(' ')[0]}</span>
             </button>
           );
         })}
@@ -5013,7 +5648,7 @@ export default function App() {
             <div className="space-y-1.5">
               <div className="inline-flex items-center gap-1.5 bg-amber-100 text-amber-950 px-3 py-1 rounded-full text-xs font-extrabold"><Crown className="w-3.5 h-3.5 text-amber-600" /> Повний абонемент PRO</div>
               <h3 className="text-2xl font-extrabold text-stone-900">Відкрий усі слова та граматику A1–B2</h3>
-              <p className="text-sm text-stone-600">Безкоштовно доступні перші 5 слів у кожній категорії всіх рівнів A1–B2 (усього 60 слів) та стартові уроки граматики. З підпискою відкривається вся база слів, усі уроки граматики та безлімітний ШІ-помічник.</p>
+              <p className="text-sm text-stone-600">Безкоштовно доступні перші 5 слів у кожній категорії всіх рівнів A1–B2 (усього 60 слів) та стартові уроки граматики. З підпискою відкривається вся база слів, усі 74 модулі граматики, Smart Error Bank (тренажер помилок) та безлімітний ШІ-помічник.</p>
             </div>
 
             <div className="grid grid-cols-3 gap-2.5">
